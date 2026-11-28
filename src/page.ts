@@ -35,6 +35,17 @@ pageEightImage.crossOrigin = "anonymous";
 pageEightImage.src =
 	"https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F3958a2342bbe44159b3899471fc500b7?format=webp&width=800&height=1200";
 
+const pageNineImage = new Image();
+pageNineImage.src = "/img/pages/gh-page-9.png";
+
+const pageTenImage = new Image();
+pageTenImage.src = "/img/pages/erty-page-10.png";
+
+const pageElevenImage = new Image();
+pageElevenImage.src = "/img/pages/dfgh-spread-left.png";
+const pageTwelveImage = new Image();
+pageTwelveImage.src = "/img/pages/dfgh-spread-right.png";
+
 const contentsImage = new Image();
 contentsImage.crossOrigin = "anonymous";
 contentsImage.src = "/img/pages/contents-clean.png";
@@ -274,6 +285,66 @@ export default class Page {
 					{ once: true },
 				);
 			}
+		} else if (pageNumber === 9) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageNineImage.complete && pageNineImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageNineImage.naturalWidth, canvas.height / pageNineImage.naturalHeight);
+				const dw = pageNineImage.naturalWidth * scale;
+				const dh = pageNineImage.naturalHeight * scale;
+				ctx.drawImage(pageNineImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageNineImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
+		} else if (pageNumber === 10) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageTenImage.complete && pageTenImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageTenImage.naturalWidth, canvas.height / pageTenImage.naturalHeight);
+				const dw = pageTenImage.naturalWidth * scale;
+				const dh = pageTenImage.naturalHeight * scale;
+				ctx.drawImage(pageTenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageTenImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
+		} else if (pageNumber === 11) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageElevenImage.complete && pageElevenImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageElevenImage.naturalWidth, canvas.height / pageElevenImage.naturalHeight);
+				const dw = pageElevenImage.naturalWidth * scale;
+				const dh = pageElevenImage.naturalHeight * scale;
+				ctx.drawImage(pageElevenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageElevenImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
+		} else if (pageNumber === 12) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageTwelveImage.complete && pageTwelveImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageTwelveImage.naturalWidth, canvas.height / pageTwelveImage.naturalHeight);
+				const dw = pageTwelveImage.naturalWidth * scale;
+				const dh = pageTwelveImage.naturalHeight * scale;
+				ctx.drawImage(pageTwelveImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageTwelveImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
 		} else {
 			ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 		}
@@ -304,7 +375,7 @@ export default class Page {
 		ctx.fill();
 		ctx.globalCompositeOperation = "source-over";
 
-		if (pageNumber !== null && pageNumber !== 3 && pageNumber !== 4 && pageNumber !== 5 && pageNumber !== 6 && pageNumber !== 7 && pageNumber !== 8) {
+		if (pageNumber !== null && pageNumber !== 3 && pageNumber !== 4 && pageNumber !== 5 && pageNumber !== 6 && pageNumber !== 7 && pageNumber !== 8 && pageNumber !== 9 && pageNumber !== 10 && pageNumber !== 11 && pageNumber !== 12) {
 			const fontSize = Math.max(18, Math.round(h * 0.026));
 			ctx.font = `600 ${fontSize}px Arial, sans-serif`;
 			ctx.textAlign = "right";
