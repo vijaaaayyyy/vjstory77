@@ -351,10 +351,9 @@ export default class Page {
 
 		const w = canvas.width;
 		const h = canvas.height;
-		const radius = clamp(Math.min(w, h) * 0.05, 45, 70);
-
-		// Round the top-right and bottom-right corners. The alpha cutout is
-		// part of the page texture, so it bends with the paper.
+		// Keep the original corner cutout behavior. The previous rounded-rect
+		// clip made the turned page edge read as square in this WebGL setup.
+		const radius = clamp(Math.min(w, h) * 0.03, 24, 42);
 		const edgeX = isBack ? 0 : w;
 		const insetX = isBack ? radius : w - radius;
 		ctx.globalCompositeOperation = "destination-out";
@@ -427,7 +426,8 @@ export default class Page {
 			return {
 				map: texture,
 				vertexColors: !this.isCover,
-				alphaTest: isPageFace ? 0.5 : 0,
+				alphaTest: isPageFace ? 0.02 : 0,
+				transparent: isPageFace,
 			};
 		};
 		const _color = (hex: number) => ({

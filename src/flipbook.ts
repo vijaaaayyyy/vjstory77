@@ -129,8 +129,7 @@ export default class Flipbook {
 			/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
 			window.innerWidth < 768;
 
-		this.renderer = new THREE.WebGLRenderer();
-		// this.renderer = new THREE.WebGLRenderer({ antialias: true });
+		this.renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
 		this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 		// this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 		// this.renderer.toneMappingExposure = 1.2;
