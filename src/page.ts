@@ -42,9 +42,13 @@ const pageTenImage = new Image();
 pageTenImage.src = "/img/pages/erty-page-10.png";
 
 const pageElevenImage = new Image();
-pageElevenImage.src = "/img/pages/dfgh-spread-left.png";
+pageElevenImage.src = "/img/pages/sdfg-spread-left.png";
 const pageTwelveImage = new Image();
-pageTwelveImage.src = "/img/pages/dfgh-spread-right.png";
+pageTwelveImage.src = "/img/pages/sdfg-spread-right.png";
+const pageThirteenImage = new Image();
+pageThirteenImage.src = "/img/pages/gv-spread-left.png";
+const pageFourteenImage = new Image();
+pageFourteenImage.src = "/img/pages/gv-spread-right.png";
 
 const contentsImage = new Image();
 contentsImage.crossOrigin = "anonymous";
@@ -340,6 +344,36 @@ export default class Page {
 				ctx.drawImage(pageTwelveImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
 			} else {
 				pageTwelveImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
+		} else if (pageNumber === 13) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageThirteenImage.complete && pageThirteenImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageThirteenImage.naturalWidth, canvas.height / pageThirteenImage.naturalHeight);
+				const dw = pageThirteenImage.naturalWidth * scale;
+				const dh = pageThirteenImage.naturalHeight * scale;
+				ctx.drawImage(pageThirteenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageThirteenImage.addEventListener(
+					"load",
+					() => this.decoratePageTexture(texture, pageNumber, isBack),
+					{ once: true },
+				);
+			}
+		} else if (pageNumber === 14) {
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			if (pageFourteenImage.complete && pageFourteenImage.naturalWidth > 0) {
+				const scale = Math.max(canvas.width / pageFourteenImage.naturalWidth, canvas.height / pageFourteenImage.naturalHeight);
+				const dw = pageFourteenImage.naturalWidth * scale;
+				const dh = pageFourteenImage.naturalHeight * scale;
+				ctx.drawImage(pageFourteenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+			} else {
+				pageFourteenImage.addEventListener(
 					"load",
 					() => this.decoratePageTexture(texture, pageNumber, isBack),
 					{ once: true },
