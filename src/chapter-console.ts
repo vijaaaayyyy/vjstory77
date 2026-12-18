@@ -10,10 +10,10 @@ type Chapter = {
 const CHAPTERS: Chapter[] = [
 	{ title: "About Me", pages: "1-3", firstPage: 1 },
 	{ title: "LIFE", pages: "4-11", firstPage: 4 },
-	{ title: "Rewind", pages: "11-18", firstPage: 11 },
-	{ title: "Has Been", pages: "19-26", firstPage: 19 },
-	{ title: "portfolio", pages: "27-34", firstPage: 27 },
-	{ title: "SECOND Coming", pages: "35-43", firstPage: 35 },
+	{ title: "Portfolio", pages: "11-18", firstPage: 11 },
+	{ title: "Social Media", pages: "19-26", firstPage: 19 },
+	{ title: "EDU & EXP", pages: "27-34", firstPage: 27 },
+	{ title: "Contact", pages: "35-43", firstPage: 35 },
 ];
 
 const normalize = (value: string) =>
