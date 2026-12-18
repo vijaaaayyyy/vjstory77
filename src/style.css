@@ -193,18 +193,18 @@ body {
 	background: transparent;
 	font: inherit;
 	color: inherit;
-	caret-color: transparent;
+	caret-color: black;
 	text-shadow: inherit;
 	pointer-events: auto;
 }
 
 .chapter-name::placeholder {
-	color: rgba(21, 57, 44, 0.5);
+	color: black;
 }
 
 .chapter-caret {
-	color: #0b6e4f;
-	animation: chapter-caret-blink 1s steps(1, end) infinite;
+	display: none;
+
 }
 
 @keyframes chapter-caret-blink {
