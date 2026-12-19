@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://book.qbject.dev/sitemap.xml
+Sitemap: https://vijaaaayyyy.github.io/vjstory77/sitemap.xml

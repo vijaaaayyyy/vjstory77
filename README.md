@@ -1,42 +1,38 @@
-📖 VJ Story — My Interactive Portfolio
+# VJ Story — My Interactive Portfolio
 
-«Every chapter tells a story. This one tells mine.»
+> Every chapter tells a story. This one tells mine.
 
-Welcome to my interactive 3D portfolio, where technology, creativity, and storytelling come together.
+Welcome to **VJ Story**, an interactive 3D portfolio where technology, creativity, and storytelling come together. Instead of a traditional portfolio website, visitors explore a journey through a virtual book.
 
-Instead of a traditional portfolio website, this experience allows visitors to explore my journey through a virtual book.
+## About Me
 
-👨‍💻 About Me
+I’m **Vijay**, a technology enthusiast focused on **quantum software engineering**. My interests include quantum computing, classical computing, Python, C++, data structures and algorithms, software development, and emerging technologies. I enjoy exploring new concepts, solving problems, experimenting with technology, and continuously improving my technical skills.
 
-I'm Vijay, a technology enthusiast interested in software development, quantum computing, classical computing, and emerging technologies.
+## About the Project
 
-I enjoy exploring new concepts, solving problems, experimenting with technology, and continuously improving my technical skills.
+VJ Story is a personalized adaptation of an interactive, book-themed portfolio. It showcases my journey, interests, projects, education, and experience through an immersive web experience while retaining the original 3D book design and navigation.
 
-🚀 About the Project
-
-VJ Story is an interactive, book-themed personal portfolio designed to showcase my journey, interests, projects, education, and experiences through an immersive web experience.
-
-✨ Features
+## Features
 
 - Interactive 3D book interface
 - Animated page transitions
 - Python-inspired chapter selection
-- Personalized portfolio content
 - Interactive chapter navigation
-- Custom user interface improvements
 - Keyboard-based chapter input
+- Custom user interface improvements
 
-📚 Explore My Story
+## Explore My Story
 
-Chapter| Description
-About Me| An introduction to who I am
-Life| My personal journey
-Portfolio| My projects and technical work
-Social Media| Connect with me
-Education & Experience| My learning and professional journey
-Contact| Get in touch
+| Chapter | Description |
+| --- | --- |
+| About Me | An introduction to who I am |
+| Life | My personal journey |
+| Portfolio | My projects and technical work |
+| Social Media | Connect with me |
+| Education & Experience | My learning and professional journey |
+| Contact | Get in touch |
 
-🛠️ Tech Stack
+## Tech Stack
 
 - Three.js
 - TypeScript
@@ -45,59 +41,84 @@ Contact| Get in touch
 - CSS3
 - GSAP
 - Vite
-- Git & GitHub
+- Git and GitHub
 
-🧠 Areas of Interest
+## Areas of Interest
 
 - Quantum Computing
 - Classical Computing
-- Python Programming
+- Python
+- C++
 - Data Structures and Algorithms
-- Software Engineering
-- Problem Solving
-- Interactive Web Development
+- Software Development
+- Emerging Technologies
 
-⚙️ Getting Started
+## Getting Started
 
 Clone the repository:
 
+```bash
 git clone https://github.com/vijaaaayyyy/vjstory77.git
+```
 
 Navigate to the project directory:
 
+```bash
 cd vjstory77
+```
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 Start the development server:
 
+```bash
 npm run dev
+```
+
+Run the tests:
+
+```bash
+npm test
+```
 
 Build for production:
 
+```bash
 npm run build
+```
 
-🎯 Future Improvements
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Future Improvements
 
 - Expand my project showcase
+- Add my contact email and replacement profile/project links
 - Improve mobile usability
 - Add more interactive experiences
 - Improve accessibility and performance
 - Document my technical learning journey
 
-🌐 Connect With Me
+## Connect With Me
 
-GitHub: "Vijay" (https://github.com/vijaaaayyyy)
+- GitHub: [vijaaaayyyy](https://github.com/vijaaaayyyy)
 
-📄 License & Credits
+LinkedIn, Upwork, email, and replacement project/profile links have not been provided yet. Todo placeholders are intentionally left in the source so no original personal links are presented as mine.
 
-This project is a personalized adaptation of Qbject's original interactive book project, distributed under the MIT License.
+## License & Credits
 
-Original copyright and license notices are retained.
+This project is a personalized adaptation of [Qbject’s original interactive book project](https://github.com/Qbject/the-book-of-qbject), distributed under the [MIT License](LICENSE). Copyright (c) 2025 Qbject. The original copyright notice and license terms are retained; this adaptation is not presented as an original work created from scratch.
 
-💭 My Philosophy
+Some printed/book page images and demo videos still depict the original project’s content until replacement assets are supplied. They remain part of the original adaptation and are not claimed as my work.
+
+## My Philosophy
 
 Learn continuously. Build creatively. Stay curious.
 

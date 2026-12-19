@@ -18,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		return;
 	}
 
+	// TODO: replace this external asset host with your own when replacement
+	// images/videos are available. Most page textures and all videos are still
+	// loaded from here, so removing it now would break the required 3D book.
 	const baseUrl = "https://qbject.github.io/tboq-assets";
 	const _url = (path: string) => baseUrl + path;
 
@@ -131,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			},
 			{
 				faceIndex: 3,
-				link: "https://github.com/Qbject",
+				link: "https://github.com/vijaaaayyyy",
 				top: 211 / pageHeight,
 				left: 68 / pageWidth,
 				width: 100 / pageWidth,
@@ -141,9 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
 			{
 				faceIndex: 3,
 				// simple spam crawler protection
+				// TODO: replace this placeholder with your own obfuscated email.
 				link: () =>
 					atob(
-						"=02bj5CbpFWbnBkb1hmdvRmLtlHZhZnOvRHbpFWb"
+						"=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb"
 							.split("")
 							.reverse()
 							.join(""),
@@ -154,26 +158,26 @@ document.addEventListener("DOMContentLoaded", () => {
 				height: 100 / pageHeight,
 				title: "E-Mail",
 			},
+			// TODO: add your LinkedIn profile URL if you create one.
 			{
 				faceIndex: 3,
-				link: "https://www.linkedin.com/in/vadym-dovhun",
 				top: 420 / pageHeight,
 				left: 591 / pageWidth,
 				width: 100 / pageWidth,
 				height: 100 / pageHeight,
-				title: "LinkedIn",
+				title: "LinkedIn (not provided)",
 			},
+			// TODO: add your own employer/company URL for this printed link.
 			{
 				faceIndex: 13,
-				link: "https://thorsystems.ru/",
 				top: 152 / pageHeight,
 				left: 50 / pageWidth,
 				width: 160 / pageWidth,
 				height: 50 / pageHeight,
 			},
+			// TODO: add your Upwork profile URL if you create one.
 			{
 				faceIndex: 16,
-				link: "https://www.upwork.com/freelancers/~01d961991b7e61979f",
 				top: 264 / pageHeight,
 				left: 400 / pageWidth,
 				width: 190 / pageWidth,
@@ -181,59 +185,60 @@ document.addEventListener("DOMContentLoaded", () => {
 			},
 			{
 				faceIndex: 18,
-				link: "https://github.com/Qbject",
+				link: "https://github.com/vijaaaayyyy",
 				top: 820 / pageHeight,
 				left: 365 / pageWidth,
 				width: 115 / pageWidth,
 				height: 50 / pageHeight,
 			},
+			// TODO: replace the printed project links below with your own URLs.
 			{
 				faceIndex: 21,
-				link: "https://github.com/Qbject/iq-tester",
 				top: 313 / pageHeight,
 				left: 131 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project link — add your URL",
 			},
 			{
 				faceIndex: 21,
-				link: "https://www.whatsmyiq.online/",
 				top: 313 / pageHeight,
 				left: 288 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project demo — add your URL",
 			},
 			{
 				faceIndex: 27,
-				link: "https://github.com/Qbject/autoreply",
 				top: 313 / pageHeight,
 				left: 131 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project link — add your URL",
 			},
 			{
 				faceIndex: 29,
-				link: "https://github.com/Qbject/the-game-of-fifteen",
 				top: 274 / pageHeight,
 				left: 131 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project link — add your URL",
 			},
 			{
 				faceIndex: 29,
-				link: "https://qbject.github.io/the-game-of-fifteen/",
 				top: 274 / pageHeight,
 				left: 288 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project demo — add your URL",
 			},
 			{
 				faceIndex: 30,
-				link: "https://github.com/Qbject/the-book-of-qbject",
 				top: 351 / pageHeight,
 				left: 131 / pageWidth,
 				width: 143 / pageWidth,
 				height: 50 / pageHeight,
+				title: "Project link — add your URL",
 			},
 			{
 				faceIndex: 30,
@@ -250,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				left: 75 / pageWidth,
 				width: 615 / pageWidth,
 				height: 416 / pageHeight,
-				title: "Watch qYou usage and features",
+				title: "Watch the original demo (replacement pending)",
 			},
 			{
 				faceIndex: 21,
@@ -331,7 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
 				left: 126 / pageWidth,
 				width: 505 / pageWidth,
 				height: 283 / pageHeight,
-				title: "Watch The Book while watching The Book",
+				// TODO: add a title/description for your own replacement video.
+				title: "Watch the original demo (replacement pending)",
 			},
 			{
 				faceIndex: 30,
@@ -340,7 +346,8 @@ document.addEventListener("DOMContentLoaded", () => {
 				left: 126 / pageWidth,
 				width: 505 / pageWidth,
 				height: 280 / pageHeight,
-				title: "It was quite an experience :)",
+				// TODO: add a title/description for your own replacement video.
+				title: "Original behind-the-scenes demo (replacement pending)",
 			},
 			{
 				faceIndex: 5,
