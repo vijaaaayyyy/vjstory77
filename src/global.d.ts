@@ -27,6 +27,7 @@ type FlipbookSettings = {
 	cameraAngle: number;
 	cameraDistance: number;
 	cameraFov: number;
+	freeView: boolean;
 
 	spotLightX: number;
 	spotLightY: number;

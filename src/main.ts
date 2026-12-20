@@ -367,4 +367,179 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
+
+	/* View controls --------------------------------------------------------- */
+	type ControlPair = {
+		item: HTMLDivElement | null;
+		button: HTMLButtonElement | null;
+		drawer: HTMLDivElement | null;
+	};
+
+	const viewControls = document.getElementById(
+		"view-controls",
+	) as HTMLDivElement | null;
+	const viewToggle = document.getElementById(
+		"view-toggle",
+	) as HTMLButtonElement | null;
+	const viewPanel = document.getElementById(
+		"view-panel",
+	) as HTMLDivElement | null;
+	const zoomInput = document.getElementById(
+		"camera-zoom",
+	) as HTMLInputElement | null;
+	const lightInput = document.getElementById(
+		"spot-intensity",
+	) as HTMLInputElement | null;
+	const freeOrbitButton = document.getElementById(
+		"free-orbit-button",
+	) as HTMLButtonElement | null;
+	const resetViewButton = document.getElementById(
+		"reset-view-button",
+	) as HTMLButtonElement | null;
+
+	const controlPairs: ControlPair[] = [
+		{
+			item: document.getElementById("zoom-item") as HTMLDivElement | null,
+			button: document.getElementById("zoom-icon-button") as HTMLButtonElement | null,
+			drawer: document.getElementById("zoom-drawer") as HTMLDivElement | null,
+		},
+		{
+			item: document.getElementById("light-item") as HTMLDivElement | null,
+			button: document.getElementById("light-icon-button") as HTMLButtonElement | null,
+			drawer: document.getElementById("light-drawer") as HTMLDivElement | null,
+		},
+	];
+
+	const clamp = (value: number, min: number, max: number) =>
+		Math.min(max, Math.max(min, value));
+
+	// Display zoom is an inverse of camera distance: larger number = closer view.
+	const zoomToCameraDistance = (zoom: number) =>
+		clamp(1.15 * Math.pow(0.95 / zoom, 0.8), 0.6, 1.6);
+	const cameraDistanceToZoom = (distance: number) =>
+		clamp(0.95 * Math.pow(1.15 / distance, 1.25), 0.5, 2);
+
+	const setRangeFill = (input: HTMLInputElement) => {
+		const min = Number(input.min);
+		const max = Number(input.max);
+		const percent = ((Number(input.value) - min) / (max - min)) * 100;
+		input.style.setProperty("--fill", `${clamp(percent, 0, 100)}%`);
+	};
+
+	const syncControls = () => {
+		if (zoomInput) {
+			const zoom = cameraDistanceToZoom(
+				window.flipbook.settings.cameraDistance,
+			);
+			zoomInput.value = zoom.toFixed(2);
+			setRangeFill(zoomInput);
+		}
+
+		if (lightInput) {
+			lightInput.value = String(
+				Math.round(window.flipbook.settings.spotLightIntensity),
+			);
+			setRangeFill(lightInput);
+		}
+	};
+
+	const closeDrawers = () => {
+		for (const pair of controlPairs) {
+			if (pair.drawer) pair.drawer.hidden = true;
+			pair.button?.setAttribute("aria-expanded", "false");
+			pair.item?.classList.remove("is-active");
+		}
+	};
+
+	const toggleDrawer = (active: ControlPair) => {
+		const wasOpen = Boolean(active.drawer && !active.drawer.hidden);
+		closeDrawers();
+		if (wasOpen || !active.drawer) return;
+		active.drawer.hidden = false;
+		active.button?.setAttribute("aria-expanded", "true");
+		active.item?.classList.add("is-active");
+	};
+
+	const openView = () => {
+		if (!viewPanel) return;
+		viewPanel.hidden = false;
+		viewToggle?.setAttribute("aria-expanded", "true");
+	};
+
+	const closeView = () => {
+		if (!viewPanel) return;
+		closeDrawers();
+		viewPanel.hidden = true;
+		viewToggle?.setAttribute("aria-expanded", "false");
+	};
+
+	viewToggle?.addEventListener("click", event => {
+		event.stopPropagation();
+		if (viewPanel?.hidden) openView();
+		else closeView();
+	});
+
+	for (const pair of controlPairs) {
+		pair.button?.addEventListener("click", event => {
+			event.stopPropagation();
+			if (viewPanel?.hidden) openView();
+			toggleDrawer(pair);
+		});
+	}
+
+	document.addEventListener("click", event => {
+		if (!viewPanel || viewPanel.hidden) return;
+		const target = event.target as Node | null;
+		if (target && !viewControls?.contains(target)) closeView();
+	});
+
+	zoomInput?.addEventListener("input", () => {
+		const zoom = Number(zoomInput.value);
+		window.flipbook.applySettings({
+			cameraDistance: zoomToCameraDistance(zoom),
+		});
+		setRangeFill(zoomInput);
+	});
+
+	lightInput?.addEventListener("input", () => {
+		const spotLightIntensity = Number(lightInput.value);
+		window.flipbook.applySettings({ spotLightIntensity });
+		setRangeFill(lightInput);
+	});
+
+	freeOrbitButton?.addEventListener("click", event => {
+		event.stopPropagation();
+		const next = !window.flipbook.settings.freeView;
+		window.flipbook.applySettings({ freeView: next });
+		freeOrbitButton.setAttribute("aria-pressed", String(next));
+		freeOrbitButton.classList.toggle("is-active", next);
+	});
+
+	resetViewButton?.addEventListener("click", event => {
+		event.stopPropagation();
+		window.flipbook.applySettings({ freeView: false, cameraDistance: 1.15 });
+		freeOrbitButton?.setAttribute("aria-pressed", "false");
+		freeOrbitButton?.classList.remove("is-active");
+		syncControls();
+	});
+
+	// Prevent book shortcuts/drag handlers from reacting to control interactions.
+	const interactiveElements: (HTMLElement | null)[] = [
+		viewControls,
+		viewToggle,
+		viewPanel,
+		zoomInput,
+		lightInput,
+		freeOrbitButton,
+		resetViewButton,
+	];
+	for (const pair of controlPairs) {
+		interactiveElements.push(pair.item, pair.button, pair.drawer);
+	}
+	for (const el of interactiveElements) {
+		el?.addEventListener("pointerdown", event => event.stopPropagation());
+		el?.addEventListener("keydown", event => event.stopPropagation());
+	}
+
+	syncControls();
 });

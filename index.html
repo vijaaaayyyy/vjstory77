@@ -106,6 +106,56 @@
 				</div>
 			</div>
 		</div>
+
+		<div class="view-controls" id="view-controls">
+			<nav class="island" aria-label="Quick controls">
+				<button id="view-toggle" class="island-btn island-btn--view" type="button" aria-expanded="false" aria-controls="view-panel" aria-label="Open controls">
+					<img class="island-trigger-image" src="/img/controls-trigger.jpg" alt="" aria-hidden="true" />
+				</button>
+			</nav>
+
+			<div id="view-panel" class="view-panel" aria-label="View controls" hidden>
+				<div class="view-item" id="zoom-item">
+					<button id="zoom-icon-button" class="view-icon view-icon--zoom" type="button" aria-expanded="false" aria-controls="zoom-drawer" aria-label="Zoom">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+							<circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" stroke-width="1.8" />
+							<path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+						</svg>
+					</button>
+					<div id="zoom-drawer" class="control-drawer" hidden>
+						<input id="camera-zoom" class="control-range" type="range" min="0.5" max="2" step="0.01" value="0.95" aria-label="Zoom" />
+					</div>
+				</div>
+
+				<div class="view-item" id="light-item">
+					<button id="light-icon-button" class="view-icon view-icon--light" type="button" aria-expanded="false" aria-controls="light-drawer" aria-label="Brightness">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+							<circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8" />
+							<path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+						</svg>
+					</button>
+					<div id="light-drawer" class="control-drawer" hidden>
+						<input id="spot-intensity" class="control-range control-range--light" type="range" min="0" max="100" step="1" value="60" aria-label="Brightness" />
+					</div>
+				</div>
+
+				<div class="view-item" id="orbit-item">
+					<button id="free-orbit-button" class="view-icon view-icon--orbit" type="button" aria-pressed="false" aria-label="Free view">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+							<path d="M7 8 4 12l3 4M17 8l3 4-3 4M9 15l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+				</div>
+
+				<div class="view-item" id="reset-item">
+					<button id="reset-view-button" class="view-icon view-icon--reset" type="button" aria-label="Reset view">
+						<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+							<path d="M7 7.5H4.5V5M4.8 7.2A7 7 0 1 0 6 5.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
 		<script type="module" src="/src/main.ts"></script>
 	</body>
 </html>

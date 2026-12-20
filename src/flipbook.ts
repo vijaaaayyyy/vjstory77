@@ -30,8 +30,9 @@ export default class Flipbook {
 	private pageEdgeColor: number;
 	public readonly settings: FlipbookSettings = {
 		cameraAngle: (Math.PI / 2) * 0.28,
-		cameraDistance: 1.02,
+		cameraDistance: 1.15,
 		cameraFov: 14,
+		freeView: false,
 
 		spotLightX: 250,
 		spotLightY: 500,
@@ -204,10 +205,18 @@ export default class Flipbook {
 		this.spotLight.shadow.bias = -0.0001;
 		this.scene.add(this.spotLight);
 
-		// this.controls = new OrbitControls(
-		// 	this.camera,
-		// 	this.renderer.domElement,
-		// );
+		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+		this.controls.enabled = this.settings.freeView;
+		this.controls.enableDamping = true;
+		this.controls.dampingFactor = 0.06;
+		this.controls.enablePan = true;
+		this.controls.screenSpacePanning = true;
+		// The book uses large world units and the camera clips at 1200/9000,
+		// so orbit limits must match that scale (small values put the camera
+		// inside the book and everything disappears).
+		this.controls.minDistance = this.pageHeight * 1.2;
+		this.controls.maxDistance = this.pageHeight * 7;
+		this.controls.target.set(0, 0, 0);
 
 		this.group = new THREE.Group();
 		this.scene.add(this.group);
@@ -545,7 +554,7 @@ export default class Flipbook {
 			this.stats.begin();
 			this.update(dt);
 			this.stats.end();
-			this.controls?.update?.();
+			if (this.controls?.enabled) this.controls.update();
 
 			requestAnimationFrame(animate);
 		}).bind(this);
@@ -689,7 +698,7 @@ export default class Flipbook {
 		if (!dt) return;
 		this.initCompleted = true;
 
-		if (!this.isChangingFocus && !this.focusedActiveArea) {
+		if (!this.settings.freeView && !this.isChangingFocus && !this.focusedActiveArea) {
 			const progress = this.progress.getValue();
 			const sideShift = this.cameraSideShift.getValue();
 			if (
@@ -813,10 +822,24 @@ export default class Flipbook {
 			newSettings = this.settings; // ensure all updates are triggered
 		}
 
+		if (typeof newSettings.freeView !== "undefined") {
+			this.controls.enabled = this.settings.freeView;
+			if (this.settings.freeView) {
+				// Start orbiting from the current view instead of jumping to
+				// OrbitControls' default position.
+				this.controls.target.set(0, 0, 0);
+				this.controls.update();
+			} else if (!updateAll) {
+				this.controls.target.set(0, 0, 0);
+				void this.restoreCamera(450);
+			}
+		}
+
 		if (
-			newSettings.cameraDistance ||
-			newSettings.cameraAngle ||
-			newSettings.cameraFov
+			!this.settings.freeView &&
+			(newSettings.cameraDistance ||
+				newSettings.cameraAngle ||
+				newSettings.cameraFov)
 		) {
 			this.restoreCamera();
 		}
@@ -824,7 +847,7 @@ export default class Flipbook {
 		if (newSettings.cameraFov) {
 			this.camera.fov = this.settings.cameraFov;
 			this.camera.updateProjectionMatrix();
-			this.restoreCamera();
+			if (!this.settings.freeView) this.restoreCamera();
 		}
 
 		if (
@@ -849,7 +872,7 @@ export default class Flipbook {
 			);
 		}
 
-		if (newSettings.spotLightIntensity) {
+		if (typeof newSettings.spotLightIntensity !== "undefined") {
 			this.spotLight.intensity = this.settings.spotLightIntensity;
 		}
 
@@ -1042,6 +1065,7 @@ export default class Flipbook {
 		preset: "direct" | "page-zoom" | "page-unzoom" = "direct",
 		duration = 0,
 	) {
+		if (this.settings.freeView && preset !== "page-zoom") return;
 		const targetPos = this.getCameraPos(corners);
 
 		// Instant updates are common (every camera tracking tick), so avoid
@@ -1253,6 +1277,12 @@ export default class Flipbook {
 
 				if (area?.goToPage !== undefined) {
 					this.goToPage(area.goToPage);
+				}
+
+				// In free view dragging orbits the camera, so clicks are the
+				// way to open/turn pages: right half = next, left half = back.
+				if (!area && this.settings.freeView) {
+					this.progress.nudge(sceneMousePos.x >= 0 ? 1 : -1);
 				}
 			}
 		}

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bottom Island Controls</title>
+
+	<style>
+		:root {
+			/* === Tweak these to restyle the component ======================== */
+			--view-bottom: 20px;
+			--island-btn-size: 52px;
+			--view-icon-size: 52px;
+			--view-drawer-width: 120px;
+			--battery-height: 44px;
+			--segment-height: 34px;
+			--view-duration: 220ms;
+			--view-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+			--view-bg: #050506;
+			--view-drawer-bg: #0b0b0d;
+			--view-border: rgba(255, 255, 255, 0.1);
+			--view-text: #f5f5f7;
+
+			--zoom-accent: #4da3ff;
+			--light-accent: #ffb347;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			overflow: hidden;
+			font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+			background: radial-gradient(circle at 50% 20%, rgba(255, 190, 90, 0.16), transparent 45%), #080708;
+		}
+
+		/* === Shell ========================================================== */
+		.view-controls {
+			position: fixed;
+			bottom: var(--view-bottom);
+			left: 50%;
+			z-index: 30;
+			transform: translateX(-50%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 14px;
+		}
+
+		/* === Bottom island ================================================== */
+		.island {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			padding: 8px 12px;
+			border: 1px solid var(--view-border);
+			border-radius: 999px;
+			background: var(--view-bg);
+			box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+		}
+
+		.island-btn {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--island-btn-size);
+			height: var(--island-btn-size);
+			padding: 0;
+			border: 1px solid rgba(255, 255, 255, 0.06);
+			border-radius: 50%;
+			background: var(--view-drawer-bg);
+			color: var(--view-text);
+			cursor: pointer;
+			transition: transform 140ms ease, background-color 180ms ease, box-shadow 180ms ease;
+		}
+
+		.island-btn svg { display: block; width: 24px; height: 24px; }
+		.island-btn:hover { transform: scale(1.06); background: #17171a; }
+		.island-btn:active { transform: scale(0.95); }
+
+		.island-btn--view[aria-expanded="true"] {
+			background: var(--zoom-accent);
+			color: #fff;
+			box-shadow: 0 0 0 5px rgba(77, 163, 255, 0.22);
+		}
+
+		.island-btn:focus-visible,
+		.view-icon:focus-visible,
+		.battery:focus-within {
+			outline: none;
+			box-shadow: 0 0 0 5px rgba(10, 132, 255, 0.28), 0 10px 26px rgba(0, 0, 0, 0.3);
+		}
+
+		/* === Icon land above the island ====================================== */
+		.view-panel {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: calc(var(--view-icon-size) * -0.4);
+			transform-origin: bottom center;
+			animation: view-panel-open var(--view-duration) var(--view-ease);
+		}
+
+		.view-panel[hidden] { display: none !important; }
+
+		.view-item {
+			position: relative;
+			width: var(--view-icon-size);
+		}
+
+		.view-item + .view-item { z-index: 1; }
+
+		.view-icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--view-icon-size);
+			height: var(--view-icon-size);
+			padding: 0;
+			border: 1px solid var(--view-border);
+			border-radius: 50%;
+			background: var(--view-bg);
+			color: var(--view-text);
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+			cursor: pointer;
+			opacity: 1;
+			transition: transform 140ms ease, box-shadow 180ms ease, background-color 180ms ease;
+		}
+
+		.view-icon svg { display: block; width: 24px; height: 24px; }
+		.view-icon:hover { transform: translateY(-2px); }
+		.view-icon:active { transform: scale(0.97); }
+		.view-icon--zoom { color: var(--zoom-accent); background: var(--view-bg); }
+		.view-icon--light { color: var(--light-accent); background: var(--view-bg); }
+
+		/* === Pill drawer opens above the clicked icon ======================== */
+		.control-drawer {
+			position: absolute;
+			bottom: calc(100% + 12px);
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			align-items: center;
+			width: var(--view-drawer-width);
+			padding: 10px 14px;
+			border: 1px solid var(--view-border);
+			border-radius: 999px;
+			background: var(--view-drawer-bg);
+			box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+			animation: drawer-open var(--view-duration) var(--view-ease);
+		}
+
+		.control-drawer[hidden] { display: none !important; }
+
+		/* === iOS-style segmented battery gauge ============================== */
+		.battery {
+			--accent: var(--zoom-accent);
+			position: relative;
+			display: flex;
+			align-items: center;
+			flex: 1 1 auto;
+			min-width: 0;
+			height: var(--battery-height);
+			padding-right: 6px;
+			border-radius: 14px;
+		}
+
+		.battery--light { --accent: var(--light-accent); }
+
+		.battery::after {
+			content: "";
+			position: absolute;
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 3px;
+			height: 45%;
+			border-radius: 0 3px 3px 0;
+			background: rgba(255, 255, 255, 0.5);
+		}
+
+		.battery-body {
+			display: flex;
+			align-items: center;
+			gap: 3px;
+			flex: 1 1 auto;
+			height: 100%;
+			padding: 3px;
+			overflow: hidden;
+			border: 2px solid rgba(255, 255, 255, 0.72);
+			border-radius: 14px;
+			background: rgba(255, 255, 255, 0.04);
+			box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+		}
+
+		.battery-segment {
+			position: relative;
+			flex: 1 1 0;
+			min-width: 0;
+			height: var(--segment-height);
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.16);
+			box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+		}
+
+		.battery-segment::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background: var(--accent);
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+			transition: opacity 140ms ease;
+		}
+
+		.battery-segment:nth-child(1)::after { opacity: clamp(0, var(--segments, 0), 1); }
+		.battery-segment:nth-child(2)::after { opacity: clamp(0, calc(var(--segments, 0) - 1), 1); }
+		.battery-segment:nth-child(3)::after { opacity: clamp(0, calc(var(--segments, 0) - 2), 1); }
+		.battery-segment:nth-child(4)::after { opacity: clamp(0, calc(var(--segments, 0) - 3), 1); }
+		.battery-segment:nth-child(5)::after { opacity: clamp(0, calc(var(--segments, 0) - 4), 1); }
+		.battery-segment:nth-child(6)::after { opacity: clamp(0, calc(var(--segments, 0) - 5), 1); }
+
+		.control-range {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		@keyframes view-panel-open {
+			from { opacity: 0; transform: translateY(10px) scale(0.94); }
+			to { opacity: 1; transform: translateY(0) scale(1); }
+		}
+
+		@keyframes drawer-open {
+			from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.94); }
+			to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+		}
+
+		/* === Responsive ===================================================== */
+		@media (max-width: 640px) {
+			:root {
+				--view-bottom: 14px;
+				--island-btn-size: 46px;
+				--view-icon-size: 46px;
+				--view-drawer-width: 105px;
+				--battery-height: 38px;
+				--segment-height: 28px;
+			}
+
+			.island { gap: 4px; padding: 7px 10px; }
+			.island-btn svg { width: 21px; height: 21px; }
+			.view-icon svg { width: 22px; height: 22px; }
+		}
+	</style>
+</head>
+
+<body>
+	<div class="view-controls" id="view-controls">
+		<div id="view-panel" class="view-panel" aria-label="View controls" hidden>
+			<div class="view-item" id="zoom-item">
+				<button id="zoom-icon-button" class="view-icon view-icon--zoom" type="button" aria-expanded="false" aria-controls="zoom-drawer" aria-label="Show zoom control">
+					<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+						<circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" stroke-width="1.8" />
+						<path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+						<path d="M7.7 8.1c.8-.8 1.8-1.2 2.9-1.2" stroke="rgba(255,255,255,0.75)" stroke-width="1" stroke-linecap="round" />
+					</svg>
+				</button>
+				<div id="zoom-drawer" class="control-drawer" hidden>
+					<span class="battery battery--zoom">
+						<span class="battery-body">
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+						</span>
+						<input id="camera-zoom" class="control-range" type="range" min="0.5" max="2" step="0.01" value="0.95" aria-label="Zoom" />
+					</span>
+				</div>
+			</div>
+
+			<div class="view-item" id="light-item">
+				<button id="light-icon-button" class="view-icon view-icon--light" type="button" aria-expanded="false" aria-controls="light-drawer" aria-label="Show light control">
+					<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+						<circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8" />
+						<path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+					</svg>
+				</button>
+				<div id="light-drawer" class="control-drawer" hidden>
+					<span class="battery battery--light">
+						<span class="battery-body">
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+							<span class="battery-segment"></span>
+						</span>
+						<input id="spot-intensity" class="control-range" type="range" min="0" max="100" step="1" value="60" aria-label="Light brightness" />
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<nav class="island" aria-label="Quick controls">
+			<button class="island-btn" type="button" aria-label="Home">
+				<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+					<path d="M4.2 11.1 12 4.4l7.8 6.7M6.6 10v9h10.8v-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+			</button>
+
+			<button class="island-btn" type="button" aria-label="Contact">
+				<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+					<circle cx="12" cy="8.6" r="3.2" stroke="currentColor" stroke-width="1.7" />
+					<path d="M5.8 19c.7-3.1 3.1-4.8 6.2-4.8s5.5 1.7 6.2 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+				</svg>
+			</button>
+
+			<button id="view-toggle" class="island-btn island-btn--view" type="button" aria-expanded="false" aria-controls="view-panel" aria-label="Open view controls">
+				<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true">
+					<path d="M12 4.2v15.6M5.25 8.1l13.5 7.8M18.75 8.1l-13.5 7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+				</svg>
+			</button>
+
+			<button class="island-btn" type="button" aria-label="More">
+				<svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+					<circle cx="5.5" cy="12" r="1.7" />
+					<circle cx="12" cy="12" r="1.7" />
+					<circle cx="18.5" cy="12" r="1.7" />
+				</svg>
+			</button>
+		</nav>
+	</div>
+
+	<script>
+		const viewControls = document.getElementById("view-controls");
+		const viewToggle = document.getElementById("view-toggle");
+		const viewPanel = document.getElementById("view-panel");
+		const zoomInput = document.getElementById("camera-zoom");
+		const lightInput = document.getElementById("spot-intensity");
+
+		const controlPairs = [
+			{
+				item: document.getElementById("zoom-item"),
+				button: document.getElementById("zoom-icon-button"),
+				drawer: document.getElementById("zoom-drawer"),
+			},
+			{
+				item: document.getElementById("light-item"),
+				button: document.getElementById("light-icon-button"),
+				drawer: document.getElementById("light-drawer"),
+			},
+		];
+
+		const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+		const SEGMENT_COUNT = 6;
+
+		const setRangeFill = input => {
+			const min = Number(input.min);
+			const max = Number(input.max);
+			const percent = ((Number(input.value) - min) / (max - min)) * 100;
+			const segments = Math.round((clamp(percent, 0, 100) / 100) * SEGMENT_COUNT);
+			input.parentElement?.style.setProperty("--segments", String(segments));
+		};
+
+		const closeDrawers = () => {
+			for (const pair of controlPairs) {
+				pair.drawer.hidden = true;
+				pair.button.setAttribute("aria-expanded", "false");
+			}
+		};
+
+		const toggleDrawer = active => {
+			const wasOpen = !active.drawer.hidden;
+			closeDrawers();
+			if (wasOpen) return;
+			active.drawer.hidden = false;
+			active.button.setAttribute("aria-expanded", "true");
+		};
+
+		const openView = () => {
+			viewPanel.hidden = false;
+			viewToggle.setAttribute("aria-expanded", "true");
+		};
+
+		const closeView = () => {
+			closeDrawers();
+			viewPanel.hidden = true;
+			viewToggle.setAttribute("aria-expanded", "false");
+		};
+
+		viewToggle.addEventListener("click", event => {
+			event.stopPropagation();
+			if (viewPanel.hidden) openView();
+			else closeView();
+		});
+
+		for (const pair of controlPairs) {
+			pair.button.addEventListener("click", event => {
+				event.stopPropagation();
+				if (viewPanel.hidden) openView();
+				toggleDrawer(pair);
+			});
+		}
+
+		document.addEventListener("click", event => {
+			if (viewPanel.hidden) return;
+			if (!viewControls.contains(event.target)) closeView();
+		});
+
+		zoomInput.addEventListener("input", () => setRangeFill(zoomInput));
+		lightInput.addEventListener("input", () => setRangeFill(lightInput));
+
+		setRangeFill(zoomInput);
+		setRangeFill(lightInput);
+	</script>
+</body>
+</html>

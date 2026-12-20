@@ -1,3 +1,24 @@
+:root {
+	/* Top-right island controls — tweak these to restyle the component. */
+	--view-top: 16px;
+	--view-right: 16px;
+	--island-btn-size: 52px;
+	--view-icon-size: 52px;
+	--view-drawer-width: 120px;
+	--view-duration: 220ms;
+	--view-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	--view-bg: rgba(255, 255, 255, 0.06);
+	--view-drawer-bg: rgba(255, 255, 255, 0.06);
+	--view-panel-bg: transparent;
+	--view-border: rgba(255, 255, 255, 0.14);
+	--view-text: #f5f5f7;
+	--view-muted: rgba(245, 245, 247, 0.82);
+
+	--zoom-accent: #4da3ff;
+	--light-accent: #ffb347;
+}
+
 body {
 	padding: 0;
 	overflow: hidden;
@@ -217,5 +238,290 @@ body {
 	50%,
 	100% {
 		opacity: 0;
+	}
+}
+
+/* ==========================================================================
+   Top-right island controls (macOS-style control center)
+   Sections: island, icon row, sliders, controls, responsive
+   ========================================================================== */
+
+.view-controls {
+	position: fixed;
+	top: var(--view-top);
+	right: var(--view-right);
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+/* Top-right trigger only */
+.island {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.island-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--island-btn-size);
+	height: var(--island-btn-size);
+	padding: 0;
+	border: 1px solid var(--view-border);
+	border-radius: 50%;
+	background: var(--view-bg);
+	color: var(--view-text);
+	box-shadow: none;
+	cursor: pointer;
+	transition: transform 140ms ease, background-color 180ms ease;
+}
+
+.island-btn svg,
+.island-trigger-image {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+.island-trigger-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.island-btn--view {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: hidden;
+}
+
+.island-btn:hover {
+	transform: scale(1.06);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.island-btn:active {
+	transform: scale(0.95);
+}
+
+.island-btn--view:hover,
+.island-btn--view[aria-expanded="true"] {
+	background: transparent;
+	box-shadow: none;
+}
+
+.island-btn:focus-visible,
+.view-icon:focus-visible,
+.control-range:focus-visible {
+	outline: 2px solid rgba(10, 132, 255, 0.7);
+	outline-offset: 3px;
+}
+
+/* Control panel opens below the icon */
+.view-panel {
+	display: flex;
+	flex-direction: row-reverse;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 12px;
+	width: max-content;
+	max-width: 280px;
+	padding: 4px 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	transform-origin: top right;
+	animation: view-panel-open var(--view-duration) var(--view-ease);
+}
+
+.view-panel[hidden] {
+	display: none !important;
+}
+
+.view-item {
+	display: contents;
+}
+
+.view-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--view-icon-size);
+	height: var(--view-icon-size);
+	padding: 0;
+	border: 1px solid var(--view-border);
+	border-radius: 50%;
+	background: var(--view-bg);
+	color: var(--view-text);
+	box-shadow: none;
+	cursor: pointer;
+	opacity: 1;
+	transition: transform 140ms ease, background-color 180ms ease;
+}
+
+.view-icon svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+.view-icon:hover {
+	transform: translateY(-2px);
+}
+
+.view-icon:active {
+	transform: scale(0.97);
+}
+
+.view-icon--zoom {
+	color: var(--zoom-accent);
+}
+
+.view-icon--light {
+	color: var(--light-accent);
+}
+
+.view-icon--zoom[aria-expanded="true"] {
+	background: rgba(77, 163, 255, 0.22);
+}
+
+.view-icon--light[aria-expanded="true"] {
+	background: rgba(255, 179, 71, 0.22);
+}
+
+.view-icon.is-active {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* Bar opens below the icons without an outer box */
+.control-drawer {
+	order: 10;
+	flex: 0 0 100%;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	padding: 10px 0 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	animation: drawer-open var(--view-duration) var(--view-ease);
+}
+
+.control-drawer[hidden] {
+	display: none !important;
+}
+
+/* Plain macOS-style slider: rounded track with a filled portion. */
+.control-range {
+	--accent: var(--zoom-accent);
+	--fill: 50%;
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+	height: 10px;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	background: linear-gradient(
+		to right,
+		var(--accent) 0 var(--fill),
+		rgba(255, 255, 255, 0.16) var(--fill) 100%
+	);
+	cursor: pointer;
+}
+
+.control-range--light {
+	--accent: var(--light-accent);
+}
+
+.control-range::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 18px;
+	height: 18px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.control-range::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes view-panel-open {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.96);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes drawer-open {
+	from {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.96);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+	:root {
+		--view-top: 10px;
+		--view-right: 10px;
+		--island-btn-size: 46px;
+		--view-icon-size: 46px;
+		--view-drawer-width: 105px;
+	}
+
+	.island {
+		gap: 4px;
+		padding: 7px 10px;
+	}
+
+	.island-btn svg {
+		width: 21px;
+		height: 21px;
+	}
+
+	.view-icon svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.control-drawer {
+		padding: 7px 0 0;
 	}
 }
