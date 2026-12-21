@@ -526,3 +526,178 @@ body {
 		padding: 7px 0 0;
 	}
 }
+
+/* Bottom dynamic island ------------------------------------------------- */
+.dock {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: max(18px, env(safe-area-inset-bottom));
+	z-index: 40;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.dock-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px;
+	border-radius: 999px;
+	background: rgba(20, 20, 24, 0.62);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(24px) saturate(180%);
+	backdrop-filter: blur(24px) saturate(180%);
+	pointer-events: auto;
+}
+
+.dock-tab {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.78);
+	cursor: pointer;
+	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s;
+}
+
+.dock-tab svg {
+	width: 22px;
+	height: 22px;
+}
+
+.dock-tab:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	transform: scale(1.08);
+}
+
+.dock-tab:active {
+	transform: scale(0.94);
+}
+
+.dock-tab.is-open {
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+}
+
+.dock-tab:focus-visible,
+.dock-item:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 2px;
+}
+
+.dock-panel {
+	position: absolute;
+	bottom: 68px;
+	transform: translateX(-50%);
+	min-width: 220px;
+	padding: 8px;
+	border-radius: 28px;
+	background: rgba(20, 20, 24, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(28px) saturate(180%);
+	backdrop-filter: blur(28px) saturate(180%);
+	pointer-events: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	transform-origin: var(--origin-x, 50%) 100%;
+}
+
+.dock-panel[hidden] {
+	display: none;
+}
+
+.dock-panel.is-open {
+	animation: dock-pop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes dock-pop {
+	from {
+		opacity: 0;
+		transform: translateX(-50%) scale(0.5) translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(-50%) scale(1) translateY(0);
+	}
+}
+
+.dock-title {
+	padding: 8px 14px 6px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.dock-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 20px;
+	background: transparent;
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.dock-item:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.dock-item:active {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.dock-item-icon {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.dock-item-icon svg {
+	width: 18px;
+	height: 18px;
+}
+
+.dock-item.is-on .dock-item-icon {
+	background: #0a84ff;
+}
+
+@media (max-width: 600px) {
+	.dock {
+		bottom: max(12px, env(safe-area-inset-bottom));
+	}
+
+	.dock-tab {
+		width: 44px;
+		height: 44px;
+	}
+
+	.dock-panel {
+		bottom: 62px;
+	}
+}

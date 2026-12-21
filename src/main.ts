@@ -1,6 +1,7 @@
 import "./style.css";
 import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
+import { initDynamicIsland } from "./dynamic-island";
 
 declare global {
 	interface Window {
@@ -367,6 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
+	initDynamicIsland(window.flipbook);
 
 	/* View controls --------------------------------------------------------- */
 	type ControlPair = {
