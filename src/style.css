@@ -18,7 +18,11 @@
 
 body {
 	padding: 0;
-	overflow: hidden;
+	overflow-x: hidden;
+}
+
+.page-scroll-spacer {
+	height: 200vh;
 }
 
 .flipbook-canvas {

@@ -380,9 +380,7 @@ export default class Flipbook {
 
 		// process interactive areas
 		this.renderer.domElement.addEventListener("mousemove", event => {
-			this.sceneMousePos.x = (event.clientX / window.innerWidth) * 2 - 1;
-			this.sceneMousePos.y =
-				-(event.clientY / window.innerHeight) * 2 + 1;
+			this.setSceneMousePos(event.clientX, event.clientY);
 
 			this.updateCursor();
 		});
@@ -416,9 +414,7 @@ export default class Flipbook {
 		});
 
 		this.renderer.domElement.addEventListener("click", event => {
-			this.sceneMousePos.x = (event.clientX / window.innerWidth) * 2 - 1;
-			this.sceneMousePos.y =
-				-(event.clientY / window.innerHeight) * 2 + 1;
+			this.setSceneMousePos(event.clientX, event.clientY);
 			this.onBookClick(this.sceneMousePos);
 		});
 
@@ -588,10 +584,26 @@ export default class Flipbook {
 		this.controls.enabled = this.settings.freeView;
 	}
 
+	private setSceneMousePos(clientX: number, clientY: number) {
+		const rect = this.renderer.domElement.getBoundingClientRect();
+		this.sceneMousePos.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+		this.sceneMousePos.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+	}
+
+	private isPointOverBook(clientX: number, clientY: number) {
+		this.setSceneMousePos(clientX, clientY);
+		this.raycaster.setFromCamera(this.sceneMousePos, this.camera);
+		return (
+			this.raycaster.intersectObjects(this.pages.map(page => page.mesh))
+				.length > 0
+		);
+	}
+
 	private onWheel(event: WheelEvent) {
 		if (event.ctrlKey) return;
 		if (this.focusedActiveArea || this.isChangingFocus) return;
 		if (this.swipeHandler.isPointerDown()) return;
+		if (!this.isPointOverBook(event.clientX, event.clientY)) return;
 
 		let deltaY = event.deltaY;
 		if (event.deltaMode === 1) deltaY *= 16; // lines to pixels
