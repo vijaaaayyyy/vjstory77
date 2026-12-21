@@ -1,12 +1,18 @@
 import type Flipbook from "./flipbook";
 
 type Action = { label: string; icon: string; run: () => void };
+type DockContent = {
+	element: HTMLElement;
+	onOpen: () => void;
+	onClose: () => void;
+};
+
 type Section = {
 	id: string;
 	label: string;
 	icon: string;
 	actions?: Action[];
-	onSelect?: () => void;
+	content?: DockContent;
 };
 
 const svg = (body: string) =>
@@ -32,7 +38,7 @@ const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
 const decodeEmail = () =>
 	atob(EMAIL_ENCODED.split("").reverse().join(""));
 
-export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) {
+export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	const chapter = (label: string, icon: string, page: number): Action => ({
 		label,
 		icon,
@@ -65,7 +71,7 @@ export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) 
 			id: "settings",
 			label: "Settings",
 			icon: ICONS.settings,
-			onSelect: openSettings,
+			content: settings,
 		},
 		{
 			id: "contact",
@@ -103,12 +109,19 @@ export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) 
 
 	const tabs = new Map<string, HTMLButtonElement>();
 	let openId: string | null = null;
+	let openContent: DockContent | null = null;
 
 	const close = () => {
 		if (!openId) return;
 		tabs.get(openId)?.setAttribute("aria-expanded", "false");
 		tabs.get(openId)?.classList.remove("is-open");
 		openId = null;
+		if (openContent) {
+			openContent.element.hidden = true;
+			document.body.appendChild(openContent.element);
+			openContent.onClose();
+			openContent = null;
+		}
 		panel.classList.remove("is-open");
 		panel.hidden = true;
 	};
@@ -123,6 +136,13 @@ export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) 
 		title.className = "dock-title";
 		title.textContent = section.label;
 		panel.appendChild(title);
+
+		if (section.content) {
+			panel.appendChild(section.content.element);
+			section.content.element.hidden = false;
+			openContent = section.content;
+			section.content.onOpen();
+		}
 
 		for (const action of section.actions ?? []) {
 			const item = document.createElement("button");
@@ -161,17 +181,12 @@ export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) 
 		tab.type = "button";
 		tab.className = "dock-tab";
 		tab.setAttribute("aria-label", section.label);
-		tab.setAttribute("aria-haspopup", section.onSelect ? "false" : "menu");
+		tab.setAttribute("aria-haspopup", "menu");
 		tab.setAttribute("aria-expanded", "false");
 		tab.setAttribute("aria-controls", "dock-panel");
 		tab.innerHTML = section.icon;
 		tab.addEventListener("click", event => {
 			event.stopPropagation();
-			if (section.onSelect) {
-				close();
-				section.onSelect();
-				return;
-			}
 			if (openId === section.id) close();
 			else open(section, tab);
 		});

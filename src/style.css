@@ -1,7 +1,5 @@
 :root {
 	/* Top-right island controls — tweak these to restyle the component. */
-	--view-top: 16px;
-	--view-right: 16px;
 	--view-icon-size: 52px;
 	--view-drawer-width: 120px;
 	--view-duration: 220ms;
@@ -245,52 +243,23 @@ body {
    Sections: island, icon row, sliders, controls, responsive
    ========================================================================== */
 
-.view-controls {
-	position: fixed;
-	top: var(--view-top);
-	right: var(--view-right);
-	z-index: 30;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 10px;
-	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-}
-
 .view-icon:focus-visible,
 .control-range:focus-visible {
 	outline: 2px solid rgba(10, 132, 255, 0.7);
 	outline-offset: 3px;
 }
 
-/* Controls panel: a glass card that opens under the trigger */
+/* Settings controls, hosted inside the dock's Settings panel */
 .view-panel {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
-	width: 260px;
-	padding: 8px;
-	border: 1px solid rgba(255, 255, 255, 0.12);
-	border-radius: 22px;
-	background: rgba(24, 24, 28, 0.72);
-	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-	-webkit-backdrop-filter: blur(28px) saturate(180%);
-	backdrop-filter: blur(28px) saturate(180%);
-	transform-origin: top right;
-	animation: view-panel-open var(--view-duration) var(--view-ease);
+	width: 240px;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 }
 
 .view-panel[hidden] {
 	display: none !important;
-}
-
-.view-title {
-	margin: 6px 12px;
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.45);
 }
 
 .view-item {
@@ -458,18 +427,6 @@ body {
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes view-panel-open {
-	from {
-		opacity: 0;
-		transform: translateY(-8px) scale(0.96);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0) scale(1);
-	}
-}
-
 @keyframes drawer-open {
 	from {
 		opacity: 0;
@@ -490,8 +447,6 @@ body {
 /* Responsive */
 @media (max-width: 640px) {
 	:root {
-		--view-top: 10px;
-		--view-right: 10px;
 		--view-icon-size: 46px;
 		--view-drawer-width: 105px;
 	}
