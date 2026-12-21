@@ -469,7 +469,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	const updateScrollSheet = () => {
 		if (!scrollSheet) return;
 		const offset = Math.max(0, window.innerHeight - window.scrollY);
-		scrollSheet.style.transform = `translate3d(0, ${offset}px, 0)`;
+		const progress = Math.min(1, window.scrollY / window.innerHeight);
+		const bend = Math.sin(progress * Math.PI) * 12;
+		scrollSheet.style.transform = `perspective(1400px) translate3d(0, ${offset}px, 0) rotateX(${-bend}deg)`;
 	};
 	window.addEventListener("scroll", updateScrollSheet, { passive: true });
 	window.addEventListener("resize", updateScrollSheet);
