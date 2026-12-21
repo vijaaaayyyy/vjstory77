@@ -71,6 +71,7 @@ export default class Flipbook {
 	private spineZ: number;
 
 	private controls: OrbitControls;
+	private deskMesh: THREE.Mesh;
 	private stats;
 	private datGui: dat.GUI;
 
@@ -295,11 +296,11 @@ export default class Flipbook {
 		const deskMaterial = new THREE.MeshStandardMaterial({
 			map: deskTexture,
 		});
-		const deskMesh = new THREE.Mesh(deskGeometry, deskMaterial);
-		deskMesh.receiveShadow = true;
-		deskMesh.castShadow = true;
-		deskMesh.renderOrder = 100;
-		this.scene.add(deskMesh);
+		this.deskMesh = new THREE.Mesh(deskGeometry, deskMaterial);
+		this.deskMesh.receiveShadow = true;
+		this.deskMesh.castShadow = true;
+		this.deskMesh.renderOrder = 100;
+		this.scene.add(this.deskMesh);
 
 		this.updateVerticalMode();
 		const settings = { ...(params.settings || {}) };
@@ -824,6 +825,7 @@ export default class Flipbook {
 
 		if (typeof newSettings.freeView !== "undefined") {
 			this.controls.enabled = this.settings.freeView;
+			this.deskMesh.visible = !this.settings.freeView;
 			if (this.settings.freeView) {
 				// Start orbiting from the current view instead of jumping to
 				// OrbitControls' default position.
