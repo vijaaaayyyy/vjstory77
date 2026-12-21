@@ -465,6 +465,16 @@ document.addEventListener("DOMContentLoaded", () => {
 		active.item?.classList.add("is-active");
 	};
 
+	const scrollSheet = document.querySelector<HTMLElement>(".scroll-sheet");
+	const updateScrollSheet = () => {
+		if (!scrollSheet) return;
+		const offset = Math.max(0, window.innerHeight - window.scrollY);
+		scrollSheet.style.transform = `translate3d(0, ${offset}px, 0)`;
+	};
+	window.addEventListener("scroll", updateScrollSheet, { passive: true });
+	window.addEventListener("resize", updateScrollSheet);
+	updateScrollSheet();
+
 	const lockBook = () => document.body.classList.add("ui-locked");
 
 	const unlockBook = () => {
