@@ -1,22 +1,22 @@
 import * as THREE from "three";
 
 type Layout = {
-	length: number;
 	flat: number;
 	rollerY: number;
 	hingeY: number;
 	bendReach: number;
 	halfWidth: number;
+	tipLength: number;
 };
 
 const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
 const TRAVEL_VIEWPORTS = 2;
 const HINGE_RATIO = 0.675;
+const TIP_RATIO = 0.78;
 const ROLLER_RATIO = 0.15;
-const BEND_REACH_RATIO = 0.8;
-const EXTRA_LENGTH_RATIO = 1.5;
-const MAX_BEND = 1.35;
+const BEND_REACH_RATIO = 0.35;
+const MAX_BEND = Math.PI * 0.95;
 const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
@@ -75,9 +75,9 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	};
 
 	const render = (progress: number) => {
-		const fed = progress * layout.length;
+		const fed = progress * layout.tipLength;
 		for (let j = 0; j <= SEGMENTS; j++) {
-			const s = Math.min(fed, (j / SEGMENTS) * layout.length);
+			const s = (j / SEGMENTS) * fed;
 			const { y, z, theta } = pathAt(s);
 			const facing = Math.max(
 				0,
@@ -116,13 +116,29 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const rollerY = -height / 2 - ROLLER_RATIO * height;
 		const flat = hingeY - rollerY;
 		layout = {
-			length: flat + EXTRA_LENGTH_RATIO * height,
 			flat,
 			rollerY,
 			hingeY,
 			bendReach: BEND_REACH_RATIO * height,
 			halfWidth: (width * SHEET_WIDTH_RATIO) / 2,
+			tipLength: 0,
 		};
+		layout.tipLength = findTipLength(-height / 2 + TIP_RATIO * height, height);
+	};
+
+	const findTipLength = (tipY: number, height: number) => {
+		const step = height / 400;
+		let best = layout.flat;
+		let bestY = -Infinity;
+		for (let s = layout.flat; s < layout.flat + 3 * height; s += step) {
+			const { y } = pathAt(s);
+			if (y >= tipY) return s;
+			if (y > bestY) {
+				bestY = y;
+				best = s;
+			}
+		}
+		return best;
 	};
 
 	let target = 0;
