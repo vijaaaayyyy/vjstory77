@@ -527,6 +527,10 @@ body {
 	transform: scale(0.94);
 }
 
+.dock-bar > .dock-tab:nth-of-type(3).is-open {
+	border-radius: 13px;
+}
+
 .dock-tab.is-open {
 	background: rgba(255, 255, 255, 0.18);
 	color: #fff;
