@@ -527,7 +527,7 @@ body {
 }
 
 .dock-tab.is-open {
-	border-radius: 13px;
+	border-radius: 50%;
 	background: rgba(255, 255, 255, 0.18);
 	color: #fff;
 }
