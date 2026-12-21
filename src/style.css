@@ -396,6 +396,7 @@ body {
 	color: var(--light-accent);
 }
 
+
 .view-icon--zoom[aria-expanded="true"] {
 	background: rgba(77, 163, 255, 0.22);
 }
