@@ -11,7 +11,8 @@ type Layout = {
 
 const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
-const TRAVEL_VIEWPORTS = 2;
+const TRAVEL_VIEWPORTS = 4;
+const CORNER_RADIUS = 28;
 const HINGE_RATIO = 0.675;
 const TIP_RATIO = 0.78;
 const ROLLER_RATIO = 0.15;
@@ -32,6 +33,8 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const vertexCount = (SEGMENTS + 1) * 2;
 	const positions = new Float32Array(vertexCount * 3);
 	const colors = new Float32Array(vertexCount * 3);
+	const sides = new Float32Array(vertexCount);
+	const tips = new Float32Array(vertexCount);
 	const indices: number[] = [];
 	for (let j = 0; j < SEGMENTS; j++) {
 		const a = j * 2;
@@ -40,18 +43,42 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const geometry = new THREE.BufferGeometry();
 	geometry.setIndex(indices);
 	geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-	geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-	scene.add(
-		new THREE.Mesh(
-			geometry,
-			new THREE.MeshBasicMaterial({
-				vertexColors: true,
-				transparent: true,
-				opacity: 0.86,
-				side: THREE.DoubleSide,
-			}),
-		),
-	);
+	geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+	geometry.setAttribute("aSide", new THREE.BufferAttribute(sides, 1));
+	geometry.setAttribute("aTip", new THREE.BufferAttribute(tips, 1));
+	const material = new THREE.ShaderMaterial({
+		uniforms: { uWidth: { value: 1 } },
+		vertexShader: `
+			attribute vec3 aColor;
+			attribute float aSide;
+			attribute float aTip;
+			varying vec3 vColor;
+			varying float vSide;
+			varying float vTip;
+			void main() {
+				vColor = aColor;
+				vSide = aSide;
+				vTip = aTip;
+				gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+			}
+		`,
+		fragmentShader: `
+			uniform float uWidth;
+			varying vec3 vColor;
+			varying float vSide;
+			varying float vTip;
+			void main() {
+				float edge = min(vSide, uWidth - vSide);
+				if (edge < ${CORNER_RADIUS.toFixed(1)} && vTip < ${CORNER_RADIUS.toFixed(1)}) {
+					if (distance(vec2(edge, vTip), vec2(${CORNER_RADIUS.toFixed(1)})) > ${CORNER_RADIUS.toFixed(1)}) discard;
+				}
+				gl_FragColor = vec4(vColor, 0.86);
+			}
+		`,
+		transparent: true,
+		side: THREE.DoubleSide,
+	});
+	scene.add(new THREE.Mesh(geometry, material));
 
 	let layout: Layout;
 
@@ -85,17 +112,23 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			);
 			const brightness = 0.82 + 0.18 * facing - 0.1 * (theta / MAX_BEND);
 			for (let side = 0; side < 2; side++) {
-				const v = (j * 2 + side) * 3;
+				const row = j * 2 + side;
+				const v = row * 3;
 				positions[v] = side === 0 ? -layout.halfWidth : layout.halfWidth;
 				positions[v + 1] = y;
 				positions[v + 2] = z;
 				colors[v] = PAPER.r * brightness;
 				colors[v + 1] = PAPER.g * brightness;
 				colors[v + 2] = PAPER.b * brightness;
+				sides[row] = side === 0 ? 0 : 2 * layout.halfWidth;
+				tips[row] = fed - s;
 			}
 		}
 		geometry.attributes.position.needsUpdate = true;
-		geometry.attributes.color.needsUpdate = true;
+		geometry.attributes.aColor.needsUpdate = true;
+		geometry.attributes.aSide.needsUpdate = true;
+		geometry.attributes.aTip.needsUpdate = true;
+		material.uniforms.uWidth.value = 2 * layout.halfWidth;
 		renderer.render(scene, camera);
 	};
 
