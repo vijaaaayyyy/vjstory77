@@ -2,6 +2,7 @@ import "./style.css";
 import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
+import { initPaperScroll } from "./paperScroll";
 
 declare global {
 	interface Window {
@@ -465,18 +466,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		active.item?.classList.add("is-active");
 	};
 
-	const scrollSheet = document.querySelector<HTMLElement>(".scroll-sheet");
-	const updateScrollSheet = () => {
-		if (!scrollSheet) return;
-		const progress = Math.min(1, window.scrollY / (window.innerHeight * 2));
-		const offset = window.innerHeight * (1 - progress);
-		const roll = 20 + (1 - progress) * 70;
-		scrollSheet.style.transform = `translate3d(0, ${offset}px, 0)`;
-		scrollSheet.style.borderRadius = `45% 45% 0 0 / ${roll}px ${roll}px 0 0`;
-	};
-	window.addEventListener("scroll", updateScrollSheet, { passive: true });
-	window.addEventListener("resize", updateScrollSheet);
-	updateScrollSheet();
+	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
+	if (paperCanvas) initPaperScroll(paperCanvas);
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 
