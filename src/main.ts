@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (!scrollSheet) return;
 		const offset = Math.max(0, window.innerHeight - window.scrollY);
 		const progress = Math.min(1, window.scrollY / window.innerHeight);
-		const roll = Math.sin(progress * Math.PI) * 90;
+		const roll = 20 + (1 - progress) * 70;
 		scrollSheet.style.transform = `translate3d(0, ${offset}px, 0)`;
 		scrollSheet.style.borderRadius = `45% 45% 0 0 / ${roll}px ${roll}px 0 0`;
 	};
