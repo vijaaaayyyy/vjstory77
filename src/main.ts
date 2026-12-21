@@ -470,14 +470,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (!scrollSheet) return;
 		const offset = Math.max(0, window.innerHeight - window.scrollY);
 		const progress = Math.min(1, window.scrollY / window.innerHeight);
-		const sag = Math.sin(progress * Math.PI) * 60;
-		const steps = 24;
-		const topEdge = Array.from({ length: steps + 1 }, (_, i) => {
-			const t = i / steps;
-			return `${t * 100}% ${sag * (1 - Math.pow(2 * t - 1, 2))}px`;
-		});
+		const roll = Math.sin(progress * Math.PI) * 90;
 		scrollSheet.style.transform = `translate3d(0, ${offset}px, 0)`;
-		scrollSheet.style.clipPath = `polygon(${topEdge.join(", ")}, 100% 100%, 0 100%)`;
+		scrollSheet.style.borderRadius = `45% 45% 0 0 / ${roll}px ${roll}px 0 0`;
 	};
 	window.addEventListener("scroll", updateScrollSheet, { passive: true });
 	window.addEventListener("resize", updateScrollSheet);
