@@ -90,6 +90,7 @@ export default class Flipbook {
 	private isVerticalMode = false;
 	private swipeHandler: SwipeHandler;
 	private wheelTurnActive = false;
+	private dragTurned = false;
 	private wheelDirection = 0;
 	private wheelEndTimeout?: number;
 	private lastCameraProgress = NaN;
@@ -565,6 +566,7 @@ export default class Flipbook {
 
 	private onSwipeStart() {
 		if (this.focusedActiveArea || this.isChangingFocus) return;
+		this.dragTurned = false;
 
 		// A real drag takes priority over an in-progress scroll turn.
 		window.clearTimeout(this.wheelEndTimeout);
@@ -583,6 +585,7 @@ export default class Flipbook {
 	private onSwipeEnd() {
 		this.progress.release();
 		this.cameraSideShift.release();
+		this.controls.enabled = this.settings.freeView;
 	}
 
 	private onWheel(event: WheelEvent) {
@@ -645,6 +648,15 @@ export default class Flipbook {
 	private onSwipeMove(swipe: Swipe) {
 		const deltaX = swipe.x - swipe.prevX;
 		if (!deltaX) return;
+
+		// A mostly horizontal drag turns pages, so it must not also orbit the camera.
+		if (
+			this.settings.freeView &&
+			Math.abs(swipe.x - swipe.startX) > Math.abs(swipe.y - swipe.startY) + 4
+		) {
+			this.dragTurned = true;
+			this.controls.enabled = false;
+		}
 		const progressDelta = this.swipeDeltaToProgress(deltaX);
 
 		if (!this.cameraSideShift.locked && !this.progress.locked) {
@@ -785,8 +797,6 @@ export default class Flipbook {
 		this.group.position.x = newPoint.x;
 		this.group.position.z = newPoint.z;
 
-		const liftTarget = this.settings.freeView ? this.pageHeight * 0.25 : 0;
-		this.group.position.y += (liftTarget - this.group.position.y) * 0.1;
 
 		if (!this.focusedActiveArea || this.isChangingFocus) {
 			this.render();
@@ -829,12 +839,25 @@ export default class Flipbook {
 		if (typeof newSettings.freeView !== "undefined") {
 			this.controls.enabled = this.settings.freeView;
 			this.deskMesh.visible = !this.settings.freeView;
+			const liftY = this.settings.freeView ? this.pageHeight * 0.25 : 0;
+			gsap.to(this.group.position, {
+				y: liftY,
+				duration: 0.5,
+				ease: "power2.inOut",
+				overwrite: "auto",
+			});
 			if (this.settings.freeView) {
 				// Start orbiting from the current view instead of jumping to
 				// OrbitControls' default position.
-				this.controls.target.set(0, this.pageHeight * 0.25, 0);
+				gsap.to(this.controls.target, {
+					y: liftY,
+					duration: 0.5,
+					ease: "power2.inOut",
+					overwrite: "auto",
+				});
 				this.controls.update();
 			} else if (!updateAll) {
+				gsap.killTweensOf(this.controls.target);
 				this.controls.target.set(0, 0, 0);
 				void this.restoreCamera(450);
 			}
@@ -1098,6 +1121,7 @@ export default class Flipbook {
 		}
 
 		const ease = "power2.inOut";
+		gsap.killTweensOf([this.camera.position, this.camera.quaternion]);
 
 		gsap.to(this.camera.position, {
 			z: targetPos.position.z,
@@ -1286,7 +1310,7 @@ export default class Flipbook {
 
 				// In free view dragging orbits the camera, so clicks are the
 				// way to open/turn pages: right half = next, left half = back.
-				if (!area && this.settings.freeView) {
+				if (!area && this.settings.freeView && !this.dragTurned) {
 					this.progress.nudge(sceneMousePos.x >= 0 ? 1 : -1);
 				}
 			}
