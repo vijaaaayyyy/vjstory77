@@ -785,6 +785,9 @@ export default class Flipbook {
 		this.group.position.x = newPoint.x;
 		this.group.position.z = newPoint.z;
 
+		const liftTarget = this.settings.freeView ? this.pageHeight * 0.25 : 0;
+		this.group.position.y += (liftTarget - this.group.position.y) * 0.1;
+
 		if (!this.focusedActiveArea || this.isChangingFocus) {
 			this.render();
 		}
@@ -829,7 +832,7 @@ export default class Flipbook {
 			if (this.settings.freeView) {
 				// Start orbiting from the current view instead of jumping to
 				// OrbitControls' default position.
-				this.controls.target.set(0, 0, 0);
+				this.controls.target.set(0, this.pageHeight * 0.25, 0);
 				this.controls.update();
 			} else if (!updateAll) {
 				this.controls.target.set(0, 0, 0);
