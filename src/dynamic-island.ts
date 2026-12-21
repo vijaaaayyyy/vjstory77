@@ -194,9 +194,13 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		bar.appendChild(tab);
 	}
 
-	document.addEventListener("click", event => {
-		if (openId && !root.contains(event.target as Node)) close();
-	});
+	document.addEventListener(
+		"pointerdown",
+		event => {
+			if (openId && !root.contains(event.target as Node)) close();
+		},
+		true,
+	);
 	document.addEventListener("keydown", event => {
 		if (event.key === "Escape") close();
 	});

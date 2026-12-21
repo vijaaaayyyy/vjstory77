@@ -441,7 +441,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	};
 
-	const closeDrawers = () => {
+	const syncFreeView = () => {
+			if (!freeOrbitButton) return;
+			const on = window.flipbook.settings.freeView;
+			freeOrbitButton.setAttribute("aria-checked", String(on));
+			freeOrbitButton.classList.toggle("is-active", on);
+		};
+
+		const closeDrawers = () => {
 		for (const pair of controlPairs) {
 			if (pair.drawer) pair.drawer.hidden = true;
 			pair.button?.setAttribute("aria-expanded", "false");
@@ -536,7 +543,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	initDynamicIsland(window.flipbook, {
 		element: viewPanel,
-		onOpen: lockBook,
+		onOpen: () => {
+				syncFreeView();
+				syncControls();
+				lockBook();
+			},
 		onClose: unlockBook,
 	});
 
