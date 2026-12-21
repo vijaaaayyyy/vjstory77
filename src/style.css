@@ -330,21 +330,19 @@ body {
 	outline-offset: 3px;
 }
 
-/* Control panel opens below the icon */
+/* Controls panel: a glass card that opens under the trigger */
 .view-panel {
 	display: flex;
-	flex-direction: row-reverse;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: flex-start;
-	gap: 12px;
-	width: max-content;
-	max-width: 280px;
-	padding: 4px 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
+	flex-direction: column;
+	gap: 2px;
+	width: 260px;
+	padding: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 22px;
+	background: rgba(24, 24, 28, 0.72);
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(28px) saturate(180%);
+	backdrop-filter: blur(28px) saturate(180%);
 	transform-origin: top right;
 	animation: view-panel-open var(--view-duration) var(--view-ease);
 }
@@ -353,39 +351,67 @@ body {
 	display: none !important;
 }
 
+.view-title {
+	margin: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+}
+
 .view-item {
-	display: contents;
+	display: flex;
+	flex-direction: column;
+}
+
+.view-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 14px;
+	background: transparent;
+	color: var(--view-text);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+
+.view-row:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.view-row:active {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.view-row:focus-visible,
+.control-range:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 2px;
 }
 
 .view-icon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--view-icon-size);
-	height: var(--view-icon-size);
-	padding: 0;
-	border: 1px solid var(--view-border);
-	border-radius: 50%;
-	background: var(--view-bg);
+	display: grid;
+	place-items: center;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.1);
 	color: var(--view-text);
-	box-shadow: none;
-	cursor: pointer;
-	opacity: 1;
-	transition: transform 140ms ease, background-color 180ms ease;
 }
 
 .view-icon svg {
 	display: block;
-	width: 24px;
-	height: 24px;
-}
-
-.view-icon:hover {
-	transform: translateY(-2px);
-}
-
-.view-icon:active {
-	transform: scale(0.97);
+	width: 18px;
+	height: 18px;
 }
 
 .view-icon--zoom {
@@ -396,30 +422,56 @@ body {
 	color: var(--light-accent);
 }
 
-
-.view-icon--zoom[aria-expanded="true"] {
-	background: rgba(77, 163, 255, 0.22);
+.view-label {
+	flex: 1 1 auto;
 }
 
-.view-icon--light[aria-expanded="true"] {
-	background: rgba(255, 179, 71, 0.22);
+.view-chevron {
+	width: 16px;
+	height: 16px;
+	color: rgba(255, 255, 255, 0.4);
+	transition: transform 200ms ease;
 }
 
-.view-icon.is-active {
-	background: rgba(255, 255, 255, 0.2);
+.view-row[aria-expanded="true"] .view-chevron {
+	transform: rotate(180deg);
 }
 
-/* Bar opens below the icons without an outer box */
+.view-switch {
+	position: relative;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.18);
+	transition: background-color 200ms ease;
+}
+
+.view-switch::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	transition: transform 220ms var(--view-ease);
+}
+
+.view-row[aria-checked="true"] .view-switch {
+	background: #34c759;
+}
+
+.view-row[aria-checked="true"] .view-switch::after {
+	transform: translateX(18px);
+}
+
 .control-drawer {
-	order: 10;
-	flex: 0 0 100%;
 	display: flex;
 	align-items: center;
-	width: 100%;
-	padding: 10px 0 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
+	padding: 2px 12px 12px 52px;
 	animation: drawer-open var(--view-duration) var(--view-ease);
 }
 
@@ -488,13 +540,18 @@ body {
 @keyframes drawer-open {
 	from {
 		opacity: 0;
-		transform: translateY(-6px) scale(0.96);
+		transform: translateY(-6px);
 	}
 
 	to {
 		opacity: 1;
-		transform: translateY(0) scale(1);
+		transform: translateY(0);
 	}
+}
+
+/* Hold the book still while a settings menu is open */
+.ui-locked #flipbook-container {
+	pointer-events: none;
 }
 
 /* Responsive */

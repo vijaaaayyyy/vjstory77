@@ -368,7 +368,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initDynamicIsland(window.flipbook);
 
 	/* View controls --------------------------------------------------------- */
 	type ControlPair = {
@@ -397,6 +396,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	) as HTMLButtonElement | null;
 	const resetViewButton = document.getElementById(
 		"reset-view-button",
+	) as HTMLButtonElement | null;
+	const fullscreenButton = document.getElementById(
+		"fullscreen-button",
 	) as HTMLButtonElement | null;
 
 	const controlPairs: ControlPair[] = [
@@ -466,6 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (!viewPanel) return;
 		viewPanel.hidden = false;
 		viewToggle?.setAttribute("aria-expanded", "true");
+		document.body.classList.add("ui-locked");
 	};
 
 	const closeView = () => {
@@ -473,7 +476,24 @@ document.addEventListener("DOMContentLoaded", () => {
 		closeDrawers();
 		viewPanel.hidden = true;
 		viewToggle?.setAttribute("aria-expanded", "false");
+		document.body.classList.remove("ui-locked");
 	};
+
+	window.addEventListener(
+		"wheel",
+		event => {
+			if (document.body.classList.contains("ui-locked")) {
+				event.stopImmediatePropagation();
+			}
+		},
+		{ capture: true, passive: true },
+	);
+
+	fullscreenButton?.addEventListener("click", event => {
+		event.stopPropagation();
+		if (document.fullscreenElement) void document.exitFullscreen();
+		else void document.documentElement.requestFullscreen?.();
+	});
 
 	viewToggle?.addEventListener("click", event => {
 		event.stopPropagation();
@@ -542,6 +562,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		el?.addEventListener("pointerdown", event => event.stopPropagation());
 		el?.addEventListener("keydown", event => event.stopPropagation());
 	}
+
+	initDynamicIsland(window.flipbook, () => viewToggle?.click());
 
 	syncControls();
 });

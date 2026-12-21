@@ -1,7 +1,13 @@
 import type Flipbook from "./flipbook";
 
-type Action = { label: string; icon: string; run: () => void; pressedId?: string };
-type Section = { id: string; label: string; icon: string; actions: Action[] };
+type Action = { label: string; icon: string; run: () => void };
+type Section = {
+	id: string;
+	label: string;
+	icon: string;
+	actions?: Action[];
+	onSelect?: () => void;
+};
 
 const svg = (body: string) =>
 	`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -18,9 +24,6 @@ const ICONS = {
 	folder: svg('<path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'),
 	share: svg('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'),
 	grad: svg('<path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>'),
-	orbit: svg('<path d="M7 8 4 12l3 4M17 8l3 4-3 4M9 15l6-6"/>'),
-	reset: svg('<path d="M7 7.5H4.5V5M4.8 7.2A7 7 0 1 0 6 5.7"/>'),
-	expand: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
 	github: svg('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'),
 	mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
 };
@@ -29,10 +32,7 @@ const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
 const decodeEmail = () =>
 	atob(EMAIL_ENCODED.split("").reverse().join(""));
 
-export function initDynamicIsland(flipbook: Flipbook) {
-	const clickExisting = (id: string) =>
-		document.getElementById(id)?.click();
-
+export function initDynamicIsland(flipbook: Flipbook, openSettings: () => void) {
 	const chapter = (label: string, icon: string, page: number): Action => ({
 		label,
 		icon,
@@ -65,27 +65,7 @@ export function initDynamicIsland(flipbook: Flipbook) {
 			id: "settings",
 			label: "Settings",
 			icon: ICONS.settings,
-			actions: [
-				{
-					label: "Free View",
-					icon: ICONS.orbit,
-					pressedId: "free-orbit-button",
-					run: () => clickExisting("free-orbit-button"),
-				},
-				{
-					label: "Reset View",
-					icon: ICONS.reset,
-					run: () => clickExisting("reset-view-button"),
-				},
-				{
-					label: "Fullscreen",
-					icon: ICONS.expand,
-					run: () => {
-						if (document.fullscreenElement) void document.exitFullscreen();
-						else void document.documentElement.requestFullscreen?.();
-					},
-				},
-			],
+			onSelect: openSettings,
 		},
 		{
 			id: "contact",
@@ -133,17 +113,6 @@ export function initDynamicIsland(flipbook: Flipbook) {
 		panel.hidden = true;
 	};
 
-	const syncPressed = () => {
-		panel
-			.querySelectorAll<HTMLButtonElement>("[data-pressed-id]")
-			.forEach(btn => {
-				const src = document.getElementById(btn.dataset.pressedId!);
-				const on = src?.getAttribute("aria-pressed") === "true";
-				btn.classList.toggle("is-on", on);
-				btn.setAttribute("aria-checked", String(on));
-			});
-	};
-
 	const open = (section: Section, tab: HTMLButtonElement) => {
 		close();
 		openId = section.id;
@@ -155,23 +124,20 @@ export function initDynamicIsland(flipbook: Flipbook) {
 		title.textContent = section.label;
 		panel.appendChild(title);
 
-		for (const action of section.actions) {
+		for (const action of section.actions ?? []) {
 			const item = document.createElement("button");
 			item.type = "button";
 			item.className = "dock-item";
 			item.setAttribute("role", "menuitem");
 			item.innerHTML = `<span class="dock-item-icon">${action.icon}</span><span class="dock-item-label"></span>`;
 			item.querySelector(".dock-item-label")!.textContent = action.label;
-			if (action.pressedId) item.dataset.pressedId = action.pressedId;
 			item.addEventListener("click", () => {
 				action.run();
-				if (action.pressedId) syncPressed();
-				else close();
+				close();
 			});
 			panel.appendChild(item);
 		}
 
-		// Center the panel over the tapped icon, clamped to the viewport.
 		panel.hidden = false;
 		const tabRect = tab.getBoundingClientRect();
 		const half = panel.offsetWidth / 2;
@@ -188,7 +154,6 @@ export function initDynamicIsland(flipbook: Flipbook) {
 
 		tab.setAttribute("aria-expanded", "true");
 		tab.classList.add("is-open");
-		syncPressed();
 	};
 
 	for (const section of sections) {
@@ -196,12 +161,17 @@ export function initDynamicIsland(flipbook: Flipbook) {
 		tab.type = "button";
 		tab.className = "dock-tab";
 		tab.setAttribute("aria-label", section.label);
-		tab.setAttribute("aria-haspopup", "menu");
+		tab.setAttribute("aria-haspopup", section.onSelect ? "false" : "menu");
 		tab.setAttribute("aria-expanded", "false");
 		tab.setAttribute("aria-controls", "dock-panel");
 		tab.innerHTML = section.icon;
 		tab.addEventListener("click", event => {
 			event.stopPropagation();
+			if (section.onSelect) {
+				close();
+				section.onSelect();
+				return;
+			}
 			if (openId === section.id) close();
 			else open(section, tab);
 		});
