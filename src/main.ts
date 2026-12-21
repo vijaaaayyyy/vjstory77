@@ -379,9 +379,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	const viewControls = document.getElementById(
 		"view-controls",
 	) as HTMLDivElement | null;
-	const viewToggle = document.getElementById(
-		"view-toggle",
-	) as HTMLButtonElement | null;
 	const viewPanel = document.getElementById(
 		"view-panel",
 	) as HTMLDivElement | null;
@@ -467,7 +464,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	const openView = () => {
 		if (!viewPanel) return;
 		viewPanel.hidden = false;
-		viewToggle?.setAttribute("aria-expanded", "true");
 		document.body.classList.add("ui-locked");
 	};
 
@@ -475,8 +471,12 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (!viewPanel) return;
 		closeDrawers();
 		viewPanel.hidden = true;
-		viewToggle?.setAttribute("aria-expanded", "false");
 		document.body.classList.remove("ui-locked");
+	};
+
+	const toggleView = () => {
+		if (viewPanel?.hidden) openView();
+		else closeView();
 	};
 
 	window.addEventListener(
@@ -493,12 +493,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		event.stopPropagation();
 		if (document.fullscreenElement) void document.exitFullscreen();
 		else void document.documentElement.requestFullscreen?.();
-	});
-
-	viewToggle?.addEventListener("click", event => {
-		event.stopPropagation();
-		if (viewPanel?.hidden) openView();
-		else closeView();
 	});
 
 	for (const pair of controlPairs) {
@@ -548,7 +542,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	// Prevent book shortcuts/drag handlers from reacting to control interactions.
 	const interactiveElements: (HTMLElement | null)[] = [
 		viewControls,
-		viewToggle,
 		viewPanel,
 		zoomInput,
 		lightInput,
@@ -563,7 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		el?.addEventListener("keydown", event => event.stopPropagation());
 	}
 
-	initDynamicIsland(window.flipbook, () => viewToggle?.click());
+	initDynamicIsland(window.flipbook, toggleView);
 
 	syncControls();
 });

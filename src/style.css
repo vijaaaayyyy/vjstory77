@@ -2,7 +2,6 @@
 	/* Top-right island controls — tweak these to restyle the component. */
 	--view-top: 16px;
 	--view-right: 16px;
-	--island-btn-size: 52px;
 	--view-icon-size: 52px;
 	--view-drawer-width: 120px;
 	--view-duration: 220ms;
@@ -258,50 +257,6 @@ body {
 	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 }
 
-/* Top-right trigger only */
-.island {
-	display: flex;
-	align-items: center;
-	gap: 0;
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-}
-
-.island-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--island-btn-size);
-	height: var(--island-btn-size);
-	padding: 0;
-	border: 1px solid var(--view-border);
-	border-radius: 50%;
-	background: var(--view-bg);
-	color: var(--view-text);
-	box-shadow: none;
-	cursor: pointer;
-	transition: transform 140ms ease, background-color 180ms ease;
-}
-
-.island-btn svg {
-	display: block;
-	width: 24px;
-	height: 24px;
-}
-
-.island-btn:hover {
-	transform: scale(1.06);
-	background: rgba(255, 255, 255, 0.12);
-}
-
-.island-btn:active {
-	transform: scale(0.95);
-}
-
-.island-btn:focus-visible,
 .view-icon:focus-visible,
 .control-range:focus-visible {
 	outline: 2px solid rgba(10, 132, 255, 0.7);
@@ -537,19 +492,8 @@ body {
 	:root {
 		--view-top: 10px;
 		--view-right: 10px;
-		--island-btn-size: 46px;
 		--view-icon-size: 46px;
 		--view-drawer-width: 105px;
-	}
-
-	.island {
-		gap: 4px;
-		padding: 7px 10px;
-	}
-
-	.island-btn svg {
-		width: 21px;
-		height: 21px;
 	}
 
 	.view-icon svg {
