@@ -11,7 +11,6 @@ type Layout = {
 
 const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
-const TRAVEL_VIEWPORTS = 4;
 const CORNER_RADIUS = 28;
 const HINGE_RATIO = 0.675;
 const TIP_RATIO = 0.78;
@@ -191,7 +190,8 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	};
 
 	const onScroll = () => {
-		target = Math.min(1, window.scrollY / (window.innerHeight * TRAVEL_VIEWPORTS));
+		const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+		target = Math.min(1, window.scrollY / maxScroll);
 		requestTick();
 	};
 
