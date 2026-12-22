@@ -35,7 +35,7 @@ const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
 const SHEET_GAP = 2;
-const SHEET_TIP_GAP = 16;
+const SHEET_TIP_GAP = 40;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const SHEET_COLORS = [
 	new THREE.Color(0xf6f0e0),
