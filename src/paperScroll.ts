@@ -18,6 +18,7 @@ type Sheet = {
 	color: THREE.Color;
 	zOffset: number;
 	tipInset: number;
+	restFed: number;
 	maxFed: number;
 	start: number;
 	end: number;
@@ -111,7 +112,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.renderOrder = zOffset;
 		scene.add(mesh);
-		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, maxFed: 0, start, end };
+		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, restFed: 0, maxFed: 0, start, end };
 	};
 
 	const sheets = SHEET_COLORS.map((color, i) =>
@@ -147,7 +148,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 
 	const renderSheet = (sheet: Sheet, progress: number) => {
 		const local = Math.max(0, Math.min(1, (progress - sheet.start) / (sheet.end - sheet.start)));
-		const fed = local * sheet.maxFed;
+		const fed = sheet.restFed + local * (sheet.maxFed - sheet.restFed);
 		for (let j = 0; j <= SEGMENTS; j++) {
 			const s = (j / SEGMENTS) * fed;
 			const { y, z, theta } = pathAt(s);
@@ -204,9 +205,10 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			bendReach: BEND_REACH_RATIO * height,
 			halfWidth: (width * SHEET_WIDTH_RATIO) / 2,
 		};
-		for (const sheet of sheets) {
+		sheets.forEach((sheet, i) => {
+			sheet.restFed = i === 0 ? layout.flat : 0;
 			sheet.maxFed = findFeedLength(-height / 2 + TIP_RATIO * height - sheet.tipInset, height);
-		}
+		});
 	};
 
 	const findFeedLength = (tipY: number, height: number) => {
