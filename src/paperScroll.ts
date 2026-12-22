@@ -6,7 +6,6 @@ type Layout = {
 	hingeY: number;
 	bendReach: number;
 	halfWidth: number;
-	tipLength: number;
 };
 
 type Sheet = {
@@ -19,6 +18,7 @@ type Sheet = {
 	color: THREE.Color;
 	zOffset: number;
 	tipInset: number;
+	maxFed: number;
 	start: number;
 	end: number;
 };
@@ -27,7 +27,7 @@ const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
 const CORNER_RADIUS = 28;
 const HINGE_RATIO = 0.675;
-const TIP_RATIO = 1.05;
+const TIP_RATIO = 1;
 const ROLLER_RATIO = 0.15;
 const BEND_REACH_RATIO = 0.3;
 const MAX_BEND = Math.PI * 0.42;
@@ -111,7 +111,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.renderOrder = zOffset;
 		scene.add(mesh);
-		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, start, end };
+		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, maxFed: 0, start, end };
 	};
 
 	const sheets = SHEET_COLORS.map((color, i) =>
@@ -147,7 +147,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 
 	const renderSheet = (sheet: Sheet, progress: number) => {
 		const local = Math.max(0, Math.min(1, (progress - sheet.start) / (sheet.end - sheet.start)));
-		const fed = local * (layout.tipLength - sheet.tipInset);
+		const fed = local * sheet.maxFed;
 		for (let j = 0; j <= SEGMENTS; j++) {
 			const s = (j / SEGMENTS) * fed;
 			const { y, z, theta } = pathAt(s);
@@ -203,12 +203,13 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			hingeY,
 			bendReach: BEND_REACH_RATIO * height,
 			halfWidth: (width * SHEET_WIDTH_RATIO) / 2,
-			tipLength: 0,
 		};
-		layout.tipLength = findTipLength(-height / 2 + TIP_RATIO * height, height);
+		for (const sheet of sheets) {
+			sheet.maxFed = findFeedLength(-height / 2 + TIP_RATIO * height - sheet.tipInset, height);
+		}
 	};
 
-	const findTipLength = (tipY: number, height: number) => {
+	const findFeedLength = (tipY: number, height: number) => {
 		const step = height / 400;
 		let best = layout.flat;
 		let bestY = -Infinity;
