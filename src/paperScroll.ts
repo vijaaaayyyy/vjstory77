@@ -18,6 +18,7 @@ type Sheet = {
 	tips: Float32Array;
 	color: THREE.Color;
 	zOffset: number;
+	tipInset: number;
 	start: number;
 	end: number;
 };
@@ -34,6 +35,7 @@ const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
 const SHEET_GAP = 2;
+const SHEET_TIP_GAP = 16;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const SHEET_COLORS = [
 	new THREE.Color(0xf6f0e0),
@@ -56,7 +58,13 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
 	}
 
-	const createSheet = (color: THREE.Color, zOffset: number, start: number, end: number): Sheet => {
+	const createSheet = (
+		color: THREE.Color,
+		zOffset: number,
+		tipInset: number,
+		start: number,
+		end: number,
+	): Sheet => {
 		const vertexCount = (SEGMENTS + 1) * 2;
 		const positions = new Float32Array(vertexCount * 3);
 		const colors = new Float32Array(vertexCount * 3);
@@ -103,11 +111,17 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.renderOrder = zOffset;
 		scene.add(mesh);
-		return { geometry, material, positions, colors, sides, tips, color, zOffset, start, end };
+		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, start, end };
 	};
 
 	const sheets = SHEET_COLORS.map((color, i) =>
-		createSheet(color, i * SHEET_GAP, i / SHEET_COLORS.length, (i + 1) / SHEET_COLORS.length),
+		createSheet(
+			color,
+			i * SHEET_GAP,
+			i * SHEET_TIP_GAP,
+			i / SHEET_COLORS.length,
+			(i + 1) / SHEET_COLORS.length,
+		),
 	);
 
 	let layout: Layout;
@@ -133,7 +147,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 
 	const renderSheet = (sheet: Sheet, progress: number) => {
 		const local = Math.max(0, Math.min(1, (progress - sheet.start) / (sheet.end - sheet.start)));
-		const fed = local * layout.tipLength;
+		const fed = local * (layout.tipLength - sheet.tipInset);
 		for (let j = 0; j <= SEGMENTS; j++) {
 			const s = (j / SEGMENTS) * fed;
 			const { y, z, theta } = pathAt(s);
