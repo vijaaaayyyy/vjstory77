@@ -30,6 +30,7 @@ const CORNER_RADIUS = 28;
 const HINGE_RATIO = 0.675;
 const TIP_RATIO = 1;
 const ROLLER_RATIO = 0.15;
+const REST_RATIO = 0.35;
 const BEND_REACH_RATIO = 0.3;
 const MAX_BEND = Math.PI * 0.42;
 const FOV = 40;
@@ -206,7 +207,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			halfWidth: (width * SHEET_WIDTH_RATIO) / 2,
 		};
 		sheets.forEach((sheet, i) => {
-			sheet.restFed = i === 0 ? layout.flat : 0;
+			sheet.restFed = i === 0 ? (REST_RATIO + ROLLER_RATIO) * height : 0;
 			sheet.maxFed = findFeedLength(-height / 2 + TIP_RATIO * height - sheet.tipInset, height);
 		});
 	};
