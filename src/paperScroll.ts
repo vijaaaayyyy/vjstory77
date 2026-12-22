@@ -9,6 +9,18 @@ type Layout = {
 	tipLength: number;
 };
 
+type Sheet = {
+	geometry: THREE.BufferGeometry;
+	material: THREE.ShaderMaterial;
+	positions: Float32Array;
+	colors: Float32Array;
+	sides: Float32Array;
+	tips: Float32Array;
+	color: THREE.Color;
+	zOffset: number;
+	delay: number;
+};
+
 const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
 const CORNER_RADIUS = 28;
@@ -20,8 +32,11 @@ const MAX_BEND = Math.PI * 0.42;
 const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
+const SHEET_GAP = 2;
+const SECOND_SHEET_DELAY = 0.3;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const PAPER = new THREE.Color(0xf6f0e0);
+const SECOND_PAPER = new THREE.Color(0xd7e6f2);
 
 export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -29,55 +44,66 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10000);
 
-	const vertexCount = (SEGMENTS + 1) * 2;
-	const positions = new Float32Array(vertexCount * 3);
-	const colors = new Float32Array(vertexCount * 3);
-	const sides = new Float32Array(vertexCount);
-	const tips = new Float32Array(vertexCount);
 	const indices: number[] = [];
 	for (let j = 0; j < SEGMENTS; j++) {
 		const a = j * 2;
 		indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
 	}
-	const geometry = new THREE.BufferGeometry();
-	geometry.setIndex(indices);
-	geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-	geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
-	geometry.setAttribute("aSide", new THREE.BufferAttribute(sides, 1));
-	geometry.setAttribute("aTip", new THREE.BufferAttribute(tips, 1));
-	const material = new THREE.ShaderMaterial({
-		uniforms: { uWidth: { value: 1 } },
-		vertexShader: `
-			attribute vec3 aColor;
-			attribute float aSide;
-			attribute float aTip;
-			varying vec3 vColor;
-			varying float vSide;
-			varying float vTip;
-			void main() {
-				vColor = aColor;
-				vSide = aSide;
-				vTip = aTip;
-				gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-			}
-		`,
-		fragmentShader: `
-			uniform float uWidth;
-			varying vec3 vColor;
-			varying float vSide;
-			varying float vTip;
-			void main() {
-				float edge = min(vSide, uWidth - vSide);
-				if (edge < ${CORNER_RADIUS.toFixed(1)} && vTip < ${CORNER_RADIUS.toFixed(1)}) {
-					if (distance(vec2(edge, vTip), vec2(${CORNER_RADIUS.toFixed(1)})) > ${CORNER_RADIUS.toFixed(1)}) discard;
+
+	const createSheet = (color: THREE.Color, zOffset: number, delay: number): Sheet => {
+		const vertexCount = (SEGMENTS + 1) * 2;
+		const positions = new Float32Array(vertexCount * 3);
+		const colors = new Float32Array(vertexCount * 3);
+		const sides = new Float32Array(vertexCount);
+		const tips = new Float32Array(vertexCount);
+		const geometry = new THREE.BufferGeometry();
+		geometry.setIndex(indices);
+		geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+		geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+		geometry.setAttribute("aSide", new THREE.BufferAttribute(sides, 1));
+		geometry.setAttribute("aTip", new THREE.BufferAttribute(tips, 1));
+		const material = new THREE.ShaderMaterial({
+			uniforms: { uWidth: { value: 1 } },
+			vertexShader: `
+				attribute vec3 aColor;
+				attribute float aSide;
+				attribute float aTip;
+				varying vec3 vColor;
+				varying float vSide;
+				varying float vTip;
+				void main() {
+					vColor = aColor;
+					vSide = aSide;
+					vTip = aTip;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 				}
-				gl_FragColor = vec4(vColor, 0.86);
-			}
-		`,
-		transparent: true,
-		side: THREE.DoubleSide,
-	});
-	scene.add(new THREE.Mesh(geometry, material));
+			`,
+			fragmentShader: `
+				uniform float uWidth;
+				varying vec3 vColor;
+				varying float vSide;
+				varying float vTip;
+				void main() {
+					float edge = min(vSide, uWidth - vSide);
+					if (edge < ${CORNER_RADIUS.toFixed(1)} && vTip < ${CORNER_RADIUS.toFixed(1)}) {
+						if (distance(vec2(edge, vTip), vec2(${CORNER_RADIUS.toFixed(1)})) > ${CORNER_RADIUS.toFixed(1)}) discard;
+					}
+					gl_FragColor = vec4(vColor, 0.86);
+				}
+			`,
+			transparent: true,
+			side: THREE.DoubleSide,
+		});
+		const mesh = new THREE.Mesh(geometry, material);
+		mesh.renderOrder = zOffset;
+		scene.add(mesh);
+		return { geometry, material, positions, colors, sides, tips, color, zOffset, delay };
+	};
+
+	const sheets = [
+		createSheet(PAPER, 0, 0),
+		createSheet(SECOND_PAPER, SHEET_GAP, SECOND_SHEET_DELAY),
+	];
 
 	let layout: Layout;
 
@@ -100,8 +126,9 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		return { y, z, theta: bendAt(distance) };
 	};
 
-	const render = (progress: number) => {
-		const fed = progress * layout.tipLength;
+	const renderSheet = (sheet: Sheet, progress: number) => {
+		const local = Math.max(0, Math.min(1, (progress - sheet.delay) / (1 - sheet.delay)));
+		const fed = local * layout.tipLength;
 		for (let j = 0; j <= SEGMENTS; j++) {
 			const s = (j / SEGMENTS) * fed;
 			const { y, z, theta } = pathAt(s);
@@ -113,21 +140,25 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			for (let side = 0; side < 2; side++) {
 				const row = j * 2 + side;
 				const v = row * 3;
-				positions[v] = side === 0 ? -layout.halfWidth : layout.halfWidth;
-				positions[v + 1] = y;
-				positions[v + 2] = z;
-				colors[v] = PAPER.r * brightness;
-				colors[v + 1] = PAPER.g * brightness;
-				colors[v + 2] = PAPER.b * brightness;
-				sides[row] = side === 0 ? 0 : 2 * layout.halfWidth;
-				tips[row] = fed - s;
+				sheet.positions[v] = side === 0 ? -layout.halfWidth : layout.halfWidth;
+				sheet.positions[v + 1] = y;
+				sheet.positions[v + 2] = z + sheet.zOffset;
+				sheet.colors[v] = sheet.color.r * brightness;
+				sheet.colors[v + 1] = sheet.color.g * brightness;
+				sheet.colors[v + 2] = sheet.color.b * brightness;
+				sheet.sides[row] = side === 0 ? 0 : 2 * layout.halfWidth;
+				sheet.tips[row] = fed - s;
 			}
 		}
-		geometry.attributes.position.needsUpdate = true;
-		geometry.attributes.aColor.needsUpdate = true;
-		geometry.attributes.aSide.needsUpdate = true;
-		geometry.attributes.aTip.needsUpdate = true;
-		material.uniforms.uWidth.value = 2 * layout.halfWidth;
+		sheet.geometry.attributes.position.needsUpdate = true;
+		sheet.geometry.attributes.aColor.needsUpdate = true;
+		sheet.geometry.attributes.aSide.needsUpdate = true;
+		sheet.geometry.attributes.aTip.needsUpdate = true;
+		sheet.material.uniforms.uWidth.value = 2 * layout.halfWidth;
+	};
+
+	const render = (progress: number) => {
+		for (const sheet of sheets) renderSheet(sheet, progress);
 		renderer.render(scene, camera);
 	};
 
