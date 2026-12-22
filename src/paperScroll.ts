@@ -34,10 +34,15 @@ const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
 const SHEET_GAP = 2;
-const FIRST_SHEET_END = 0.5;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
-const PAPER = new THREE.Color(0xf6f0e0);
-const SECOND_PAPER = new THREE.Color(0xd7e6f2);
+const SHEET_COLORS = [
+	new THREE.Color(0xf6f0e0),
+	new THREE.Color(0xd7e6f2),
+	new THREE.Color(0xf7d9c4),
+	new THREE.Color(0xdcefd9),
+	new THREE.Color(0xf3d6e4),
+	new THREE.Color(0xe9e2f7),
+];
 
 export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -101,10 +106,9 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		return { geometry, material, positions, colors, sides, tips, color, zOffset, start, end };
 	};
 
-	const sheets = [
-		createSheet(PAPER, 0, 0, FIRST_SHEET_END),
-		createSheet(SECOND_PAPER, SHEET_GAP, FIRST_SHEET_END, 1),
-	];
+	const sheets = SHEET_COLORS.map((color, i) =>
+		createSheet(color, i * SHEET_GAP, i / SHEET_COLORS.length, (i + 1) / SHEET_COLORS.length),
+	);
 
 	let layout: Layout;
 
