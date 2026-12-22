@@ -1,8 +1,5 @@
 :root {
 	/* Top-right island controls — tweak these to restyle the component. */
-	--view-top: 16px;
-	--view-right: 16px;
-	--island-btn-size: 52px;
 	--view-icon-size: 52px;
 	--view-drawer-width: 120px;
 	--view-duration: 220ms;
@@ -19,19 +16,41 @@
 	--light-accent: #ffb347;
 }
 
+html {
+	scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+	display: none;
+}
+
 body {
 	padding: 0;
-	overflow: hidden;
+	overflow-x: hidden;
+}
+
+.page-scroll-spacer {
+	height: 1600vh;
 }
 
 .flipbook-canvas {
-	position: absolute;
+	position: fixed;
 	top: 0;
 	left: 0;
 }
 
 .wrapper-link {
 	display: block;
+}
+
+.paper-canvas {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 20;
+	pointer-events: none;
 }
 
 .video-overlay {
@@ -246,107 +265,21 @@ body {
    Sections: island, icon row, sliders, controls, responsive
    ========================================================================== */
 
-.view-controls {
-	position: fixed;
-	top: var(--view-top);
-	right: var(--view-right);
-	z-index: 30;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 10px;
-	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-}
-
-/* Top-right trigger only */
-.island {
-	display: flex;
-	align-items: center;
-	gap: 0;
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-}
-
-.island-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--island-btn-size);
-	height: var(--island-btn-size);
-	padding: 0;
-	border: 1px solid var(--view-border);
-	border-radius: 50%;
-	background: var(--view-bg);
-	color: var(--view-text);
-	box-shadow: none;
-	cursor: pointer;
-	transition: transform 140ms ease, background-color 180ms ease;
-}
-
-.island-btn svg,
-.island-trigger-image {
-	display: block;
-	width: 24px;
-	height: 24px;
-}
-
-.island-trigger-image {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	border-radius: 50%;
-}
-
-.island-btn--view {
-	padding: 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
-	overflow: hidden;
-}
-
-.island-btn:hover {
-	transform: scale(1.06);
-	background: rgba(255, 255, 255, 0.12);
-}
-
-.island-btn:active {
-	transform: scale(0.95);
-}
-
-.island-btn--view:hover,
-.island-btn--view[aria-expanded="true"] {
-	background: transparent;
-	box-shadow: none;
-}
-
-.island-btn:focus-visible,
 .view-icon:focus-visible,
 .control-range:focus-visible {
 	outline: 2px solid rgba(10, 132, 255, 0.7);
 	outline-offset: 3px;
 }
 
-/* Control panel opens below the icon */
+/* Settings controls, hosted inside the dock's Settings panel */
 .view-panel {
 	display: flex;
-	flex-direction: row-reverse;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: flex-start;
-	gap: 12px;
-	width: max-content;
-	max-width: 280px;
-	padding: 4px 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-	transform-origin: top right;
-	animation: view-panel-open var(--view-duration) var(--view-ease);
+	flex-direction: column;
+	gap: 2px;
+	width: 240px;
+	padding-left: 0;
+	padding-right: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 }
 
 .view-panel[hidden] {
@@ -354,38 +287,57 @@ body {
 }
 
 .view-item {
-	display: contents;
+	display: flex;
+	flex-direction: column;
+}
+
+.view-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 14px;
+	background: transparent;
+	color: var(--view-text);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+
+.view-row:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.view-row:active {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.view-row:focus-visible,
+.control-range:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 2px;
 }
 
 .view-icon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--view-icon-size);
-	height: var(--view-icon-size);
-	padding: 0;
-	border: 1px solid var(--view-border);
-	border-radius: 50%;
-	background: var(--view-bg);
+	display: grid;
+	place-items: center;
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.1);
 	color: var(--view-text);
-	box-shadow: none;
-	cursor: pointer;
-	opacity: 1;
-	transition: transform 140ms ease, background-color 180ms ease;
 }
 
 .view-icon svg {
 	display: block;
-	width: 24px;
-	height: 24px;
-}
-
-.view-icon:hover {
-	transform: translateY(-2px);
-}
-
-.view-icon:active {
-	transform: scale(0.97);
+	width: 18px;
+	height: 18px;
 }
 
 .view-icon--zoom {
@@ -396,30 +348,56 @@ body {
 	color: var(--light-accent);
 }
 
-
-.view-icon--zoom[aria-expanded="true"] {
-	background: rgba(77, 163, 255, 0.22);
+.view-label {
+	flex: 1 1 auto;
 }
 
-.view-icon--light[aria-expanded="true"] {
-	background: rgba(255, 179, 71, 0.22);
+.view-chevron {
+	width: 16px;
+	height: 16px;
+	color: rgba(255, 255, 255, 0.4);
+	transition: transform 200ms ease;
 }
 
-.view-icon.is-active {
-	background: rgba(255, 255, 255, 0.2);
+.view-row[aria-expanded="true"] .view-chevron {
+	transform: rotate(180deg);
 }
 
-/* Bar opens below the icons without an outer box */
+.view-switch {
+	position: relative;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.18);
+	transition: background-color 200ms ease;
+}
+
+.view-switch::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	transition: transform 220ms var(--view-ease);
+}
+
+.view-row[aria-checked="true"] .view-switch {
+	background: #34c759;
+}
+
+.view-row[aria-checked="true"] .view-switch::after {
+	transform: translateX(18px);
+}
+
 .control-drawer {
-	order: 10;
-	flex: 0 0 100%;
 	display: flex;
 	align-items: center;
-	width: 100%;
-	padding: 10px 0 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
+	padding: 2px 12px 12px 52px;
 	animation: drawer-open var(--view-duration) var(--view-ease);
 }
 
@@ -473,48 +451,28 @@ body {
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes view-panel-open {
-	from {
-		opacity: 0;
-		transform: translateY(-8px) scale(0.96);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0) scale(1);
-	}
-}
-
 @keyframes drawer-open {
 	from {
 		opacity: 0;
-		transform: translateY(-6px) scale(0.96);
+		transform: translateY(-6px);
 	}
 
 	to {
 		opacity: 1;
-		transform: translateY(0) scale(1);
+		transform: translateY(0);
 	}
+}
+
+/* Hold the book still while a settings menu is open */
+.ui-locked #flipbook-container {
+	pointer-events: none;
 }
 
 /* Responsive */
 @media (max-width: 640px) {
 	:root {
-		--view-top: 10px;
-		--view-right: 10px;
-		--island-btn-size: 46px;
 		--view-icon-size: 46px;
 		--view-drawer-width: 105px;
-	}
-
-	.island {
-		gap: 4px;
-		padding: 7px 10px;
-	}
-
-	.island-btn svg {
-		width: 21px;
-		height: 21px;
 	}
 
 	.view-icon svg {
@@ -524,5 +482,187 @@ body {
 
 	.control-drawer {
 		padding: 7px 0 0;
+	}
+}
+
+/* Bottom dynamic island ------------------------------------------------- */
+.dock {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: max(18px, env(safe-area-inset-bottom));
+	z-index: 40;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.dock-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: -1px -191px;
+	padding: 2px 3px;
+	border-radius: 999px;
+	background: rgba(20, 20, 24, 0.62);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(24px) saturate(180%);
+	backdrop-filter: blur(24px) saturate(180%);
+	pointer-events: auto;
+}
+
+.dock-tab {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.78);
+	cursor: pointer;
+	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s;
+}
+
+.dock-bar > .dock-tab:first-of-type {
+	padding-top: 7px;
+	padding-bottom: 7px;
+}
+
+.dock-tab svg {
+	width: 22px;
+	height: 22px;
+}
+
+.dock-tab:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	transform: scale(1.08);
+}
+
+.dock-tab:active {
+	transform: scale(0.94);
+}
+
+.dock-tab.is-open {
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+}
+
+.dock-tab:focus-visible,
+.dock-item:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 2px;
+}
+
+.dock-panel {
+	position: absolute;
+	bottom: 68px;
+	transform: translateX(-50%);
+	min-width: 220px;
+	padding: 8px 1px;
+	border-radius: 28px;
+	background: rgba(20, 20, 24, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	-webkit-backdrop-filter: blur(28px) saturate(180%);
+	backdrop-filter: blur(28px) saturate(180%);
+	pointer-events: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	transform-origin: var(--origin-x, 50%) 100%;
+}
+
+.dock-panel[hidden] {
+	display: none;
+}
+
+.dock-panel.is-open {
+	animation: dock-pop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes dock-pop {
+	from {
+		opacity: 0;
+		transform: translateX(-50%) scale(0.5) translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(-50%) scale(1) translateY(0);
+	}
+}
+
+.dock-title {
+	padding: 8px 14px 6px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.dock-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 20px;
+	background: transparent;
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.dock-item:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.dock-item:active {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.dock-item-icon {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.dock-item-icon svg {
+	width: 18px;
+	height: 18px;
+}
+
+.dock-item.is-on .dock-item-icon {
+	background: #0a84ff;
+}
+
+@media (max-width: 600px) {
+	.dock {
+		bottom: max(12px, env(safe-area-inset-bottom));
+	}
+
+	.dock-tab {
+		width: 44px;
+		height: 44px;
+	}
+
+	.dock-panel {
+		bottom: 62px;
 	}
 }

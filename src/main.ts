@@ -1,6 +1,8 @@
 import "./style.css";
 import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
+import { initDynamicIsland } from "./dynamic-island";
+import { initPaperScroll } from "./paperScroll";
 
 declare global {
 	interface Window {
@@ -375,15 +377,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		drawer: HTMLDivElement | null;
 	};
 
-	const viewControls = document.getElementById(
-		"view-controls",
-	) as HTMLDivElement | null;
-	const viewToggle = document.getElementById(
-		"view-toggle",
-	) as HTMLButtonElement | null;
 	const viewPanel = document.getElementById(
 		"view-panel",
-	) as HTMLDivElement | null;
+	) as HTMLDivElement;
 	const zoomInput = document.getElementById(
 		"camera-zoom",
 	) as HTMLInputElement | null;
@@ -395,6 +391,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	) as HTMLButtonElement | null;
 	const resetViewButton = document.getElementById(
 		"reset-view-button",
+	) as HTMLButtonElement | null;
+	const fullscreenButton = document.getElementById(
+		"fullscreen-button",
 	) as HTMLButtonElement | null;
 
 	const controlPairs: ControlPair[] = [
@@ -443,7 +442,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	};
 
-	const closeDrawers = () => {
+	const syncFreeView = () => {
+			if (!freeOrbitButton) return;
+			const on = window.flipbook.settings.freeView;
+			freeOrbitButton.setAttribute("aria-checked", String(on));
+			freeOrbitButton.classList.toggle("is-active", on);
+		};
+
+		const closeDrawers = () => {
 		for (const pair of controlPairs) {
 			if (pair.drawer) pair.drawer.hidden = true;
 			pair.button?.setAttribute("aria-expanded", "false");
@@ -460,38 +466,38 @@ document.addEventListener("DOMContentLoaded", () => {
 		active.item?.classList.add("is-active");
 	};
 
-	const openView = () => {
-		if (!viewPanel) return;
-		viewPanel.hidden = false;
-		viewToggle?.setAttribute("aria-expanded", "true");
-	};
+	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
+	if (paperCanvas) initPaperScroll(paperCanvas);
 
-	const closeView = () => {
-		if (!viewPanel) return;
+	const lockBook = () => document.body.classList.add("ui-locked");
+
+	const unlockBook = () => {
 		closeDrawers();
-		viewPanel.hidden = true;
-		viewToggle?.setAttribute("aria-expanded", "false");
+		document.body.classList.remove("ui-locked");
 	};
 
-	viewToggle?.addEventListener("click", event => {
+	window.addEventListener(
+		"wheel",
+		event => {
+			if (document.body.classList.contains("ui-locked")) {
+				event.stopImmediatePropagation();
+			}
+		},
+		{ capture: true, passive: true },
+	);
+
+	fullscreenButton?.addEventListener("click", event => {
 		event.stopPropagation();
-		if (viewPanel?.hidden) openView();
-		else closeView();
+		if (document.fullscreenElement) void document.exitFullscreen();
+		else void document.documentElement.requestFullscreen?.();
 	});
 
 	for (const pair of controlPairs) {
 		pair.button?.addEventListener("click", event => {
 			event.stopPropagation();
-			if (viewPanel?.hidden) openView();
 			toggleDrawer(pair);
 		});
 	}
-
-	document.addEventListener("click", event => {
-		if (!viewPanel || viewPanel.hidden) return;
-		const target = event.target as Node | null;
-		if (target && !viewControls?.contains(target)) closeView();
-	});
 
 	zoomInput?.addEventListener("input", () => {
 		const zoom = Number(zoomInput.value);
@@ -511,22 +517,20 @@ document.addEventListener("DOMContentLoaded", () => {
 		event.stopPropagation();
 		const next = !window.flipbook.settings.freeView;
 		window.flipbook.applySettings({ freeView: next });
-		freeOrbitButton.setAttribute("aria-pressed", String(next));
+		freeOrbitButton.setAttribute("aria-checked", String(next));
 		freeOrbitButton.classList.toggle("is-active", next);
 	});
 
 	resetViewButton?.addEventListener("click", event => {
 		event.stopPropagation();
 		window.flipbook.applySettings({ freeView: false, cameraDistance: 1.15 });
-		freeOrbitButton?.setAttribute("aria-pressed", "false");
+		freeOrbitButton?.setAttribute("aria-checked", "false");
 		freeOrbitButton?.classList.remove("is-active");
 		syncControls();
 	});
 
 	// Prevent book shortcuts/drag handlers from reacting to control interactions.
 	const interactiveElements: (HTMLElement | null)[] = [
-		viewControls,
-		viewToggle,
 		viewPanel,
 		zoomInput,
 		lightInput,
@@ -540,6 +544,16 @@ document.addEventListener("DOMContentLoaded", () => {
 		el?.addEventListener("pointerdown", event => event.stopPropagation());
 		el?.addEventListener("keydown", event => event.stopPropagation());
 	}
+
+	initDynamicIsland(window.flipbook, {
+		element: viewPanel,
+		onOpen: () => {
+				syncFreeView();
+				syncControls();
+				lockBook();
+			},
+		onClose: unlockBook,
+	});
 
 	syncControls();
 });
