@@ -18,7 +18,8 @@ type Sheet = {
 	tips: Float32Array;
 	color: THREE.Color;
 	zOffset: number;
-	delay: number;
+	start: number;
+	end: number;
 };
 
 const SEGMENTS = 64;
@@ -33,7 +34,7 @@ const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
 const SHEET_GAP = 2;
-const SECOND_SHEET_DELAY = 0.3;
+const FIRST_SHEET_END = 0.5;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const PAPER = new THREE.Color(0xf6f0e0);
 const SECOND_PAPER = new THREE.Color(0xd7e6f2);
@@ -50,7 +51,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
 	}
 
-	const createSheet = (color: THREE.Color, zOffset: number, delay: number): Sheet => {
+	const createSheet = (color: THREE.Color, zOffset: number, start: number, end: number): Sheet => {
 		const vertexCount = (SEGMENTS + 1) * 2;
 		const positions = new Float32Array(vertexCount * 3);
 		const colors = new Float32Array(vertexCount * 3);
@@ -97,12 +98,12 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.renderOrder = zOffset;
 		scene.add(mesh);
-		return { geometry, material, positions, colors, sides, tips, color, zOffset, delay };
+		return { geometry, material, positions, colors, sides, tips, color, zOffset, start, end };
 	};
 
 	const sheets = [
-		createSheet(PAPER, 0, 0),
-		createSheet(SECOND_PAPER, SHEET_GAP, SECOND_SHEET_DELAY),
+		createSheet(PAPER, 0, 0, FIRST_SHEET_END),
+		createSheet(SECOND_PAPER, SHEET_GAP, FIRST_SHEET_END, 1),
 	];
 
 	let layout: Layout;
@@ -127,7 +128,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	};
 
 	const renderSheet = (sheet: Sheet, progress: number) => {
-		const local = Math.max(0, Math.min(1, (progress - sheet.delay) / (1 - sheet.delay)));
+		const local = Math.max(0, Math.min(1, (progress - sheet.start) / (sheet.end - sheet.start)));
 		const fed = local * layout.tipLength;
 		for (let j = 0; j <= SEGMENTS; j++) {
 			const s = (j / SEGMENTS) * fed;
