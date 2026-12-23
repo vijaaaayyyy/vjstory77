@@ -373,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initLanding(containerEl);
+	initLanding(containerEl, window.flipbook);
 	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
