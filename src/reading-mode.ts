@@ -1,5 +1,8 @@
 import type Flipbook from "./flipbook";
 
+const READ_PATH = "/readmode";
+const HOME_PATH = "/";
+
 export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	const stage = document.getElementById("book-stage");
 	const bookCanvas = bookContainer.querySelector<HTMLElement>("canvas.flipbook-canvas");
@@ -12,6 +15,9 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 
 	let reading = false;
 	let savedScrollY = 0;
+	let enteredFromHome = false;
+
+	const isReadPath = () => window.location.pathname === READ_PATH;
 
 	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
 
@@ -24,21 +30,36 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 		prompt.hidden = true;
 	};
 
-	const startReading = () => {
+	const startReading = (updateUrl = true) => {
 		closePrompt();
+		if (reading) return;
 		savedScrollY = window.scrollY;
 		reading = true;
 		document.body.classList.add("reading");
 		exitButton.hidden = false;
 		exitButton.focus();
+		if (updateUrl && !isReadPath()) {
+			window.history.pushState(null, "", READ_PATH);
+			enteredFromHome = true;
+		}
 	};
 
-	const stopReading = () => {
+	const stopReading = (updateUrl = true) => {
 		if (!reading) return;
 		reading = false;
 		document.body.classList.remove("reading");
 		exitButton.hidden = true;
 		window.scrollTo(0, savedScrollY);
+		if (!updateUrl || !isReadPath()) {
+			enteredFromHome = false;
+			return;
+		}
+		if (enteredFromHome) {
+			enteredFromHome = false;
+			window.history.back();
+		} else {
+			window.history.replaceState(null, "", HOME_PATH);
+		}
 	};
 
 	bookContainer.addEventListener(
@@ -54,17 +75,27 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	);
 
 	openButton?.addEventListener("click", () => {
-		if (!reading) startReading();
+		startReading();
 		window.scrollTo({ top: stage.offsetTop, behavior: "smooth" });
 	});
 
-	yesButton.addEventListener("click", startReading);
+	yesButton.addEventListener("click", () => startReading());
 	noButton.addEventListener("click", closePrompt);
-	exitButton.addEventListener("click", stopReading);
+	exitButton.addEventListener("click", () => stopReading());
 
 	window.addEventListener("keydown", event => {
 		if (event.key !== "Escape") return;
 		if (!prompt.hidden) closePrompt();
 		else stopReading();
 	});
+
+	window.addEventListener("popstate", () => {
+		if (isReadPath()) startReading(false);
+		else stopReading(false);
+	});
+
+	if (isReadPath()) {
+		startReading(false);
+		window.scrollTo({ top: stage.offsetTop });
+	}
 }
