@@ -26,14 +26,18 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 	window.addEventListener("scroll", schedulePlacement, { passive: true });
 	window.addEventListener("resize", schedulePlacement);
 
-	// Wheel scrolling always scrolls the page; only Free view lets it reach the book.
+	// Outside reading mode the wheel scrolls the page; in reading mode it turns the book instead.
 	window.addEventListener(
 		"wheel",
 		event => {
+			if (document.body.classList.contains("reading")) {
+				event.preventDefault();
+				return;
+			}
 			if (isBookInView() && book.settings.freeView) return;
 			event.stopImmediatePropagation();
 		},
-		{ capture: true },
+		{ capture: true, passive: false },
 	);
 
 	placeBook();
