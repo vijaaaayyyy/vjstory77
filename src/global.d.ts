@@ -1,6 +1,7 @@
 // TODO: move from global
 type FlipBookParams = {
 	containerEl: HTMLElement;
+	loadingManager?: THREE.LoadingManager;
 	pageWidth: number;
 	pageHeight: number;
 	pageThickness?: number;
@@ -17,7 +18,6 @@ type FlipBookParams = {
 		coverEdgeLR: string;
 		spineEdgeTB: string;
 		spineEdgeLR: string;
-		desk: string;
 	};
 	settings?: Partial<FlipbookSettings>;
 	pageActiveAreas?: PageActiveArea[];

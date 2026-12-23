@@ -116,7 +116,10 @@ export default class Flipbook {
 			this.videoOverlay.addVideo(area?.video),
 		);
 
-		THREE.DefaultLoadingManager.onLoad = () => {
+		const loadingManager = params.loadingManager ?? THREE.DefaultLoadingManager;
+		const previousOnLoad = loadingManager.onLoad;
+		loadingManager.onLoad = () => {
+			previousOnLoad?.();
 			this.start();
 		};
 
@@ -153,7 +156,7 @@ export default class Flipbook {
 		this.containerEl.appendChild(this.wrapperLinkEl);
 		this.wrapperLinkEl.appendChild(this.renderer.domElement);
 
-		this.textureLoader = new THREE.TextureLoader();
+		this.textureLoader = new THREE.TextureLoader(params.loadingManager);
 
 		this.raycaster = new THREE.Raycaster();
 		this.sceneMousePos = new THREE.Vector2();
@@ -292,14 +295,10 @@ export default class Flipbook {
 
 		// create desk
 		const deskGeometry = new THREE.PlaneGeometry(5216, 1956, 1, 1);
-		const deskTexture = this.textureLoader.load(this.textureUrls.desk);
-		deskTexture.colorSpace = THREE.SRGBColorSpace;
-		const deskMaterial = new THREE.MeshStandardMaterial({
-			map: deskTexture,
-		});
+		// Invisible apart from the book's shadow, so the page background shows through.
+		const deskMaterial = new THREE.ShadowMaterial({ opacity: 0.35 });
 		this.deskMesh = new THREE.Mesh(deskGeometry, deskMaterial);
 		this.deskMesh.receiveShadow = true;
-		this.deskMesh.castShadow = true;
 		this.deskMesh.renderOrder = 100;
 		this.scene.add(this.deskMesh);
 
@@ -590,7 +589,7 @@ export default class Flipbook {
 		this.sceneMousePos.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 	}
 
-	private isPointOverBook(clientX: number, clientY: number) {
+	isPointOverBook(clientX: number, clientY: number) {
 		this.setSceneMousePos(clientX, clientY);
 		this.raycaster.setFromCamera(this.sceneMousePos, this.camera);
 		return (
@@ -661,13 +660,12 @@ export default class Flipbook {
 		const deltaX = swipe.x - swipe.prevX;
 		if (!deltaX) return;
 
-		// A mostly horizontal drag turns pages, so it must not also orbit the camera.
-		if (
-			this.settings.freeView &&
-			Math.abs(swipe.x - swipe.startX) > Math.abs(swipe.y - swipe.startY) + 4
-		) {
-			this.dragTurned = true;
-			this.controls.enabled = false;
+		// In Free view OrbitControls owns drags; only mark them so clicks don't turn pages.
+		if (this.settings.freeView) {
+			if (Math.hypot(swipe.x - swipe.startX, swipe.y - swipe.startY) > 4) {
+				this.dragTurned = true;
+			}
+			return;
 		}
 		const progressDelta = this.swipeDeltaToProgress(deltaX);
 
@@ -864,6 +862,15 @@ export default class Flipbook {
 				gsap.to(this.controls.target, {
 					y: liftY,
 					duration: 0.5,
+					ease: "power2.inOut",
+					overwrite: "auto",
+				});
+				const distance = this.camera.position.distanceTo(this.controls.target);
+				gsap.to(this.camera.position, {
+					x: 0,
+					y: liftY + distance * 0.5,
+					z: distance * 0.87,
+					duration: 0.8,
 					ease: "power2.inOut",
 					overwrite: "auto",
 				});

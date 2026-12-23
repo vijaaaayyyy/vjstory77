@@ -3,6 +3,9 @@ import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { initPaperScroll } from "./paperScroll";
+import { startLoader } from "./loader";
+import { initLanding } from "./landing";
+import { initReadingMode } from "./reading-mode";
 
 declare global {
 	interface Window {
@@ -26,7 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	const baseUrl = "https://qbject.github.io/tboq-assets";
 	const _url = (path: string) => baseUrl + path;
 
+	const loader = startLoader(document.getElementById("intro") as HTMLDivElement);
 	window.flipbook = new Flipbook({
+		loadingManager: loader.manager,
 		containerEl,
 		textureUrls: {
 			pages: [
@@ -69,7 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			coverEdgeLR: _url("/img/pages/cover-edge-lr.jpg"),
 			spineEdgeTB: _url("/img/pages/spine-edge-tb.jpg"),
 			spineEdgeLR: _url("/img/pages/cover-edge-tb.jpg"),
-			desk: "/img/desk-custom.jpg?v=3",
 		},
 		pageEdgeColor: 0xd4b88f,
 		pageWidth,
@@ -369,6 +373,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
+	initLanding(containerEl, window.flipbook);
+	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	type ControlPair = {

@@ -35,7 +35,7 @@ const BEND_REACH_RATIO = 0.3;
 const MAX_BEND = Math.PI * 0.42;
 const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
-const SMOOTHING = 0.12;
+const SMOOTHING = 0.05;
 const SHEET_GAP = 2;
 const SHEET_TIP_GAP = 40;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
@@ -243,9 +243,13 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		if (current !== target) requestTick();
 	};
 
+	const paperSection = document.getElementById("paper-section") as HTMLElement;
+
 	const onScroll = () => {
-		const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-		target = Math.min(1, window.scrollY / maxScroll);
+		const rect = paperSection.getBoundingClientRect();
+		const travel = rect.height - window.innerHeight;
+		canvas.style.visibility = rect.top <= 0 ? "visible" : "hidden";
+		target = Math.min(1, Math.max(0, -rect.top / travel));
 		requestTick();
 	};
 

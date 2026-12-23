@@ -1,0 +1,189 @@
+.landing {
+	position: relative;
+	box-sizing: border-box;
+	height: 60vh;
+	height: 60svh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 0 24px 7vh;
+	color: #f5f5f7;
+	text-align: center;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.landing-blossoms {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: auto;
+	pointer-events: none;
+	user-select: none;
+}
+
+.book-stage {
+	height: 80vh;
+	height: 80svh;
+}
+
+.landing-eyebrow {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: rgba(245, 245, 247, 0.6);
+}
+
+.landing-title {
+	margin: 0.15em 0 0.2em;
+	font-size: clamp(56px, 10vw, 136px);
+	font-weight: 650;
+	line-height: 0.95;
+	letter-spacing: -0.045em;
+}
+
+.landing-subtitle {
+	margin: 0;
+	max-width: 34ch;
+	font-size: clamp(16px, 1.6vw, 20px);
+	line-height: 1.5;
+	color: rgba(245, 245, 247, 0.72);
+}
+
+.landing-cta {
+	margin-top: 28px;
+	padding: 12px 22px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 200ms ease;
+}
+
+.landing-cta:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.landing-cta:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 3px;
+}
+
+.book-pending #flipbook-container {
+	pointer-events: none;
+}
+
+.read-prompt {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(10, 16, 34, 0.55);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.read-prompt[hidden],
+.read-exit[hidden] {
+	display: none;
+}
+
+.read-prompt-card {
+	width: min(92vw, 380px);
+	padding: 28px 24px 22px;
+	border-radius: 24px;
+	background: rgba(28, 32, 48, 0.82);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+	color: #f5f5f7;
+	text-align: center;
+}
+
+.read-prompt-title {
+	margin: 0 0 20px;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.read-prompt-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.read-button {
+	padding: 12px 18px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 200ms ease;
+}
+
+.read-button--primary {
+	background: #0a84ff;
+	border-color: #0a84ff;
+}
+
+.read-button:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.read-button--primary:hover {
+	background: #2b95ff;
+}
+
+.read-button:focus-visible,
+.read-exit:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 3px;
+}
+
+.read-exit {
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	z-index: 50;
+	padding: 10px 16px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+	background: rgba(20, 20, 24, 0.62);
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+}
+
+@media (max-width: 640px) {
+	.landing {
+		height: 58vh;
+		height: 58svh;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.landing-cta {
+		transition: none;
+	}
+}

@@ -13,6 +13,7 @@ type Section = {
 	icon: string;
 	actions?: Action[];
 	content?: DockContent;
+	run?: () => void;
 };
 
 const svg = (body: string) =>
@@ -38,6 +39,59 @@ const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
 const decodeEmail = () =>
 	atob(EMAIL_ENCODED.split("").reverse().join(""));
 
+const copyText = async (text: string) => {
+	try {
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		const field = document.createElement("textarea");
+		field.value = text;
+		field.style.position = "fixed";
+		field.style.opacity = "0";
+		document.body.appendChild(field);
+		field.select();
+		const copied = document.execCommand("copy");
+		field.remove();
+		return copied;
+	}
+};
+
+const showToast = (message: string) => {
+	const toast = document.createElement("div");
+	toast.textContent = message;
+	Object.assign(toast.style, {
+		position: "fixed",
+		left: "50%",
+		bottom: "96px",
+		transform: "translateX(-50%)",
+		maxWidth: "90vw",
+		padding: "10px 14px",
+		borderRadius: "10px",
+		background: "rgba(20, 20, 24, 0.92)",
+		color: "#fff",
+		font: "14px system-ui, sans-serif",
+		wordBreak: "break-all",
+		userSelect: "text",
+		zIndex: "1000",
+	});
+	document.body.appendChild(toast);
+	setTimeout(() => toast.remove(), 4000);
+};
+
+const shareCurrentLink = async () => {
+	const url = window.location.href;
+	if (navigator.share) {
+		try {
+			await navigator.share({ title: document.title, url });
+			return;
+		} catch (error) {
+			if (error instanceof DOMException && error.name === "AbortError") return;
+		}
+	}
+	const copied = await copyText(url);
+	showToast(copied ? "Link copied" : url);
+};
+
 export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	const chapter = (label: string, icon: string, page: number): Action => ({
 		label,
@@ -51,6 +105,11 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 			label: "Home",
 			icon: ICONS.home,
 			actions: [
+				{
+					label: "Website Top",
+					icon: ICONS.home,
+					run: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+				},
 				chapter("Front Cover", ICONS.book, 0),
 				chapter("Contents", ICONS.list, 4),
 			],
@@ -97,6 +156,14 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 					},
 				},
 			],
+		},
+		{
+			id: "share",
+			label: "Share",
+			icon: ICONS.share,
+			run: () => {
+				void shareCurrentLink();
+			},
 		},
 	];
 
@@ -187,7 +254,10 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		tab.innerHTML = section.icon;
 		tab.addEventListener("click", event => {
 			event.stopPropagation();
-			if (openId === section.id) close();
+			if (section.run) {
+				close();
+				section.run();
+			} else if (openId === section.id) close();
 			else open(section, tab);
 		});
 		tabs.set(section.id, tab);

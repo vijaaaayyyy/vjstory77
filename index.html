@@ -32,7 +32,7 @@
 			content="VJ Story is Vijay's interactive 3D portfolio. Explore projects, skills, education, experience, and interests in quantum software engineering, quantum and classical computing, Python, C++, data structures and algorithms, and emerging technologies."
 		/>
 		<meta name="author" content="Vijay" />
-		<meta name="theme-color" content="#0b0f1a" />
+		<meta name="theme-color" content="#142247" />
 		<link rel="canonical" href="https://vjstory77.vercel.app/" />
 
 		<meta property="og:site_name" content="VJ Story" />
@@ -73,6 +73,23 @@
 
 	</head>
 	<body>
+		<div id="intro" class="intro" role="status" aria-label="Loading">
+			<div class="logo-mark">
+				<img class="logo" src="/img/logo.svg" alt="" />
+				<img class="logo-shine" src="/img/logo-shine.png" alt="" />
+			</div>
+			<div class="progress">
+				<div class="progress-inner"></div>
+			</div>
+		</div>
+		<section id="landing" class="landing" aria-labelledby="landing-title">
+			<img class="landing-blossoms" src="/img/landing-blossoms.png" alt="" aria-hidden="true" />
+			<p class="landing-eyebrow">VJ Story</p>
+			<h1 id="landing-title" class="landing-title">Vijay</h1>
+			<p class="landing-subtitle">Quantum software engineering, Python, C++, and the projects built along the way.</p>
+			<button id="landing-open" class="landing-cta" type="button">Open the book</button>
+		</section>
+		<div id="book-stage" class="book-stage" aria-hidden="true"></div>
 		<div id="flipbook-container">
 			<div id="chapter-code" class="chapter-code" aria-hidden="true">
 				<div id="chapter-code-surface" class="chapter-code-surface">
@@ -107,7 +124,17 @@
 			</div>
 		</div>
 
-			<div class="page-scroll-spacer" aria-hidden="true"></div>
+			<section id="paper-section" class="paper-section" aria-hidden="true"></section>
+			<div id="read-prompt" class="read-prompt" role="dialog" aria-modal="true" aria-labelledby="read-prompt-title" hidden>
+				<div class="read-prompt-card">
+					<h2 id="read-prompt-title" class="read-prompt-title">Would you like to read the book?</h2>
+					<div class="read-prompt-actions">
+						<button id="read-yes" class="read-button read-button--primary" type="button">Yes, read the book</button>
+						<button id="read-no" class="read-button" type="button">Not now</button>
+					</div>
+				</div>
+			</div>
+			<button id="read-exit" class="read-exit" type="button" hidden>Exit reading</button>
 			<canvas class="paper-canvas" aria-hidden="true"></canvas>
 			<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
 				<div class="view-item" id="zoom-item">
