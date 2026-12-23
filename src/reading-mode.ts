@@ -17,7 +17,9 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	let savedScrollY = 0;
 	let enteredFromHome = false;
 
-	const isReadPath = () => window.location.pathname === READ_PATH;
+	const isReadPath = () =>
+		window.location.pathname === READ_PATH ||
+		window.location.pathname.startsWith(`${READ_PATH}/`);
 
 	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
 

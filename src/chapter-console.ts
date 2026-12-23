@@ -22,6 +22,19 @@ const normalize = (value: string) =>
 const pageIndexToProgress = (index: number) =>
 	index % 2 === 0 ? index / 2 : (index + 1) / 2;
 
+const slugify = (title: string) =>
+	normalize(title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const chapterFromPath = () => {
+	const slug = window.location.pathname.match(/^\/readmode\/([^/]+)\/?$/)?.[1];
+	return CHAPTERS.find(chapter => slugify(chapter.title) === slug);
+};
+
+const syncChapterUrl = (chapter: Chapter) => {
+	if (!window.location.pathname.startsWith("/readmode")) return;
+	window.history.replaceState(null, "", `/readmode/${slugify(chapter.title)}/`);
+};
+
 const sleep = (ms: number) =>
 	new Promise<void>(resolve => window.setTimeout(resolve, ms));
 
@@ -217,6 +230,7 @@ export function initChapterConsole(flipbook: Flipbook): void {
 			targetPage = (Math.round(flipbook.getProgress()) + 1) * 2;
 		}
 		flipbook.goToPage(targetPage);
+		syncChapterUrl(chapter);
 		clear();
 	};
 
@@ -224,6 +238,13 @@ export function initChapterConsole(flipbook: Flipbook): void {
 	flipbook.onProgressChange(setActive);
 	setActive(flipbook.getProgress());
 	window.requestAnimationFrame(animate);
+
+	const openChapterFromPath = () => {
+		const chapter = chapterFromPath();
+		if (chapter) flipbook.goToPage(chapter.firstPage);
+	};
+	openChapterFromPath();
+	window.addEventListener("popstate", openChapterFromPath);
 
 	input.addEventListener("input", syncInputWidth);
 	input.addEventListener("keydown", event => {
