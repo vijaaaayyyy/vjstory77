@@ -866,6 +866,15 @@ export default class Flipbook {
 					ease: "power2.inOut",
 					overwrite: "auto",
 				});
+				const distance = this.camera.position.distanceTo(this.controls.target);
+				gsap.to(this.camera.position, {
+					x: 0,
+					y: liftY + distance * 0.5,
+					z: distance * 0.87,
+					duration: 0.8,
+					ease: "power2.inOut",
+					overwrite: "auto",
+				});
 				this.controls.update();
 			} else if (!updateAll) {
 				gsap.killTweensOf(this.controls.target);
