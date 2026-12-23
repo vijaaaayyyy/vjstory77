@@ -3,7 +3,6 @@ import type Flipbook from "./flipbook";
 
 export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 	const stage = document.getElementById("book-stage");
-	const openButton = document.getElementById("landing-open") as HTMLButtonElement | null;
 	const bookCanvas = bookContainer.querySelector<HTMLElement>("canvas.flipbook-canvas");
 	if (!stage || !bookCanvas) return;
 
@@ -36,10 +35,6 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 		},
 		{ capture: true },
 	);
-
-	openButton?.addEventListener("click", () => {
-		window.scrollTo({ top: stage.offsetTop, behavior: "smooth" });
-	});
 
 	placeBook();
 }

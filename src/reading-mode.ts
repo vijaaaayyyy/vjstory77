@@ -7,6 +7,7 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	const yesButton = document.getElementById("read-yes") as HTMLButtonElement | null;
 	const noButton = document.getElementById("read-no") as HTMLButtonElement | null;
 	const exitButton = document.getElementById("read-exit") as HTMLButtonElement | null;
+	const openButton = document.getElementById("landing-open") as HTMLButtonElement | null;
 	if (!stage || !bookCanvas || !prompt || !yesButton || !noButton || !exitButton) return;
 
 	let reading = false;
@@ -49,6 +50,11 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 		},
 		{ capture: true },
 	);
+
+	openButton?.addEventListener("click", () => {
+		if (!reading) startReading();
+		window.scrollTo({ top: stage.offsetTop, behavior: "smooth" });
+	});
 
 	yesButton.addEventListener("click", startReading);
 	noButton.addEventListener("click", closePrompt);
