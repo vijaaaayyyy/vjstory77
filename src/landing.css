@@ -81,13 +81,6 @@
 	pointer-events: none;
 }
 
-body.reading {
-	position: fixed;
-	left: 0;
-	right: 0;
-	overflow: hidden;
-}
-
 .read-prompt {
 	position: fixed;
 	inset: 0;

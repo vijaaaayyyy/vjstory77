@@ -26,18 +26,14 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	const startReading = () => {
 		closePrompt();
 		savedScrollY = window.scrollY;
-		document.body.style.top = `-${savedScrollY}px`;
-		document.body.classList.add("reading");
+		reading = true;
 		exitButton.hidden = false;
 		exitButton.focus();
-		reading = true;
 	};
 
 	const stopReading = () => {
 		if (!reading) return;
 		reading = false;
-		document.body.classList.remove("reading");
-		document.body.style.top = "";
 		exitButton.hidden = true;
 		window.scrollTo(0, savedScrollY);
 	};

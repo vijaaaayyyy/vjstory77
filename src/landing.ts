@@ -11,8 +11,7 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 
 	// Plain page scrolling passes through the book; pages only turn after a press on the book.
 	let engaged = false;
-	const isEngaged = () =>
-		engaged || book.settings.freeView || document.body.classList.contains("reading");
+	const isEngaged = () => engaged || book.settings.freeView;
 	const disengageWhenStageLeavesView = () => {
 		const rect = stage.getBoundingClientRect();
 		if (rect.top > 1 || rect.bottom < 0) engaged = false;
