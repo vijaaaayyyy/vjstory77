@@ -13,6 +13,7 @@ type Section = {
 	icon: string;
 	actions?: Action[];
 	content?: DockContent;
+	run?: () => void;
 };
 
 const svg = (body: string) =>
@@ -110,14 +111,15 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 						window.location.href = decodeEmail();
 					},
 				},
-				{
-					label: "Share",
-					icon: ICONS.share,
-					run: () => {
-						void shareCurrentLink();
-					},
-				},
 			],
+		},
+		{
+			id: "share",
+			label: "Share",
+			icon: ICONS.share,
+			run: () => {
+				void shareCurrentLink();
+			},
 		},
 	];
 
@@ -208,7 +210,10 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		tab.innerHTML = section.icon;
 		tab.addEventListener("click", event => {
 			event.stopPropagation();
-			if (openId === section.id) close();
+			if (section.run) {
+				close();
+				section.run();
+			} else if (openId === section.id) close();
 			else open(section, tab);
 		});
 		tabs.set(section.id, tab);
