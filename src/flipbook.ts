@@ -116,7 +116,10 @@ export default class Flipbook {
 			this.videoOverlay.addVideo(area?.video),
 		);
 
-		THREE.DefaultLoadingManager.onLoad = () => {
+		const loadingManager = params.loadingManager ?? THREE.DefaultLoadingManager;
+		const previousOnLoad = loadingManager.onLoad;
+		loadingManager.onLoad = () => {
+			previousOnLoad?.();
 			this.start();
 		};
 
