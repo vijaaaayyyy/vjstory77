@@ -38,6 +38,7 @@ const SHEET_WIDTH_RATIO = 0.92;
 const SMOOTHING = 0.12;
 const SHEET_GAP = 2;
 const SHEET_TIP_GAP = 40;
+const SHEET_SPAN = 0.5;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const SHEET_COLORS = [
 	new THREE.Color(0xf6f0e0),
@@ -116,13 +117,14 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, restFed: 0, maxFed: 0, start, end };
 	};
 
+	const sheetStep = (1 - SHEET_SPAN) / (SHEET_COLORS.length - 1);
 	const sheets = SHEET_COLORS.map((color, i) =>
 		createSheet(
 			color,
 			i * SHEET_GAP,
 			i * SHEET_TIP_GAP,
-			i / SHEET_COLORS.length,
-			(i + 1) / SHEET_COLORS.length,
+			i * sheetStep,
+			i * sheetStep + SHEET_SPAN,
 		),
 	);
 
