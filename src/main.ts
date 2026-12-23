@@ -69,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			coverEdgeLR: _url("/img/pages/cover-edge-lr.jpg"),
 			spineEdgeTB: _url("/img/pages/spine-edge-tb.jpg"),
 			spineEdgeLR: _url("/img/pages/cover-edge-tb.jpg"),
-			desk: "/img/desk-custom.jpg?v=3",
 		},
 		pageEdgeColor: 0xd4b88f,
 		pageWidth,

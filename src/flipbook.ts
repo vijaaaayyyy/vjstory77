@@ -292,14 +292,10 @@ export default class Flipbook {
 
 		// create desk
 		const deskGeometry = new THREE.PlaneGeometry(5216, 1956, 1, 1);
-		const deskTexture = this.textureLoader.load(this.textureUrls.desk);
-		deskTexture.colorSpace = THREE.SRGBColorSpace;
-		const deskMaterial = new THREE.MeshStandardMaterial({
-			map: deskTexture,
-		});
+		// Invisible apart from the book's shadow, so the page background shows through.
+		const deskMaterial = new THREE.ShadowMaterial({ opacity: 0.35 });
 		this.deskMesh = new THREE.Mesh(deskGeometry, deskMaterial);
 		this.deskMesh.receiveShadow = true;
-		this.deskMesh.castShadow = true;
 		this.deskMesh.renderOrder = 100;
 		this.scene.add(this.deskMesh);
 
