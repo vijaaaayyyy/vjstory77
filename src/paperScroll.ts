@@ -243,9 +243,11 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		if (current !== target) requestTick();
 	};
 
+	const paperSection = document.getElementById("paper-section") as HTMLElement;
+
 	const onScroll = () => {
-		const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-		target = Math.min(1, window.scrollY / maxScroll);
+		const rect = paperSection.getBoundingClientRect();
+		target = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / rect.height));
 		requestTick();
 	};
 

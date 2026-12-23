@@ -30,8 +30,8 @@ body {
 	overflow-x: hidden;
 }
 
-.page-scroll-spacer {
-	height: 1600vh;
+.paper-section {
+	height: 200vh;
 }
 
 .flipbook-canvas {

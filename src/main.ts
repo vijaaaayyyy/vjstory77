@@ -5,6 +5,7 @@ import { initDynamicIsland } from "./dynamic-island";
 import { initPaperScroll } from "./paperScroll";
 import { startLoader } from "./loader";
 import { initLanding } from "./landing";
+import { initReadingMode } from "./reading-mode";
 
 declare global {
 	interface Window {
@@ -373,6 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	initChapterConsole(window.flipbook);
 	initLanding(containerEl);
+	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	type ControlPair = {

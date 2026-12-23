@@ -71,6 +71,107 @@
 	pointer-events: none;
 }
 
+body.reading {
+	position: fixed;
+	left: 0;
+	right: 0;
+	overflow: hidden;
+}
+
+.read-prompt {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(10, 16, 34, 0.55);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+.read-prompt[hidden],
+.read-exit[hidden] {
+	display: none;
+}
+
+.read-prompt-card {
+	width: min(92vw, 380px);
+	padding: 28px 24px 22px;
+	border-radius: 24px;
+	background: rgba(28, 32, 48, 0.82);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+	color: #f5f5f7;
+	text-align: center;
+}
+
+.read-prompt-title {
+	margin: 0 0 20px;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.read-prompt-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.read-button {
+	padding: 12px 18px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 200ms ease;
+}
+
+.read-button--primary {
+	background: #0a84ff;
+	border-color: #0a84ff;
+}
+
+.read-button:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.read-button--primary:hover {
+	background: #2b95ff;
+}
+
+.read-button:focus-visible,
+.read-exit:focus-visible {
+	outline: 2px solid #0a84ff;
+	outline-offset: 3px;
+}
+
+.read-exit {
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	z-index: 50;
+	padding: 10px 16px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+	background: rgba(20, 20, 24, 0.62);
+	color: #f5f5f7;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+}
+
 @media (max-width: 640px) {
 	.landing {
 		height: 58vh;

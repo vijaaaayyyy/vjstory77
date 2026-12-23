@@ -589,7 +589,7 @@ export default class Flipbook {
 		this.sceneMousePos.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 	}
 
-	private isPointOverBook(clientX: number, clientY: number) {
+	isPointOverBook(clientX: number, clientY: number) {
 		this.setSceneMousePos(clientX, clientY);
 		this.raycaster.setFromCamera(this.sceneMousePos, this.camera);
 		return (
