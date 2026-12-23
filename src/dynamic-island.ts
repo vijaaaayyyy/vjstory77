@@ -60,6 +60,11 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 			label: "Home",
 			icon: ICONS.home,
 			actions: [
+				{
+					label: "Website Top",
+					icon: ICONS.home,
+					run: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+				},
 				chapter("Front Cover", ICONS.book, 0),
 				chapter("Contents", ICONS.list, 4),
 			],
