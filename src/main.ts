@@ -3,6 +3,7 @@ import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { initPaperScroll } from "./paperScroll";
+import { startLoader } from "./loader";
 
 declare global {
 	interface Window {
@@ -26,7 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	const baseUrl = "https://qbject.github.io/tboq-assets";
 	const _url = (path: string) => baseUrl + path;
 
+	const loader = startLoader(document.getElementById("intro") as HTMLDivElement);
 	window.flipbook = new Flipbook({
+		loadingManager: loader.manager,
 		containerEl,
 		textureUrls: {
 			pages: [

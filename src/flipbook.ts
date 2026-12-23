@@ -153,7 +153,7 @@ export default class Flipbook {
 		this.containerEl.appendChild(this.wrapperLinkEl);
 		this.wrapperLinkEl.appendChild(this.renderer.domElement);
 
-		this.textureLoader = new THREE.TextureLoader();
+		this.textureLoader = new THREE.TextureLoader(params.loadingManager);
 
 		this.raycaster = new THREE.Raycaster();
 		this.sceneMousePos = new THREE.Vector2();

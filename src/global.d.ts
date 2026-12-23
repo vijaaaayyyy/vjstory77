@@ -1,6 +1,7 @@
 // TODO: move from global
 type FlipBookParams = {
 	containerEl: HTMLElement;
+	loadingManager?: THREE.LoadingManager;
 	pageWidth: number;
 	pageHeight: number;
 	pageThickness?: number;
