@@ -372,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initLanding(window.flipbook, containerEl);
+	initLanding(containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	type ControlPair = {

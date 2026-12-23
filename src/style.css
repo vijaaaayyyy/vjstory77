@@ -134,7 +134,7 @@ body {
 }
 
 .chapter-code {
-	position: absolute;
+	position: fixed;
 	inset: 0;
 	z-index: 2;
 	opacity: 0;
