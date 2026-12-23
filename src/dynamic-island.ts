@@ -38,6 +38,15 @@ const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
 const decodeEmail = () =>
 	atob(EMAIL_ENCODED.split("").reverse().join(""));
 
+const shareCurrentLink = async () => {
+	const url = window.location.href;
+	if (navigator.share) {
+		await navigator.share({ title: document.title, url }).catch(() => {});
+		return;
+	}
+	await navigator.clipboard?.writeText(url).catch(() => {});
+};
+
 export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	const chapter = (label: string, icon: string, page: number): Action => ({
 		label,
@@ -94,6 +103,13 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 					icon: ICONS.mail,
 					run: () => {
 						window.location.href = decodeEmail();
+					},
+				},
+				{
+					label: "Share",
+					icon: ICONS.share,
+					run: () => {
+						void shareCurrentLink();
 					},
 				},
 			],
