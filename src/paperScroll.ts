@@ -248,8 +248,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const onScroll = () => {
 		const rect = paperSection.getBoundingClientRect();
 		const travel = rect.height - window.innerHeight;
-		const pinned = rect.top <= 0 && rect.bottom > window.innerHeight;
-		canvas.style.visibility = pinned ? "visible" : "hidden";
+		canvas.style.visibility = rect.top <= 0 ? "visible" : "hidden";
 		target = Math.min(1, Math.max(0, -rect.top / travel));
 		requestTick();
 	};
