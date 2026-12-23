@@ -9,14 +9,6 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 
 	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
 
-	// Plain page scrolling passes through the book; pages only turn after a press on the book.
-	let engaged = false;
-	const isEngaged = () => engaged || book.settings.freeView;
-	const disengageWhenStageLeavesView = () => {
-		const rect = stage.getBoundingClientRect();
-		if (rect.top > 1 || rect.bottom < 0) engaged = false;
-	};
-
 	const placeBook = () => {
 		const stageCenter = stage.getBoundingClientRect().top + stage.offsetHeight / 2;
 		bookCanvas.style.transform = `translate3d(0, ${stageCenter - window.innerHeight / 2}px, 0)`;
@@ -35,15 +27,11 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 	window.addEventListener("scroll", schedulePlacement, { passive: true });
 	window.addEventListener("resize", schedulePlacement);
 
-	bookCanvas.addEventListener("pointerdown", () => {
-		if (isBookInView()) engaged = true;
-	});
-
+	// Wheel scrolling always scrolls the page; only Free view lets it reach the book.
 	window.addEventListener(
 		"wheel",
 		event => {
-			disengageWhenStageLeavesView();
-			if (isBookInView() && isEngaged()) return;
+			if (isBookInView() && book.settings.freeView) return;
 			event.stopImmediatePropagation();
 		},
 		{ capture: true },
