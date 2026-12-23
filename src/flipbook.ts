@@ -660,13 +660,12 @@ export default class Flipbook {
 		const deltaX = swipe.x - swipe.prevX;
 		if (!deltaX) return;
 
-		// A mostly horizontal drag turns pages, so it must not also orbit the camera.
-		if (
-			this.settings.freeView &&
-			Math.abs(swipe.x - swipe.startX) > Math.abs(swipe.y - swipe.startY) + 4
-		) {
-			this.dragTurned = true;
-			this.controls.enabled = false;
+		// In Free view OrbitControls owns drags; only mark them so clicks don't turn pages.
+		if (this.settings.freeView) {
+			if (Math.hypot(swipe.x - swipe.startX, swipe.y - swipe.startY) > 4) {
+				this.dragTurned = true;
+			}
+			return;
 		}
 		const progressDelta = this.swipeDeltaToProgress(deltaX);
 
