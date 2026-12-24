@@ -1,5 +1,7 @@
 import "./style.css";
+import "./sections.css";
 import Flipbook from "./flipbook";
+import { initReveal } from "./reveal";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { initPaperScroll } from "./paperScroll";
@@ -561,5 +563,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		onClose: unlockBook,
 	});
 
+	initReveal();
 	syncControls();
 });
