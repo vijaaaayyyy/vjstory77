@@ -5,6 +5,7 @@ import { initReveal } from "./reveal";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { initPaperScroll } from "./paperScroll";
+import { initHomepageExtras } from "./homepage-extras";
 import { startLoader } from "./loader";
 import { initLanding } from "./landing";
 import { initReadingMode } from "./reading-mode";
@@ -383,12 +384,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
-	type ControlPair = {
-		item: HTMLDivElement | null;
-		button: HTMLButtonElement | null;
-		drawer: HTMLDivElement | null;
-	};
-
 	const viewPanel = document.getElementById(
 		"view-panel",
 	) as HTMLDivElement;
@@ -409,23 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	) as HTMLButtonElement | null;
 
 	const angle = document.querySelector<HTMLInputElement>("#camera-angle")!;
-	const controlPairs: ControlPair[] = [
-		{
-			item: document.querySelector("#angle-item"),
-			button: document.querySelector("#angle-button"),
-			drawer: document.querySelector("#angle-drawer"),
-		},
-		{
-			item: document.getElementById("zoom-item") as HTMLDivElement | null,
-			button: document.getElementById("zoom-icon-button") as HTMLButtonElement | null,
-			drawer: document.getElementById("zoom-drawer") as HTMLDivElement | null,
-		},
-		{
-			item: document.getElementById("light-item") as HTMLDivElement | null,
-			button: document.getElementById("light-icon-button") as HTMLButtonElement | null,
-			drawer: document.getElementById("light-drawer") as HTMLDivElement | null,
-		},
-	];
 
 	const clamp = (value: number, min: number, max: number) =>
 		Math.min(max, Math.max(min, value));
@@ -441,6 +419,10 @@ document.addEventListener("DOMContentLoaded", () => {
 		const max = Number(input.max);
 		const percent = ((Number(input.value) - min) / (max - min)) * 100;
 		input.style.setProperty("--fill", `${clamp(percent, 0, 100)}%`);
+		const output = document.getElementById(input.id + "-value");
+		if (output) output.textContent = input.id === "camera-zoom"
+			? Math.round(Number(input.value) * 100) + "%"
+			: input.value + (input.id === "camera-angle" ? "°" : "%");
 	};
 
 	const syncControls = () => {
@@ -469,30 +451,13 @@ document.addEventListener("DOMContentLoaded", () => {
 			freeOrbitButton.classList.toggle("is-active", on);
 		};
 
-		const closeDrawers = () => {
-		for (const pair of controlPairs) {
-			if (pair.drawer) pair.drawer.hidden = true;
-			pair.button?.setAttribute("aria-expanded", "false");
-			pair.item?.classList.remove("is-active");
-		}
-	};
-
-	const toggleDrawer = (active: ControlPair) => {
-		const wasOpen = Boolean(active.drawer && !active.drawer.hidden);
-		closeDrawers();
-		if (wasOpen || !active.drawer) return;
-		active.drawer.hidden = false;
-		active.button?.setAttribute("aria-expanded", "true");
-		active.item?.classList.add("is-active");
-	};
-
+	initHomepageExtras();
 	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
 	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 
 	const unlockBook = () => {
-		closeDrawers();
 		document.body.classList.remove("ui-locked");
 	};
 
@@ -511,13 +476,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (document.fullscreenElement) void document.exitFullscreen();
 		else void document.documentElement.requestFullscreen?.();
 	});
-
-	for (const pair of controlPairs) {
-		pair.button?.addEventListener("click", event => {
-			event.stopPropagation();
-			toggleDrawer(pair);
-		});
-	}
 
 	zoomInput?.addEventListener("input", () => {
 		const zoom = Number(zoomInput.value);
@@ -562,12 +520,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		freeOrbitButton,
 		resetViewButton,
 	];
-	for (const pair of controlPairs) {
-		interactiveElements.push(pair.item, pair.button, pair.drawer);
-	}
 	for (const el of interactiveElements) {
 		el?.addEventListener("pointerdown", event => event.stopPropagation());
-		el?.addEventListener("keydown", event => event.stopPropagation());
+		el?.addEventListener("keydown", event => { if (event.key !== "Escape") event.stopPropagation(); });
 	}
 
 	initDynamicIsland(window.flipbook, {

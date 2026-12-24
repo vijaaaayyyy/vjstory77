@@ -45,6 +45,7 @@ export default class Page {
 	private ySegments = 1;
 	private zSegments = 20;
 	private vertexRelCoords: THREE.Vector3[] = [];
+	private vertexSampleIndices: number[] = [];
 	public bendingEnabled: boolean = true;
 	private textureLoader: THREE.TextureLoader;
 	private isFrontCover: boolean;
@@ -296,6 +297,8 @@ export default class Page {
 				position.getZ(i) / this.width + 0.5,
 			);
 
+			// Keep the original column index before redistributing vertices.
+			this.vertexSampleIndices[i] = Math.round(coord.z * this.zSegments);
 			if (!this.isCover) {
 				// increase vertex density closer to the spine for better bending
 				coord.z = cosineInterpolate(0, 2, coord.z / 2);
@@ -470,10 +473,11 @@ export default class Page {
 		// sample only once, even at the higher mesh resolution, and use the
 		// identical arc-length parameter for its position and normal.
 		const samples = Array.from({ length: this.zSegments + 1 }, (_, index) => {
-			const z = index / this.zSegments;
+			const fraction = index / this.zSegments;
+			const z = this.isCover ? fraction : cosineInterpolate(0, 2, fraction / 2);
 			const u = z / curveStretch;
 			const pos = curve.getPointAt(u);
-			const tangent = curve.getTangentAt(z);
+			const tangent = curve.getTangentAt(u);
 			const direction = vectorToRadians(tangent) + Math.PI / 2;
 			const halfThickness = lerp(this.rootThickness, this.thickness, z) / 2;
 			return {
@@ -486,7 +490,7 @@ export default class Page {
 		const position = this.mesh.geometry.attributes.position;
 		for (let i = 0; i < position.count; i++) {
 			const relCoord = this.vertexRelCoords[i];
-			const sample = samples[clamp(Math.round(relCoord.z * this.zSegments), 0, this.zSegments)];
+			const sample = samples[this.vertexSampleIndices[i]];
 			const sign = -Math.sign(relCoord.x - 0.5);
 			position.setX(i, sample.x + sample.dx * sign);
 			position.setZ(i, sample.y + sample.dz * sign);

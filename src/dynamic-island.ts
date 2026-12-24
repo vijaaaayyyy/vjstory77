@@ -1,7 +1,9 @@
+import "./reader-island.css";
+import { noteProgress, notePhase } from "./note-motion";
 import type Flipbook from "./flipbook";
 import { CHAPTERS, READ_PATH, isReaderPath, syncChapterUrl } from "./chapter-routes";
 
-type Action = { label: string; icon: string; run: () => void };
+type Action = { label: string; icon: string; pages?: string; run: () => void };
 type DockContent = {
 	element: HTMLElement;
 	onOpen: () => void;
@@ -25,9 +27,7 @@ const ICONS = {
 		'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5.5H9V20H5a1 1 0 0 1-1-1z"/>',
 	),
 	quick: svg('<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>'),
-	settings: svg(
-		'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
-	),
+	settings: svg('<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"/>'),
 	contact: svg(
 		'<path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="m3.5 7.5 8.5 6 8.5-6"/>',
 	),
@@ -56,64 +56,11 @@ const ICONS = {
 	),
 };
 
-const copyText = async (text: string) => {
-	try {
-		await navigator.clipboard.writeText(text);
-		return true;
-	} catch {
-		const field = document.createElement("textarea");
-		field.value = text;
-		field.style.position = "fixed";
-		field.style.opacity = "0";
-		document.body.appendChild(field);
-		field.select();
-		const copied = document.execCommand("copy");
-		field.remove();
-		return copied;
-	}
-};
-
-const showToast = (message: string) => {
-	const toast = document.createElement("div");
-	toast.textContent = message;
-	Object.assign(toast.style, {
-		position: "fixed",
-		left: "50%",
-		bottom: "96px",
-		transform: "translateX(-50%)",
-		maxWidth: "90vw",
-		padding: "10px 14px",
-		borderRadius: "10px",
-		background: "rgba(20, 20, 24, 0.92)",
-		color: "#fff",
-		font: "14px system-ui, sans-serif",
-		wordBreak: "break-all",
-		userSelect: "text",
-		zIndex: "1000",
-	});
-	document.body.appendChild(toast);
-	setTimeout(() => toast.remove(), 4000);
-};
-
-const shareCurrentLink = async () => {
-	const url = window.location.href;
-	if (navigator.share) {
-		try {
-			await navigator.share({ title: document.title, url });
-			return;
-		} catch (error) {
-			if (error instanceof DOMException && error.name === "AbortError")
-				return;
-		}
-	}
-	const copied = await copyText(url);
-	showToast(copied ? "Link copied" : url);
-};
-
 export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
-	const chapter = (label: string, icon: string, page: number): Action => ({
+	const chapter = (label: string, icon: string, page: number, pages?: string): Action => ({
 		label,
 		icon,
+		pages,
 		run: () => {
 			flipbook.goToPage(page);
 			const destination = CHAPTERS.find(chapter => chapter.firstPage === page && chapter.title.toLowerCase() === label.toLowerCase())
@@ -124,70 +71,21 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	});
 
 	const sections: Section[] = [
-		{
-			id: "home",
-			label: "Home",
-			icon: ICONS.home,
+		{ id: "home", label: "Home", icon: ICONS.home,
+			run: () => document.getElementById("read-exit")?.click() },
+		{ id: "chapters", label: "Chapters", icon: ICONS.book,
 			actions: [
-				{
-					label: "Website Top",
-					icon: ICONS.home,
-					run: () => window.scrollTo({ top: 0, behavior: "smooth" }),
-				},
 				chapter("Front Cover", ICONS.book, 0),
-				chapter("Contents", ICONS.list, 4),
-			],
-		},
-		{
-			id: "quick",
-			label: "Quick Access",
-			icon: ICONS.quick,
-			actions: [
-				chapter("About Me", ICONS.user, 1),
-				chapter("Life", ICONS.heart, 4),
-				chapter("Portfolio", ICONS.folder, 11),
-				chapter("Social Media", ICONS.share, 19),
-				chapter("EDU & EXP", ICONS.grad, 27),
-			],
-		},
-		{
-			id: "settings",
-			label: "Settings",
-			icon: ICONS.settings,
-			content: settings,
-		},
-		{
-			id: "contact",
-			label: "Contact",
-			icon: ICONS.contact,
-			actions: [
-				chapter("Contact Page", ICONS.contact, 35),
-				{
-					label: "GitHub",
-					icon: ICONS.github,
-					run: () =>
-						window.open(
-							"https://github.com/vijaaaayyyy",
-							"_blank",
-							"noopener",
-						),
-				},
-			],
-		},
-		{
-			id: "share",
-			label: "Share",
-			icon: ICONS.share,
-			run: () => {
-				void shareCurrentLink();
-			},
-		},
+				...CHAPTERS.map(entry =>
+					chapter(entry.title, ICONS.list, entry.firstPage, entry.pages)),
+			] },
+		{ id: "settings", label: "View", icon: ICONS.settings, content: settings },
 	];
 
 	const root = document.createElement("div");
 	root.className = "dock";
-	root.innerHTML = `<div class="dock-panel" id="dock-panel" role="menu" hidden></div>
-<nav class="dock-bar" aria-label="Main navigation"></nav>`;
+	root.innerHTML = `<div class="dock-panel" id="dock-panel" role="region" hidden></div>
+<nav class="dock-bar" aria-label="Reading controls"></nav>`;
 	const panel = root.querySelector<HTMLDivElement>(".dock-panel")!;
 	const bar = root.querySelector<HTMLElement>(".dock-bar")!;
 
@@ -232,9 +130,14 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 			const item = document.createElement("button");
 			item.type = "button";
 			item.className = "dock-item";
-			item.setAttribute("role", "menuitem");
 			item.innerHTML = `<span class="dock-item-icon">${action.icon}</span><span class="dock-item-label"></span>`;
 			item.querySelector(".dock-item-label")!.textContent = action.label;
+			if (action.pages) {
+				const pages = document.createElement("span");
+				pages.className = "dock-item-pages";
+				pages.textContent = action.pages;
+				item.appendChild(pages);
+			}
 			item.addEventListener("click", () => {
 				action.run();
 				close();
@@ -243,9 +146,8 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		}
 
 		panel.hidden = false;
-		const tabRect = tab.getBoundingClientRect();
 		const half = panel.offsetWidth / 2;
-		const center = tabRect.left + tabRect.width / 2;
+		const center = window.innerWidth / 2;
 		const clamped = Math.min(
 			Math.max(center, half + 12),
 			window.innerWidth - half - 12,
@@ -266,10 +168,12 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		tab.title = section.label;
 		tab.className = "dock-tab";
 		tab.setAttribute("aria-label", section.label);
-		tab.setAttribute("aria-haspopup", "menu");
-		tab.setAttribute("aria-expanded", "false");
-		tab.setAttribute("aria-controls", "dock-panel");
-		tab.innerHTML = section.icon;
+		if (!section.run) {
+			tab.setAttribute("aria-expanded", "false");
+			tab.setAttribute("aria-controls", "dock-panel");
+		}
+		tab.innerHTML = section.icon + '<span class="dock-tab-label"></span>';
+		tab.querySelector(".dock-tab-label")!.textContent = section.label;
 		tab.addEventListener("click", event => {
 			event.stopPropagation();
 			if (section.run) {
@@ -290,10 +194,22 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 		true,
 	);
 	document.addEventListener("keydown", event => {
-		if (event.key === "Escape") close();
+		if (event.key === "Escape" && openId) {
+			event.stopPropagation();
+			const tab = tabs.get(openId);
+			close();
+			tab?.focus();
+		}
 	});
 	for (const type of ["pointerdown", "keydown"]) {
-		root.addEventListener(type, event => event.stopPropagation());
+		root.addEventListener(type, event => {
+			if (event instanceof KeyboardEvent && event.key === "Escape" && openId) {
+				const tab = tabs.get(openId);
+				close();
+				tab?.focus();
+			}
+			event.stopPropagation();
+		});
 	}
 
 	document.body.appendChild(root);
@@ -313,6 +229,7 @@ function initPageIsland() {
 	const notes = Array.from(paper.querySelectorAll("article"));
 	const work = document.getElementById("work")!;
 	const chapters = document.getElementById("chapters")!;
+	const playground = document.getElementById("playground");
 	const faq = document.getElementById("faq")!;
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	let last = "";
@@ -328,9 +245,7 @@ function initPageIsland() {
 		else
 			window.scrollTo({
 				top:
-					paper.offsetTop +
-					((paper.offsetHeight - innerHeight) * (next + 0.66)) /
-						(notes.length + 0.42),
+					paper.offsetTop + (paper.offsetHeight - innerHeight) * noteProgress(next, notes.length),
 				behavior: behavior(),
 			});
 	}
@@ -342,8 +257,10 @@ function initPageIsland() {
 			? "footer"
 			: reached(chapters)
 				? "chapters"
-				: reached(work)
-					? "work"
+				: playground && reached(playground)
+					? "playground"
+					: reached(work)
+						? "work"
 					: reached(paper)
 						? "notes"
 						: reached(book)
@@ -357,7 +274,8 @@ function initPageIsland() {
 				prompt: "",
 				book: '<a href="#landing">Home</a><button class="open">Read</button><a href="#paper-section">Notes ↓</a>',
 				notes: '<a href="#book">Book</a><button aria-label="Previous note">←</button><span></span><button aria-label="Next note">→</button><a href="#work">Work</a>',
-				work: '<a href="#book">Book</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#chapters">Chapters</a>',
+				work: '<a href="#book">Book</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#playground">Playground</a>',
+				playground: '<a href="#work">Work</a><a href="#bits">Bits</a><a href="#chapters">Chapters</a>',
 				chapters:
 					'<a href="#work">Work</a><button class="open">Read</button><a href="#faq">FAQ</a>',
 				footer: '<a href="#landing">Top ↑</a><button class="open">Read</button><a href="https://github.com/vijaaaayyyy">GitHub ↗</a>',
@@ -375,14 +293,12 @@ function initPageIsland() {
 		}
 		if (area === "notes") {
 			const phase =
-				((scrollY - paper.offsetTop) /
-					(paper.offsetHeight - innerHeight)) *
-				(notes.length + 0.42);
+				notePhase((scrollY - paper.offsetTop) / Math.max(1, paper.offsetHeight - innerHeight), notes.length);
 			current = reduced.matches
 				? Math.max(0, notes.filter(reached).length - 1)
 				: Math.max(
 						0,
-						Math.min(notes.length - 1, Math.floor(phase - 0.16)),
+						Math.min(notes.length - 1, Math.floor(phase)),
 					);
 			nav.querySelector("span")!.textContent =
 				current + 1 + " / " + notes.length;

@@ -124,7 +124,7 @@
 <button id="landing-open" class="ink">Full screen reader ↗</button>
 </div>
 </div>
-<div class="he" id="paper-section" class="paper-section"><div class="paper-pin">
+<div class="he paper-section" id="paper-section"><div class="paper-pin">
 <canvas class="paper-canvas" aria-hidden="true"></canvas>
 <svg class="thread" viewBox="0 0 330 32" aria-hidden="true">
 <path d="M10 16 H320" stroke="#211b2c33" fill="none"/>
@@ -144,6 +144,47 @@
 <a href="https://github.com/vijaaaayyyy/cricket-review-drs"><span class="replay" aria-hidden="true">◀ &nbsp; 0.25× &nbsp; ▶</span><h3>Cricket Review ↗</h3><p>Replay a delivery and make a call from a phone or webcam.</p></a>
 <a href="https://github.com/vijaaaayyyy/vjstory77"><img src="/img/landing/greeter.webp" alt=""><h3>Interactive diary ↗</h3><p>Explore the code behind the book, the curls and the scroll animation.</p></a>
 </div></section>
+<section id="playground" class="lab-section">
+	<h2>See the <i>logic move.</i></h2>
+	<p>Compare adjacent values and move the largest to the end. Try bubble sort one step at a time.</p>
+	<div class="lab-board">
+		<div class="sort-chart" role="img" aria-label="Array to sort"></div>
+		<div class="lab-status" aria-live="polite" id="sort-status">Ready to compare.</div>
+		<div class="lab-actions">
+			<button type="button" id="sort-step">Step</button><button type="button" id="sort-play">Play</button><button type="button" id="sort-shuffle">Shuffle</button>
+		</div>
+	</div>
+</section>
+<section id="behind-book" class="lab-section">
+	<h2>From artwork <i>to a book.</i></h2>
+	<p>Explore the layers that turn a flat illustration into an interactive page.</p>
+	<div class="book-layers lab-board">
+		<div class="layer-visual" data-layer="art" aria-hidden="true">
+			<div class="layer-backing"></div><div class="layer-paper"></div>
+			<div class="layer-art"><img src="/img/landing/heart.webp" alt="" loading="lazy"></div>
+		</div>
+		<div class="layer-controls">
+			<div class="lab-actions" role="group" aria-label="Book layers">
+				<button type="button" data-layer="art" aria-pressed="true">Artwork</button><button type="button" data-layer="paper" aria-pressed="false">Paper</button><button type="button" data-layer="book" aria-pressed="false">3D</button>
+			</div>
+			<p id="layer-description">The original artwork forms the printed surface of each page.</p>
+		</div>
+	</div>
+</section>
+<section id="bits" class="lab-section">
+	<h2>Start with <i>four bits.</i></h2>
+	<p>A small classical computing experiment. Toggle the bits to represent a number in binary.</p>
+	<div class="lab-board bit-board">
+		<div class="bit-switches" role="group" aria-label="Four binary digits">
+			<button type="button" data-bit="8" aria-pressed="false"><b>0</b><span>8</span></button>
+			<button type="button" data-bit="4" aria-pressed="true"><b>1</b><span>4</span></button>
+			<button type="button" data-bit="2" aria-pressed="false"><b>0</b><span>2</span></button>
+			<button type="button" data-bit="1" aria-pressed="true"><b>1</b><span>1</span></button>
+		</div>
+		<div class="bit-result"><span>Decimal value</span><output id="bit-result" aria-live="polite">5</output></div>
+		<p>Classical bits have two values. Qubits are a different model of information — the next thing I want to explore.</p>
+	</div>
+</section>
 <section id="chapters">
 				<small>Inside the book</small>
 				<h2>Six chapters, <i>one diary.</i></h2>
@@ -257,36 +298,37 @@
 		</script>
 			<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
 				<div class="view-item" id="zoom-item">
-					<button id="zoom-icon-button" class="view-row" type="button" aria-expanded="false" aria-controls="zoom-drawer">
+					<label class="view-row" for="camera-zoom">
 						<span class="view-icon view-icon--zoom">
 							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" stroke-width="1.8" /><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
 						</span>
 						<span class="view-label">Zoom</span>
-						<svg class="view-chevron" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-					</button>
-					<div id="zoom-drawer" class="control-drawer" hidden>
+						<output id="camera-zoom-value" class="view-value"></output>
+					</label>
+					<div id="zoom-drawer" class="control-drawer">
 						<input id="camera-zoom" class="control-range" type="range" min="0.5" max="2" step="0.01" value="0.95" aria-label="Zoom" />
 					</div>
 				</div>
 
 				<div class="view-item" id="light-item">
-					<button id="light-icon-button" class="view-row" type="button" aria-expanded="false" aria-controls="light-drawer">
+					<label class="view-row" for="spot-intensity">
 						<span class="view-icon view-icon--light">
 							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
 						</span>
 						<span class="view-label">Brightness</span>
-						<svg class="view-chevron" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-					</button>
-					<div id="light-drawer" class="control-drawer" hidden>
+						<output id="spot-intensity-value" class="view-value"></output>
+					</label>
+					<div id="light-drawer" class="control-drawer">
 						<input id="spot-intensity" class="control-range control-range--light" type="range" min="0" max="100" step="1" value="60" aria-label="Brightness" />
 					</div>
 				</div>
 
 				<div class="view-item" id="angle-item">
-					<button id="angle-button" class="view-row" type="button" aria-expanded="false" aria-controls="angle-drawer">
+					<label class="view-row" for="camera-angle">
 						<span class="view-icon" aria-hidden="true">∠</span><span class="view-label">Camera angle</span>
-					</button>
-					<div id="angle-drawer" class="control-drawer" hidden>
+					<output id="camera-angle-value" class="view-value"></output>
+					</label>
+					<div id="angle-drawer" class="control-drawer">
 						<input id="camera-angle" class="control-range" type="range" min="0" max="55" value="20" aria-label="Camera angle in degrees">
 					</div>
 				</div>
