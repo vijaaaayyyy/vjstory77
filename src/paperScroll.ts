@@ -35,7 +35,7 @@ const BEND_REACH_RATIO = 0.3;
 const MAX_BEND = Math.PI * 0.42;
 const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
-const SMOOTHING = 0.05;
+const SMOOTHING = 0.28;
 const SHEET_GAP = 2;
 const SHEET_TIP_GAP = 40;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
@@ -104,10 +104,10 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 					if (edge < ${CORNER_RADIUS.toFixed(1)} && vTip < ${CORNER_RADIUS.toFixed(1)}) {
 						if (distance(vec2(edge, vTip), vec2(${CORNER_RADIUS.toFixed(1)})) > ${CORNER_RADIUS.toFixed(1)}) discard;
 					}
-					gl_FragColor = vec4(vColor, 0.86);
+					gl_FragColor = vec4(vColor, 1.0);
 				}
 			`,
-			transparent: true,
+			transparent: false,
 			side: THREE.DoubleSide,
 		});
 		const mesh = new THREE.Mesh(geometry, material);
@@ -178,7 +178,18 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		sheet.material.uniforms.uWidth.value = 2 * layout.halfWidth;
 	};
 
+	const notes = document.querySelectorAll<HTMLElement>(".notes article");
 	const render = (progress: number) => {
+		// Let each sheet rest long enough to read before the next curl.
+		const phase = progress * sheets.length;
+		const index = Math.min(sheets.length - 1, Math.floor(phase));
+		const turn = Math.min(1, (phase - index) / 0.58);
+		progress = (index + turn) / sheets.length;
+		notes.forEach((note, i) => {
+			const offset = (index + turn - i - 1);
+			note.style.opacity = String(Math.max(0, 1 - Math.abs(offset) * 2.7));
+			note.style.transform = "translateY(" + (-offset * 55) + "vh)";
+		});
 		for (const sheet of sheets) renderSheet(sheet, progress);
 		renderer.render(scene, camera);
 	};
@@ -208,7 +219,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		};
 		sheets.forEach((sheet, i) => {
 			sheet.restFed = i === 0 ? (REST_RATIO + ROLLER_RATIO) * height : 0;
-			sheet.maxFed = findFeedLength(-height / 2 + TIP_RATIO * height - sheet.tipInset, height);
+			sheet.maxFed = findFeedLength(-height / 2 + TIP_RATIO * height - Math.min(sheet.tipInset, i * height * .038), height);
 		});
 	};
 
@@ -248,7 +259,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const onScroll = () => {
 		const rect = paperSection.getBoundingClientRect();
 		const travel = rect.height - window.innerHeight;
-		canvas.style.visibility = rect.top <= 0 ? "visible" : "hidden";
+		if (rect.bottom < 0 || rect.top > innerHeight) return;
 		target = Math.min(1, Math.max(0, -rect.top / travel));
 		requestTick();
 	};

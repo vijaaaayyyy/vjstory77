@@ -548,6 +548,10 @@ export default class Flipbook {
 		const animate = ((currentTime: number) => {
 			let dt = (currentTime - previousTime) / 1000;
 			previousTime = currentTime;
+			if (document.body.classList.contains("book-pending")) {
+				requestAnimationFrame(animate);
+				return;
+			}
 			this.stats.begin();
 			this.update(dt);
 			this.stats.end();
@@ -814,6 +818,7 @@ export default class Flipbook {
 	}
 
 	private render() {
+		if (document.body.classList.contains("book-pending")) return;
 		this.renderer.render(this.scene, this.camera);
 	}
 

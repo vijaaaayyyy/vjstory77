@@ -1,3 +1,4 @@
+import { LoadingManager } from "three";
 import "./style.css";
 import "./sections.css";
 import Flipbook from "./flipbook";
@@ -31,7 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
 	const baseUrl = "https://qbject.github.io/tboq-assets";
 	const _url = (path: string) => baseUrl + path;
 
-	const loader = startLoader(document.getElementById("intro") as HTMLDivElement);
+	const intro = document.getElementById("intro") as HTMLDivElement;
+	// The landing page is usable while the reader textures load.
+	const loader = location.pathname.startsWith("/readmode")
+		? startLoader(intro)
+		: { manager: new LoadingManager() };
+	if (!location.pathname.startsWith("/readmode")) intro.remove();
 	window.flipbook = new Flipbook({
 		loadingManager: loader.manager,
 		containerEl,
@@ -475,7 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	};
 
 	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
-	if (paperCanvas) initPaperScroll(paperCanvas);
+	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 

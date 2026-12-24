@@ -9,16 +9,17 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
 
 	const placeBook = () => {
-		const stageRect = stage.getBoundingClientRect();
+		const reading = document.body.classList.contains("reading");
+		const stageRect = reading ? new DOMRect(0, 0, innerWidth, innerHeight) : stage.getBoundingClientRect();
 		const fit = Math.min(
 			1,
-			stage.clientHeight / bookCanvas.offsetHeight,
-			stage.clientWidth / bookCanvas.offsetWidth,
+			stageRect.height / bookCanvas.offsetHeight,
+			stageRect.width / bookCanvas.offsetWidth,
 		);
 		const stageCenterY = stageRect.top + stageRect.height / 2;
 		const y = stageCenterY - bookCanvas.offsetHeight / 2;
 		bookCanvas.style.transform = `translate3d(0, ${y}px, 0) scale(${fit})`;
-		document.body.classList.toggle("book-pending", !isBookInView());
+		document.body.classList.toggle("book-pending", stageRect.bottom < 0 || stageRect.top > innerHeight);
 	};
 
 	let frame = 0;

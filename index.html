@@ -5,7 +5,7 @@
 		<title>VJ Story — Vijay's Interactive Portfolio</title>
 		<meta
 			name="viewport"
-			content="width=device-width, initial-scale=1.0, user-scalable=no"
+			content="width=device-width, initial-scale=1.0"
 		/>
 
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -84,33 +84,89 @@
 				<div class="progress-inner"></div>
 			</div>
 		</div>
-		<section id="landing" class="landing" aria-labelledby="landing-title">
-			<div class="prompt">
-				<ul class="prompt-files" aria-label="Attached files">
-					<li class="prompt-file"><span class="prompt-file-name">toys.png</span><img src="/img/landing/toys.webp" alt="Story page about childhood toys" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">chapter-2.png</span><img src="/img/landing/chapter-2.webp" alt="Chapter 2: Life" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">contents.png</span><img src="/img/landing/contents.webp" alt="Contents page" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">heart.png</span><img src="/img/landing/heart.webp" alt="Illustration of a heart made of leaves" /></li>
-				</ul>
-				<div class="prompt-card">
-					<div class="prompt-head">
-						<span class="prompt-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11 3l2 6.2L19 11l-6 1.8L11 19l-2-6.2L3 11l6-1.8zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
-						</span>
-						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me or cook me??</h1>
-					</div>
-					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
-					<div class="prompt-foot">
-						<span class="prompt-meta">Vijay · 5 files attached</span>
-						<button id="landing-open" class="landing-cta" type="button">
-							Open the book
-							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-						</button>
+		<main id="landing" class="story">
+			<nav aria-label="Main">
+				<a class="brand" href="#landing"><svg viewBox="0 0 40 32" width="34" fill="currentColor" aria-hidden="true"><path d="M1 6l15 5 3 19-15-5zm38 0-15 5-3 19 15-5zM9 0l10 6 1 18-3-15-8-3zm22 0L21 6l-1 18 3-15 8-3z"/></svg>Vijay</a>
+				<a href="#about">About me</a>
+				<a href="#chapters">Chapters</a>
+				<a href="#faq">FAQ</a>
+				<a class="github" href="https://github.com/vijaaaayyyy">GitHub ↗</a>
+			</nav>
+			<header>
+				<h1>Hi, I’m Vijay.<br>I build with <i>code.</i></h1>
+				<p>Exploring software, algorithms and quantum computing.</p>
+				<a class="ink" href="#book">Explore my work <span>↓</span></a>
+				<div class="scene" aria-hidden="true">
+					<div class="mist"></div>
+					<div class="art">
+						<svg class="trail" viewBox="0 0 760 300" fill="none">
+							<path d="M4 190Q80 235 184 119T317 144M430 190Q525 280 605 155T753 87" stroke="#432b4b" stroke-dasharray="4 6"/>
+							<g fill="#211929"><path id="spark" d="M0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0Q-1-1 0-16" transform="translate(230 60)"/><path d="M536 205q1 17 15 18-14 1-15 18-1-17-15-18 14-1 15-18"/></g>
+							<g fill="white"><circle cx="190" cy="210" r="5"/><circle cx="553" cy="65" r="6"/><circle cx="492" cy="90" r="3"/></g>
+						</svg>
+						<div class="slip left"><b>✳</b><div><small>01 / Language</small>Python</div></div>
+						<div class="cover">
+							<small>Vijay &nbsp; / &nbsp; Vol. 01</small>
+							Field Notes
+							<svg viewBox="0 0 140 125" fill="none" stroke="currentColor" stroke-width="1.15">
+								<g transform="translate(70 62)"><ellipse id="orbit" rx="66" ry="22"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(-60)"/><circle r="7" fill="currentColor"/><circle cx="52" cy="-13.5" r="4" fill="currentColor"/></g>
+							</svg>
+						</div>
+						<div class="slip right"><b>&lt;/&gt;</b><div><small>02 / Language</small>C++</div></div>
 					</div>
 				</div>
-			</div>
-		</section>
-		<div id="book-stage" class="book-stage" aria-hidden="true"></div>
+			</header>
+			<section id="about">
+				<small>About me</small>
+				<h2>From bits to <i>qubits.</i></h2>
+				<p>I’m Vijay. I use Python and C++ to explore algorithms, and I’m working toward a career in quantum software engineering.</p>
+				<div class="skills"><strong>Python</strong><strong>C++</strong><strong>Three.js</strong><strong>TypeScript</strong><strong>Git</strong></div>
+			</section>
+			<section id="book">
+<small>Featured work &nbsp; / &nbsp; Three.js</small>
+<h2>An interactive <i>diary.</i></h2>
+<div id="book-stage" class="book-stage" aria-hidden="true"></div>
+<button id="landing-open" class="ink">Full screen reader ↗</button>
+<p>Scroll down for six notes about me ↓</p>
+</section>
+<div id="paper-section" class="paper-section"><div class="paper-pin">
+<canvas class="paper-canvas" aria-hidden="true"></canvas>
+<div class="notes"><article><small>01 &nbsp; / &nbsp; About me</small><h2>Hi, I’m Vijay.</h2><p>I’m drawn to software that you can feel. This portfolio started with a question. Could a website feel like turning the pages of a book?</p></article>
+<article><small>02 &nbsp; / &nbsp; My toolkit</small><h2>Python & C++</h2><p>I use Python to try out ideas and C++ to explore how data structures and algorithms work.</p></article>
+<article><small>03 &nbsp; / &nbsp; Problem solving</small><h2>One step at a time.</h2><p>When I study an algorithm, I start with a small example and trace what changes at each step.</p></article>
+<article><small>04 &nbsp; / &nbsp; This project</small><h2>Paper, in pixels.</h2><p>I’m using Three.js and TypeScript to bring a book to the browser. Even the sheet you’re reading bends as you scroll.</p></article>
+<article><small>05 &nbsp; / &nbsp; My curiosity</small><h2>Beyond the bit.</h2><p>I’m exploring how qubits change the way we think about computation, starting with what I know about classical algorithms.</p></article>
+<article><small>06 &nbsp; / &nbsp; Looking ahead</small><h2>Quantum software.</h2><p>My goal is to become a quantum software engineer. For now, I’m building a foundation in programming and algorithms.</p></article>
+</div></div></div>
+<section id="chapters">
+				<small>Inside the book</small>
+				<h2>Six chapters, <i>one diary.</i></h2>
+				<div class="shelf" tabindex="0" role="region" aria-label="Swipe through chapters">
+					<article><small>01 / Pages 1–3</small><b>✳</b><h3>About me</h3><p>Meet the person behind the code.</p></article>
+					<article><small>02 / Pages 4–11</small><b>☼</b><h3>Life</h3><p>Childhood memories and the moments that shaped me.</p></article>
+					<article><small>03 / Pages 11–18</small><b>&lt;/&gt;</b><h3>Portfolio</h3><p>Explore my projects and the tools I used to build them.</p></article>
+					<article><small>04 / Pages 19–26</small><b>@</b><h3>Social media</h3><p>Find out where I share my work online.</p></article>
+					<article><small>05 / Pages 27–34</small><b>✎</b><h3>Education &amp; experience</h3><p>Where I studied and what I’ve worked on.</p></article>
+					<article><small>06 / Pages 35–43</small><b>✉</b><h3>Contact</h3><p>Find the best way to reach me.</p></article>
+				</div>
+				<div class="turn"><button aria-label="Previous chapter">←</button><output aria-live="polite"></output><button aria-label="Next chapter">→</button></div>
+			</section>
+			<section id="faq">
+				<h2>Before you<br><i>start reading.</i></h2>
+				<div>
+					<details open><summary>How do I read the diary?</summary><p>The book appears above the notes. Choose “Full screen reader” for a closer look. Scroll to turn pages, or use the chapter selector inside the book.</p></details>
+					<details><summary>How do I return to this page?</summary><p>Choose “Exit reading” or press Escape.</p></details>
+					<details><summary>Where can I see your code?</summary><p>Visit <a href="https://github.com/vijaaaayyyy">my GitHub profile ↗</a> for repositories and recent work.</p></details>
+				</div>
+			</section>
+			<section class="end">
+				<div class="mist"></div>
+				<h2>Turn the <i>first page.</i></h2>
+				<button class="ink" id="open-again">Read full screen <span>↗</span></button>
+			</section>
+			<footer><strong class="brand">VJ Story</strong><a href="#landing">Back to top ↑</a></footer>
+		</main>
+
 		<div id="flipbook-container">
 			<div id="chapter-code" class="chapter-code" aria-hidden="true">
 				<div id="chapter-code-surface" class="chapter-code-surface">
@@ -145,84 +201,6 @@
 			</div>
 		</div>
 
-			<section id="paper-section" class="paper-section" aria-hidden="true"></section>
-
-			<section class="topics reveal" aria-labelledby="topics-title">
-				<p class="eyebrow">What's inside</p>
-				<h2 id="topics-title" class="section-title">Topics I write about</h2>
-				<ul class="topics-list">
-					<li>Quantum software engineering</li>
-					<li>Quantum and classical computing</li>
-					<li>Python</li>
-					<li>C++</li>
-					<li>Data structures and algorithms</li>
-					<li>Emerging technologies</li>
-				</ul>
-			</section>
-
-			<section class="chapters reveal" aria-labelledby="chapters-title">
-				<p class="eyebrow">Table of contents</p>
-				<h2 id="chapters-title" class="section-title">Six chapters, one diary</h2>
-				<ul class="chapter-grid">
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 1–3</span>
-						<h3>About Me</h3>
-						<p>A quick introduction. Start here.</p>
-					</li>
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 4–11</span>
-						<h3>Life</h3>
-						<p>The story so far, page by page.</p>
-					</li>
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 11–18</span>
-						<h3>Portfolio</h3>
-						<p>Projects I've built, with demos where available.</p>
-					</li>
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 19–26</span>
-						<h3>Social Media</h3>
-						<p>Where to find me online.</p>
-					</li>
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 27–34</span>
-						<h3>Education &amp; Experience</h3>
-						<p>Where I studied and what I've worked on.</p>
-					</li>
-					<li class="chapter-card">
-						<span class="chapter-pages">Pages 35–43</span>
-						<h3>Contact</h3>
-						<p>How to reach me.</p>
-					</li>
-				</ul>
-			</section>
-
-			<section class="faq reveal" aria-labelledby="faq-title">
-				<p class="eyebrow">Questions</p>
-				<h2 id="faq-title" class="section-title">Before you open the book</h2>
-				<div class="faq-list">
-					<details class="faq-item">
-						<summary>What is this website?</summary>
-						<p>It's my personal portfolio, written like a diary. The book is the diary, so open it to read.</p>
-					</details>
-					<details class="faq-item">
-						<summary>How do I open the book?</summary>
-						<p>Press "Open the book" at the top, or click the book and choose to read it.</p>
-					</details>
-					<details class="faq-item">
-						<summary>How do I contact me?</summary>
-						<p>Use the Contact chapter in the book, or the Contact button in the bottom bar.</p>
-					</details>
-				</div>
-			</section>
-
-			<footer class="site-footer reveal">
-				<p class="footer-name">Vijay · VJ Story</p>
-				<nav class="footer-links" aria-label="Footer">
-					<a href="https://github.com/vijaaaayyyy" target="_blank" rel="noopener noreferrer">GitHub</a>
-				</nav>
-				<p class="footer-copy">© 2026 Vijay. All rights reserved.</p>
-			</footer>
 			<div id="read-prompt" class="read-prompt" role="dialog" aria-modal="true" aria-labelledby="read-prompt-title" hidden>
 				<div class="read-prompt-card">
 					<h2 id="read-prompt-title" class="read-prompt-title">Would you like to read the book?</h2>
@@ -233,7 +211,28 @@
 				</div>
 			</div>
 			<button id="read-exit" class="read-exit" type="button" hidden>Exit reading</button>
-			<canvas class="paper-canvas" aria-hidden="true"></canvas>
+		<script type="module">
+			const shelf = document.querySelector(".shelf");
+			const [prev, next] = document.querySelectorAll(".turn button");
+			const counter = document.querySelector(".turn output");
+			const cards = shelf.querySelectorAll("article");
+			const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+
+			function syncChapters() {
+				const start = Math.round(shelf.scrollLeft / step()) + 1;
+				const count = Math.round(shelf.clientWidth / step());
+				const last = Math.min(cards.length, start + count - 1);
+				counter.textContent = (count > 1 ? start + "–" + last : start) + " / " + cards.length;
+				prev.disabled = shelf.scrollLeft <= 1;
+				next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 1;
+			}
+			prev.onclick = () => shelf.scrollBy({ left: -step() });
+			next.onclick = () => shelf.scrollBy({ left: step() });
+			shelf.addEventListener("scroll", syncChapters, { passive: true });
+			window.addEventListener("resize", syncChapters);
+			syncChapters();
+			document.getElementById("open-again").onclick = () => document.getElementById("landing-open").click();
+		</script>
 			<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
 				<div class="view-item" id="zoom-item">
 					<button id="zoom-icon-button" class="view-row" type="button" aria-expanded="false" aria-controls="zoom-drawer">
