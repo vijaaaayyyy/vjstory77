@@ -120,17 +120,31 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	const points = section.querySelectorAll<SVGCircleElement>(".thread circle");
 	const smooth = (t: number) => THREE.MathUtils.smoothstep(t, 0, 1);
 	let frame = 0;
-	function draw() {
+	let shown: number | null = null;
+	let last = 0;
+	function draw(now = performance.now()) {
+		cancelAnimationFrame(frame);
 		frame = 0;
 		const rect = section.getBoundingClientRect();
-		if (rect.bottom < 0 || rect.top > innerHeight) return;
-		const phase =
+		if (rect.bottom < 0 || rect.top > innerHeight) {
+			shown = null;
+			return;
+		}
+		const target =
 			THREE.MathUtils.clamp(
 				-rect.top / (rect.height - innerHeight),
 				0,
 				1,
 			) *
 			(sheets.length + 0.42);
+		// Ease toward the scroll position so one wheel tick doesn't snap the page.
+		const elapsed = last ? Math.min(now - last, 50) : 16;
+		shown ??= target;
+		shown += (target - shown) * (1 - Math.exp(-elapsed / 220));
+		if (Math.abs(target - shown) < 0.001) shown = target;
+		else frame = requestAnimationFrame(draw);
+		last = frame ? now : 0;
+		const phase = shown;
 		const link = THREE.MathUtils.clamp(phase - 0.46, 0, sheets.length - 1);
 		trace.style.strokeDasharray = link / (sheets.length - 1) + " 1";
 		points.forEach(
