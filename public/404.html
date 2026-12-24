@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070c17">
+<title>Lost in space — VJ Story</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;--fg:#f2f5fd;--muted:#aab6ce;--border:#94accb28}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#070c17 url('/img/lost-in-space.webp') center center/cover no-repeat;color:var(--fg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#070c17f5 0%,#070c17b0 42%,#070c1720 75%,#070c1740 100%)}
+.shell{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(22px,5vw,75px);max-width:1560px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:720;font-size:18px;letter-spacing:-.045em;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand img{width:30px;height:30px;object-fit:contain}
+.home{color:var(--muted);font-size:14px;text-decoration:none}
+main{width:min(580px,100%);margin:auto 0;padding:45px 0 60px}
+.eyebrow{font:12px/1.4 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:#93b7ee;display:flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#94c3ff;box-shadow:0 0 14px #8ebdff}
+h1{font-size:clamp(45px,6.2vw,88px);line-height:.96;letter-spacing:-.07em;font-weight:600;margin:20px 0 22px;text-wrap:balance}
+p{color:var(--muted);font-size:16px;line-height:1.65;max-width:460px;margin:0 0 30px}
+.editor{border:1px solid var(--border);border-radius:17px;overflow:hidden;background:#0b1321e8;backdrop-filter:blur(20px);box-shadow:0 25px 70px #0006}
+.toolbar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:12px 14px;background:#ffffff04}
+.dot{width:8px;height:8px;border-radius:50%;background:#526177}.dot:first-child{background:#e693a4}.dot:nth-child(2){background:#e5be78}.dot:nth-child(3){background:#88cbaa}
+.filename{margin-left:8px;font:12px ui-monospace,monospace;color:#b2bfd1}
+button{margin-left:auto;font:600 13px system-ui;color:#062035;background:#a9d7fb;border:0;border-radius:7px;padding:9px 15px;cursor:pointer;transition:background .2s}
+button:hover{background:#d7eaff}
+button:disabled{opacity:.65;cursor:wait}
+pre{margin:0;padding:20px 18px;overflow:auto;font:clamp(11px,1.3vw,14px)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c8d8f1;tab-size:4}
+.num{color:#4c627b;display:inline-block;width:2em;user-select:none}
+.kw{color:#d2a8ff}.fn{color:#a9d3ff}.str{color:#a8dca5}.cm{color:#7b94b0}
+.terminal{padding:16px 18px 19px;border-top:1px solid var(--border);background:#050c16b0;min-height:88px;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;color:#8c9db4}
+.terminal strong{color:#fdb7aa;font-weight:600}
+.terminal span{display:block}
+.actions{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.actions a{color:#d6e7ff;font-size:14px;text-decoration:none}
+.actions a:first-child{border:1px solid #adcaff55;padding:12px 18px;border-radius:9px;background:#0d1b2cab;color:white}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:2px solid #a9d7fb;outline-offset:4px}
+footer{font:11px ui-monospace,monospace;color:#93a3b9;letter-spacing:.08em}
+@media(max-width:680px){body{background-position:65% top}body::before{background:linear-gradient(180deg,#070c1788,#070c17df 40%,#070c17f5 75%)}.shell{padding:22px}main{margin:14vh 0 0;padding:15px 0 38px}h1{font-size:clamp(42px,12vw,62px)}p{font-size:15px}.editor{backdrop-filter:blur(14px)}footer{margin-top:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="/"><img src="/img/logo.svg" alt="">VJ Story</a><a class="home" href="/">Return to home ↗</a></header>
+<main>
+<div class="eyebrow">Signal lost</div>
+<h1>Lost in space.</h1>
+<p>You’ve journeyed past the edge of my story. Run the code to find out what happened.</p>
+<div class="editor">
+<div class="toolbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">locate_page.py</span><button id="run" type="button">▶ &nbsp; Run</button></div>
+<pre aria-label="Python example"><code><span class="num">1</span><span class="kw">def</span> <span class="fn">locate_page</span>(path):
+<span class="num">2</span>    <span class="kw">return</span> <span class="str">"404: Page not found"</span>
+<span class="num">3</span>
+<span class="num">4</span><span class="cm"># Search for the missing page</span>
+<span class="num">5</span>print(locate_page(requested_path))</code></pre>
+<div class="terminal" id="output" role="status" aria-live="polite"><span>Ready. Press Run to inspect the missing route.</span></div>
+</div>
+<div class="actions"><a href="/">← Back to Earth</a><a href="/readmode/">Open the diary ↗</a></div>
+</main>
+<footer>VJ STORY &nbsp; / &nbsp; NAVIGATION RECOVERY</footer>
+</div>
+<script>
+const output=document.getElementById("output");
+const run=document.getElementById("run");
+run.addEventListener("click",()=>{
+  const result=document.createElement("strong");
+  result.textContent="HTTP 404: Page not found";
+  const path=document.createElement("span");
+  path.textContent="Requested path: "+location.pathname;
+  output.replaceChildren(path,result);
+  run.textContent="↻  Run again";
+});
+</script>
+<noscript><p>Page not found (404). <a href="/">Return to home</a>.</p></noscript>
+</body>
+</html>

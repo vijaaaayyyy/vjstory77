@@ -83,6 +83,14 @@
 			<div class="progress">
 				<div class="progress-inner"></div>
 			</div>
+			<div class="loader-readout">
+				<span class="loader-status">Loading book artwork</span>
+				<span class="loader-count" aria-hidden="true">0%</span>
+			</div>
+			<div class="loader-actions" hidden>
+				<button type="button" class="loader-retry">Retry loading</button>
+				<button type="button" class="loader-continue" hidden>Continue with missing artwork</button>
+			</div>
 		</div>
 		<main id="landing" class="story">
 			<header class="head"><div class="prompt">
@@ -97,7 +105,7 @@
 						<span class="prompt-icon" aria-hidden="true">
 							<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11 3l2 6.2L19 11l-6 1.8L11 19l-2-6.2L3 11l6-1.8zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
 						</span>
-						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me & cook me??</h1>
+						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me &amp; cook me??</h1>
 					</div>
 					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
 					<div class="prompt-foot">

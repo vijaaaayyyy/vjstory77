@@ -1,39 +1,10 @@
 import type Flipbook from "./flipbook";
 import type { ScreenPoint } from "./flipbook";
 
-type Chapter = {
-	title: string;
-	pages: string;
-	firstPage: number;
-};
-
-const CHAPTERS: Chapter[] = [
-	{ title: "About Me", pages: "1-3", firstPage: 1 },
-	{ title: "LIFE", pages: "4-11", firstPage: 4 },
-	{ title: "Portfolio", pages: "11-18", firstPage: 11 },
-	{ title: "Social Media", pages: "19-26", firstPage: 19 },
-	{ title: "EDU & EXP", pages: "27-34", firstPage: 27 },
-	{ title: "Contact", pages: "35-43", firstPage: 35 },
-];
+import { CHAPTERS, chapterFromPath, syncChapterUrl } from "./chapter-routes";
 
 const normalize = (value: string) =>
 	value.trim().replace(/\s+/g, " ").toLowerCase();
-
-const pageIndexToProgress = (index: number) =>
-	index % 2 === 0 ? index / 2 : (index + 1) / 2;
-
-const slugify = (title: string) =>
-	normalize(title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-const chapterFromPath = () => {
-	const slug = window.location.pathname.match(/^\/readmode\/([^/]+)\/?$/)?.[1];
-	return CHAPTERS.find(chapter => slugify(chapter.title) === slug);
-};
-
-const syncChapterUrl = (chapter: Chapter) => {
-	if (!window.location.pathname.startsWith("/readmode")) return;
-	window.history.replaceState(null, "", `/readmode/${slugify(chapter.title)}/`);
-};
 
 const sleep = (ms: number) =>
 	new Promise<void>(resolve => window.setTimeout(resolve, ms));
@@ -220,16 +191,7 @@ export function initChapterConsole(flipbook: Flipbook): void {
 		addLine(`${chapter.title} -> pages ${chapter.pages}`, "result");
 		await sleep(420);
 
-		// If the chapter starts on the page being viewed, flip to the next
-		// spread so the jump is visible.
-		let targetPage = chapter.firstPage;
-		if (
-			Math.abs(pageIndexToProgress(targetPage) - flipbook.getProgress()) <
-			0.06
-		) {
-			targetPage = (Math.round(flipbook.getProgress()) + 1) * 2;
-		}
-		flipbook.goToPage(targetPage);
+		flipbook.goToPage(chapter.firstPage);
 		syncChapterUrl(chapter);
 		clear();
 	};

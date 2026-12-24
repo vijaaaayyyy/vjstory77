@@ -1,4 +1,5 @@
 import type Flipbook from "./flipbook";
+import { CHAPTERS, READ_PATH, isReaderPath, syncChapterUrl } from "./chapter-routes";
 
 type Action = { label: string; icon: string; run: () => void };
 type DockContent = {
@@ -54,9 +55,6 @@ const ICONS = {
 		'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
 	),
 };
-
-const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
-const decodeEmail = () => atob(EMAIL_ENCODED.split("").reverse().join(""));
 
 const copyText = async (text: string) => {
 	try {
@@ -116,7 +114,13 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	const chapter = (label: string, icon: string, page: number): Action => ({
 		label,
 		icon,
-		run: () => flipbook.goToPage(page),
+		run: () => {
+			flipbook.goToPage(page);
+			const destination = CHAPTERS.find(chapter => chapter.firstPage === page && chapter.title.toLowerCase() === label.toLowerCase())
+				?? (label === "Contact Page" ? CHAPTERS.find(chapter => chapter.slug === "contact") : undefined);
+			if (destination) syncChapterUrl(destination);
+			else if (isReaderPath()) window.history.replaceState(null, "", READ_PATH);
+		},
 	});
 
 	const sections: Section[] = [
@@ -167,13 +171,6 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 							"_blank",
 							"noopener",
 						),
-				},
-				{
-					label: "E-Mail",
-					icon: ICONS.mail,
-					run: () => {
-						window.location.href = decodeEmail();
-					},
 				},
 			],
 		},

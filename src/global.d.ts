@@ -2,6 +2,8 @@
 type FlipBookParams = {
 	containerEl: HTMLElement;
 	loadingManager?: THREE.LoadingManager;
+	onSceneReady?: () => void;
+	onSceneError?: (error: unknown) => void;
 	pageWidth: number;
 	pageHeight: number;
 	pageThickness?: number;

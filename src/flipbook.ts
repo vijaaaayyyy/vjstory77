@@ -80,6 +80,12 @@ export default class Flipbook {
 	private textureLoader: THREE.TextureLoader;
 	private initCompleted: boolean = false;
 	private started: boolean = false;
+	private firstFrameRendered = false;
+	private landingYaw = 0;
+	private landingBoundsCenter = new THREE.Vector3();
+	private lastLandingBoundsProgress = NaN;
+	private readonly verticalAxis = new THREE.Vector3(0, 1, 0);
+	private onSceneReady?: () => void;
 	private videoOverlay: VideoOverlay;
 
 	private focusedActiveArea: PageActiveArea | null = null;
@@ -98,6 +104,7 @@ export default class Flipbook {
 
 	constructor(params: FlipBookParams) {
 		this.containerEl = params.containerEl;
+		this.onSceneReady = params.onSceneReady;
 		this.pageWidth = params.pageWidth;
 		this.pageHeight = params.pageHeight;
 		this.pageThickness = params.pageThickness || 2;
@@ -112,15 +119,16 @@ export default class Flipbook {
 		this.videoOverlay = new VideoOverlay(this.containerEl, () => {
 			this.unfocusActiveArea();
 		});
-		this.pageActiveAreas.forEach(area =>
-			this.videoOverlay.addVideo(area?.video),
-		);
 
 		const loadingManager = params.loadingManager ?? THREE.DefaultLoadingManager;
 		const previousOnLoad = loadingManager.onLoad;
 		loadingManager.onLoad = () => {
 			previousOnLoad?.();
-			this.start();
+			try {
+				this.start();
+			} catch (error) {
+				params.onSceneError?.(error);
+			}
 		};
 
 		this.scene = new THREE.Scene();
@@ -156,7 +164,7 @@ export default class Flipbook {
 		this.containerEl.appendChild(this.wrapperLinkEl);
 		this.wrapperLinkEl.appendChild(this.renderer.domElement);
 
-		this.textureLoader = new THREE.TextureLoader(params.loadingManager);
+		this.textureLoader = new THREE.TextureLoader(loadingManager);
 
 		this.raycaster = new THREE.Raycaster();
 		this.sceneMousePos = new THREE.Vector2();
@@ -232,7 +240,17 @@ export default class Flipbook {
 
 		// init spine mesh
 		const _texture = (url: string) => {
-			const texture = this.textureLoader.load(url);
+			const texture = this.textureLoader.load(url, undefined, undefined, () => {
+				const canvas = document.createElement("canvas");
+				canvas.width = canvas.height = 8;
+				const ctx = canvas.getContext("2d");
+				if (ctx) {
+					ctx.fillStyle = "#a88e70";
+					ctx.fillRect(0, 0, 8, 8);
+				}
+				texture.image = canvas;
+				texture.needsUpdate = true;
+			});
 			texture.colorSpace = THREE.SRGBColorSpace;
 			return { map: texture };
 		};
@@ -811,15 +829,37 @@ export default class Flipbook {
 		this.group.position.x = newPoint.x;
 		this.group.position.z = newPoint.z;
 
+		// Rotate the actual book in world space around its own center, not
+		// around the spine or the CSS canvas. The reader uses its original pose.
+		const yaw = document.body.classList.contains("reading") ? 0 : this.landingYaw;
+		if (Math.abs(Math.sin(yaw / 2)) > 0.00001 && !this.settings.freeView) {
+			const progress = this.progress.getValue();
+			if (progress !== this.lastLandingBoundsProgress) {
+				new THREE.Box3().setFromObject(this.group, true).getCenter(this.landingBoundsCenter);
+				this.lastLandingBoundsProgress = progress;
+			}
+			const center = this.landingBoundsCenter;
+			this.group.position.sub(center).applyAxisAngle(this.verticalAxis, yaw).add(center);
+			this.group.rotation.y = bookAngle + yaw;
+		}
 
 		if (!this.focusedActiveArea || this.isChangingFocus) {
 			this.render();
 		}
 	}
 
+	public setLandingRotation(radians: number) {
+		this.landingYaw = radians;
+		if (!radians) this.lastLandingBoundsProgress = NaN;
+	}
+
 	private render() {
-		if (document.body.classList.contains("book-pending")) return;
+		if (!this.started || (this.firstFrameRendered && document.body.classList.contains("book-pending"))) return;
 		this.renderer.render(this.scene, this.camera);
+		if (!this.firstFrameRendered) {
+			this.firstFrameRendered = true;
+			this.onSceneReady?.();
+		}
 	}
 
 	private updateVerticalMode() {
@@ -1252,19 +1292,18 @@ export default class Flipbook {
 
 		const corners = [cornerTL, cornerTR, cornerBL, cornerBR];
 
-		// applying transformations to the corners
-		if (this.isVerticalMode) {
-			corners.forEach(point => {
-				point.x *= 0.6;
-			});
-		}
-
-		// TODO: getBookOpenFactor
+		const reading = document.body.classList.contains("reading");
 		const bookOpenFactor = Math.min(
 			this.progress.getValue(),
 			this.pages.length - this.progress.getValue(),
 			1,
 		);
+		// On narrow screens fit the whole book when showcasing it. In the
+		// reader, retain the original one-page camera framing.
+		if (this.isVerticalMode) {
+			const widthFactor = reading ? 0.6 : 0.6 + 0.4 * bookOpenFactor;
+			corners.forEach(point => { point.x *= widthFactor; });
+		}
 		// compensate spine width to make book centered when it's closed
 		// TODO: it should depend on spineWidth
 		const sideShiftMultiplier = 1 + (1 - bookOpenFactor) * 0.105;
@@ -1274,6 +1313,7 @@ export default class Flipbook {
 				point.x +=
 					(this.pageWidth *
 						this.cameraSideShift.getValue() *
+						(reading ? 1 : 1 - bookOpenFactor) *
 						sideShiftMultiplier) /
 					2;
 			});
@@ -1346,7 +1386,7 @@ export default class Flipbook {
 
 	public goToPage(pageIndex: number) {
 		const progress =
-			pageIndex % 2 === 0 ? pageIndex / 2 : (pageIndex + 1) / 2;
+			THREE.MathUtils.clamp(Math.ceil(pageIndex / 2), 0, this.pages.length);
 		this.progress.setMin(progress);
 		this.progress.setMax(progress);
 		this.progress.setValue(progress);
