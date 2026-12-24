@@ -162,7 +162,22 @@
 				<h2>Turn the <i>first page.</i></h2>
 				<button class="ink" id="open-again">Read full screen <span>↗</span></button>
 			</section>
-			<footer><strong class="brand">© 2026 Vijay</strong><a href="#work">Projects</a><a href="#chapters">Chapters</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#landing">Back to top ↑</a></footer>
+			<!-- Draft text and links. Update these as the portfolio grows. -->
+			<footer>
+				<div><strong class="brand">Vijay</strong>
+					<p>I’m exploring Python, C++ and algorithms as I work toward becoming a quantum software engineer.</p>
+				</div>
+				<div><strong>About this site</strong>
+					<p>This is my portfolio in the form of a diary. Scroll through the notes or open the 3D book to turn the pages yourself.</p>
+					<a href="#book">Go to the book ↑</a>
+				</div>
+				<div><strong>Explore</strong>
+					<a href="#work">Projects</a><a href="#chapters">Chapters</a>
+					<a href="https://github.com/vijaaaayyyy">GitHub ↗</a>
+				</div>
+				<p class="book-credit">The diary, my writing and my personal images are mine. I adapted the 3D reader from <a href="https://github.com/Qbject/the-book-of-qbject">Qbject’s original book</a> (MIT, © 2025 Qbject).</p>
+				<div class="credits"><span>© 2026 Vijay</span><a href="#landing">Back to top ↑</a></div>
+			</footer>
 		</main>
 
 		<div id="flipbook-container">
@@ -258,6 +273,14 @@
 					</div>
 				</div>
 
+				<div class="view-item" id="angle-item">
+					<button id="angle-button" class="view-row" type="button" aria-expanded="false" aria-controls="angle-drawer">
+						<span class="view-icon" aria-hidden="true">∠</span><span class="view-label">Camera angle</span>
+					</button>
+					<div id="angle-drawer" class="control-drawer" hidden>
+						<input id="camera-angle" class="control-range" type="range" min="0" max="55" value="20" aria-label="Camera angle in degrees">
+					</div>
+				</div>
 				<div class="view-item" id="orbit-item">
 					<button id="free-orbit-button" class="view-row" type="button" role="switch" aria-checked="false">
 						<span class="view-icon">

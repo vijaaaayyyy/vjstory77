@@ -891,7 +891,7 @@ export default class Flipbook {
 		if (
 			!this.settings.freeView &&
 			(newSettings.cameraDistance ||
-				newSettings.cameraAngle ||
+				newSettings.cameraAngle !== undefined ||
 				newSettings.cameraFov)
 		) {
 			this.restoreCamera();

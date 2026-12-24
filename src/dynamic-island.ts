@@ -20,24 +20,43 @@ const svg = (body: string) =>
 	`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 
 const ICONS = {
-	home: svg('<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5.5H9V20H5a1 1 0 0 1-1-1z"/>'),
+	home: svg(
+		'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5.5H9V20H5a1 1 0 0 1-1-1z"/>',
+	),
 	quick: svg('<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>'),
-	settings: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-	contact: svg('<path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="m3.5 7.5 8.5 6 8.5-6"/>'),
-	book: svg('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>'),
+	settings: svg(
+		'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+	),
+	contact: svg(
+		'<path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="m3.5 7.5 8.5 6 8.5-6"/>',
+	),
+	book: svg(
+		'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>',
+	),
 	list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
 	user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>'),
-	heart: svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
-	folder: svg('<path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'),
-	share: svg('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'),
-	grad: svg('<path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>'),
-	github: svg('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'),
-	mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
+	heart: svg(
+		'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+	),
+	folder: svg(
+		'<path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+	),
+	share: svg(
+		'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+	),
+	grad: svg(
+		'<path d="m3 9 9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>',
+	),
+	github: svg(
+		'<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+	),
+	mail: svg(
+		'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+	),
 };
 
 const EMAIL_ENCODED = "=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb";
-const decodeEmail = () =>
-	atob(EMAIL_ENCODED.split("").reverse().join(""));
+const decodeEmail = () => atob(EMAIL_ENCODED.split("").reverse().join(""));
 
 const copyText = async (text: string) => {
 	try {
@@ -85,7 +104,8 @@ const shareCurrentLink = async () => {
 			await navigator.share({ title: document.title, url });
 			return;
 		} catch (error) {
-			if (error instanceof DOMException && error.name === "AbortError") return;
+			if (error instanceof DOMException && error.name === "AbortError")
+				return;
 		}
 	}
 	const copied = await copyText(url);
@@ -246,6 +266,7 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	for (const section of sections) {
 		const tab = document.createElement("button");
 		tab.type = "button";
+		tab.title = section.label;
 		tab.className = "dock-tab";
 		tab.setAttribute("aria-label", section.label);
 		tab.setAttribute("aria-haspopup", "menu");
@@ -279,4 +300,98 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	}
 
 	document.body.appendChild(root);
+	document.getElementById("read-exit")?.addEventListener("click", close);
+	window.addEventListener("popstate", close);
+	initPageIsland();
+}
+
+// Show only the shortcuts relevant to the visible part of the portfolio.
+function initPageIsland() {
+	const nav = document.createElement("nav");
+	nav.className = "page-island";
+	nav.setAttribute("aria-label", "Page navigation");
+	document.body.appendChild(nav);
+	const book = document.getElementById("book")!;
+	const paper = document.getElementById("paper-section")!;
+	const notes = Array.from(paper.querySelectorAll("article"));
+	const work = document.getElementById("work")!;
+	const chapters = document.getElementById("chapters")!;
+	const faq = document.getElementById("faq")!;
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	let last = "";
+	let current = 0;
+	const behavior = () =>
+		reduced.matches ? ("instant" as const) : ("smooth" as const);
+	function jump(step: number) {
+		const next = current + step;
+		if (next < 0 || next >= notes.length) {
+			(next < 0 ? book : work).scrollIntoView({ behavior: behavior() });
+		} else if (reduced.matches)
+			notes[next].scrollIntoView({ behavior: "instant" });
+		else
+			window.scrollTo({
+				top:
+					paper.offsetTop +
+					((paper.offsetHeight - innerHeight) * (next + 0.66)) /
+						(notes.length + 0.42),
+				behavior: behavior(),
+			});
+	}
+	const update = () => {
+		const middle = innerHeight * 0.54;
+		const reached = (el: Element) =>
+			el.getBoundingClientRect().top <= middle;
+		const area = reached(faq)
+			? "footer"
+			: reached(chapters)
+				? "chapters"
+				: reached(work)
+					? "work"
+					: reached(paper)
+						? "notes"
+						: reached(book)
+							? "book"
+							: "prompt";
+		if (area !== last) {
+			last = area;
+			nav.hidden = area === "prompt";
+			nav.dataset.area = area;
+			const actions = {
+				prompt: "",
+				book: '<a href="#landing">Home</a><button class="open">Read</button><a href="#paper-section">Notes ↓</a>',
+				notes: '<a href="#book">Book</a><button aria-label="Previous note">←</button><span></span><button aria-label="Next note">→</button><a href="#work">Work</a>',
+				work: '<a href="#book">Book</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#chapters">Chapters</a>',
+				chapters:
+					'<a href="#work">Work</a><button class="open">Read</button><a href="#faq">FAQ</a>',
+				footer: '<a href="#landing">Top ↑</a><button class="open">Read</button><a href="https://github.com/vijaaaayyyy">GitHub ↗</a>',
+			};
+			nav.innerHTML = actions[area];
+			nav
+				.querySelector(".open")
+				?.addEventListener("click", () =>
+					document.getElementById("landing-open")!.click(),
+				);
+			if (area === "notes")
+				nav.querySelectorAll("button").forEach(
+					(btn, i) => (btn.onclick = () => jump(i ? 1 : -1)),
+				);
+		}
+		if (area === "notes") {
+			const phase =
+				((scrollY - paper.offsetTop) /
+					(paper.offsetHeight - innerHeight)) *
+				(notes.length + 0.42);
+			current = reduced.matches
+				? Math.max(0, notes.filter(reached).length - 1)
+				: Math.max(
+						0,
+						Math.min(notes.length - 1, Math.floor(phase - 0.16)),
+					);
+			nav.querySelector("span")!.textContent =
+				current + 1 + " / " + notes.length;
+		}
+	};
+	window.addEventListener("scroll", update, { passive: true });
+	window.addEventListener("resize", update);
+	update();
 }
