@@ -27,20 +27,6 @@
 	user-select: none;
 }
 
-.landing::after {
-	content: "";
-	position: absolute;
-	bottom: 4vh;
-	left: 50%;
-	width: min(88%, 760px);
-	height: 6px;
-	border-radius: 999px;
-	background: linear-gradient(90deg, rgba(10, 132, 255, 0), rgba(10, 132, 255, 0.9), rgba(191, 90, 242, 0.9), rgba(10, 132, 255, 0));
-	box-shadow: 0 0 24px rgba(10, 132, 255, 0.45);
-	transform: translateX(-50%);
-	pointer-events: none;
-}
-
 .book-stage {
 	height: 80vh;
 	height: 80svh;
