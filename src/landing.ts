@@ -1,6 +1,8 @@
 import "./landing.css";
+import type Flipbook from "./flipbook";
+import { landingTurnRadians } from "./landing-motion";
 
-export function initLanding(bookContainer: HTMLElement) {
+export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
 	const stage = document.getElementById("book-stage");
 	const bookCanvas = bookContainer.querySelector<HTMLElement>(
 		"canvas.flipbook-canvas",
@@ -23,8 +25,8 @@ export function initLanding(bookContainer: HTMLElement) {
 		const bounds = bookSection.getBoundingClientRect();
 		const travel = Math.max(1, bounds.height - innerHeight);
 		const progress = Math.min(1, Math.max(0, -bounds.top / travel));
-		const turn =
-			reading || reduceMotion.matches ? 1 : Math.min(1, progress / 0.8);
+		const turn = reading || reduceMotion.matches ? 1 : Math.min(1, progress / 0.85);
+		book.setLandingRotation(landingTurnRadians(progress, reading || reduceMotion.matches));
 		const fit = Math.min(
 			1,
 			stageRect.height / bookCanvas.offsetHeight,
@@ -35,7 +37,7 @@ export function initLanding(bookContainer: HTMLElement) {
 			: Math.max(0, innerHeight * 0.74 - innerWidth) * 0.28 * (1 - turn);
 		const stageCenterY = stageRect.top + stageRect.height / 2 - lift;
 		const y = stageCenterY - bookCanvas.offsetHeight / 2;
-		bookCanvas.style.transform = `translate3d(0, ${y}px, 0) perspective(1600px) rotateY(${(turn - 1) * 19}deg) rotateZ(${(turn - 1) * 5}deg) scale(${fit * (0.91 + 0.09 * turn)})`;
+		bookCanvas.style.transform = `translate3d(0, ${y}px, 0) scale(${fit * (0.91 + 0.09 * turn)})`;
 		document.body.classList.toggle(
 			"book-pending",
 			stageRect.bottom < 0 || stageRect.top > innerHeight,
@@ -53,6 +55,7 @@ export function initLanding(bookContainer: HTMLElement) {
 
 	window.addEventListener("scroll", schedulePlacement, { passive: true });
 	window.addEventListener("resize", schedulePlacement);
+	reduceMotion.addEventListener("change", schedulePlacement);
 
 	// Outside reading mode the wheel scrolls the page; in reading mode it turns the book instead.
 	window.addEventListener(

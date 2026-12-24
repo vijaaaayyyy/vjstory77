@@ -33,8 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	const intro = document.getElementById("intro") as HTMLDivElement;
 	const loader = startLoader(intro);
+	try {
 	window.flipbook = new Flipbook({
 		loadingManager: loader.manager,
+		onSceneReady: loader.markSceneReady,
+		onSceneError: loader.markFatal,
 		containerEl,
 		textureUrls: {
 			pages: [
@@ -376,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initLanding(containerEl);
+	initLanding(window.flipbook, containerEl);
 	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
@@ -579,4 +582,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	initReveal();
 	syncControls();
+	loader.seal();
+	} catch (error) {
+		loader.markFatal(error);
+	}
 });

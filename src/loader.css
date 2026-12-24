@@ -86,3 +86,27 @@
 		opacity: 0.4;
 	}
 }
+
+body.book-loading { overflow: hidden !important; }
+.loader-readout {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	width: min(82vw, 320px);
+	color: #f5f5f7;
+	font: 500 13px/1.5 system-ui, sans-serif;
+}
+.loader-count { font-variant-numeric: tabular-nums; }
+.loader-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.loader-actions[hidden], .loader-actions button[hidden] { display: none; }
+.loader-actions button {
+	padding: 10px 16px;
+	border-radius: 999px;
+	border: 1px solid #ffffff55;
+	background: #ffffff16;
+	color: white;
+	font: 500 13px system-ui, sans-serif;
+	cursor: pointer;
+}
+.loader-actions button:focus-visible { outline: 2px solid white; outline-offset: 3px; }

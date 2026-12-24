@@ -7,52 +7,22 @@ import {
 	clamp,
 } from "./util";
 
-const pageTwoImage = new Image();
-pageTwoImage.src = "/img/pages/sdfgh-page-2.png";
-const pageOneImage = new Image();
-pageOneImage.src = "/img/pages/er-page-1.png";
-const backgroundImage = new Image();
-backgroundImage.crossOrigin = "anonymous";
-backgroundImage.src = "/img/pages/gjj-page-4.png";
-
-const pageFiveImage = new Image();
-pageFiveImage.crossOrigin = "anonymous";
-pageFiveImage.src =
-	"https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F9d3cf29183cc43fc9adbda149c0942bc?format=webp&width=800&height=1200";
-
-const pageSixImage = new Image();
-pageSixImage.crossOrigin = "anonymous";
-pageSixImage.src =
-	"https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F27179800f25e48bcb0940ef442613938?format=webp&width=800&height=1200";
-
-const pageSevenImage = new Image();
-pageSevenImage.crossOrigin = "anonymous";
-pageSevenImage.src =
-	"https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F98e0e4a6976c4fa5874d466a9d542d6f?format=webp&width=800&height=1200";
-
-const pageEightImage = new Image();
-pageEightImage.crossOrigin = "anonymous";
-pageEightImage.src =
-	"https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F3958a2342bbe44159b3899471fc500b7?format=webp&width=800&height=1200";
-
-const pageNineImage = new Image();
-pageNineImage.src = "/img/pages/gh-page-9.png";
-
-const pageTenImage = new Image();
-pageTenImage.src = "/img/pages/erty-page-10.png";
-
-const pageElevenImage = new Image();
-pageElevenImage.src = "/img/pages/sdfg-spread-left.png";
-const pageTwelveImage = new Image();
-pageTwelveImage.src = "/img/pages/sdfg-spread-right.png";
-const pageThirteenImage = new Image();
-pageThirteenImage.src = "/img/pages/gv-spread-left.png";
-const pageFourteenImage = new Image();
-pageFourteenImage.src = "/img/pages/gv-spread-right.png";
-
-const contentsImage = new Image();
-contentsImage.crossOrigin = "anonymous";
-contentsImage.src = "/img/pages/contents-clean.png";
+// Effective artwork for pages that override the original texture. Load these
+// directly through the shared Three.js manager instead of untracked Image objects.
+const PAGE_ART: Record<number, string> = {
+	3: "/img/pages/contents-clean.png",
+	4: "/img/pages/gjj-page-4.png",
+	5: "https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F9d3cf29183cc43fc9adbda149c0942bc?format=webp&width=800&height=1200",
+	6: "https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F27179800f25e48bcb0940ef442613938?format=webp&width=800&height=1200",
+	7: "https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F98e0e4a6976c4fa5874d466a9d542d6f?format=webp&width=800&height=1200",
+	8: "https://cdn.builder.io/api/v1/image/assets%2F642fe6953ac445aa94caa185de9acd75%2F3958a2342bbe44159b3899471fc500b7?format=webp&width=800&height=1200",
+	9: "/img/pages/gh-page-9.png",
+	10: "/img/pages/erty-page-10.png",
+	11: "/img/pages/sdfg-spread-left.png",
+	12: "/img/pages/sdfg-spread-right.png",
+	13: "/img/pages/gv-spread-left.png",
+	14: "/img/pages/gv-spread-right.png",
+};
 
 export default class Page {
 	public textureUrls;
@@ -139,246 +109,21 @@ export default class Page {
 		if (!image || !image.width || !image.height) return;
 
 		const canvas = document.createElement("canvas");
-		canvas.width = image.width;
-		canvas.height = image.height;
+		// Keep the physical page aspect for replaced faces, without loading a
+		// second, unused original image just to read its dimensions.
+		const artworkOverride = pageNumber !== null && PAGE_ART[pageNumber];
+		canvas.width = artworkOverride ? Math.round(this.width) : image.width;
+		canvas.height = artworkOverride ? Math.round(this.height) : image.height;
 		const ctx = canvas.getContext("2d");
 		if (!ctx) return;
 
-		if (pageNumber === 1 || pageNumber === 2) {
+		if (artworkOverride || pageNumber === 1 || pageNumber === 2) {
 			ctx.fillStyle = "#ffffff";
 			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageNumber === 1) {
-				if (!pageOneImage.complete || !pageOneImage.naturalWidth) {
-					pageOneImage.addEventListener(
-						"load",
-						() => this.decoratePageTexture(texture, pageNumber, isBack),
-						{ once: true },
-					);
-					return;
-				}
-				const scale = Math.max(
-					canvas.width / pageOneImage.naturalWidth,
-					canvas.height / pageOneImage.naturalHeight,
-				);
-				const dw = pageOneImage.naturalWidth * scale;
-				const dh = pageOneImage.naturalHeight * scale;
-				ctx.drawImage(
-					pageOneImage,
-					(canvas.width - dw) / 2,
-					(canvas.height - dh) / 2,
-					dw,
-					dh,
-				);
-			} else {
-				if (!pageTwoImage.complete || !pageTwoImage.naturalWidth) {
-					pageTwoImage.addEventListener(
-						"load",
-						() => this.decoratePageTexture(texture, pageNumber, isBack),
-						{ once: true },
-					);
-					return;
-				}
-				const scale = Math.max(
-					canvas.width / pageTwoImage.naturalWidth,
-					canvas.height / pageTwoImage.naturalHeight,
-				);
-				const dw = pageTwoImage.naturalWidth * scale;
-				const dh = pageTwoImage.naturalHeight * scale;
-				ctx.drawImage(
-					pageTwoImage,
-					(canvas.width - dw) / 2,
-					(canvas.height - dh) / 2,
-					dw,
-					dh,
-				);
-			}
-		} else if (pageNumber === 3) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (contentsImage.complete && contentsImage.naturalWidth > 0) {
-				const scale = Math.max(
-					canvas.width / contentsImage.naturalWidth,
-					canvas.height / contentsImage.naturalHeight,
-				);
-				const dw = contentsImage.naturalWidth * scale;
-				const dh = contentsImage.naturalHeight * scale;
-				ctx.drawImage(
-					contentsImage,
-					(canvas.width - dw) / 2,
-					(canvas.height - dh) / 2,
-					dw,
-					dh,
-				);
-			} else {
-				contentsImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 4) {
-			if (backgroundImage.complete && backgroundImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / backgroundImage.naturalWidth, canvas.height / backgroundImage.naturalHeight);
-				const dw = backgroundImage.naturalWidth * scale;
-				const dh = backgroundImage.naturalHeight * scale;
-				ctx.drawImage(backgroundImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				backgroundImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 6) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageSixImage.complete && pageSixImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageSixImage.naturalWidth, canvas.height / pageSixImage.naturalHeight);
-				const dw = pageSixImage.naturalWidth * scale;
-				const dh = pageSixImage.naturalHeight * scale;
-				ctx.drawImage(pageSixImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageSixImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 5) {
-				ctx.fillStyle = "#ffffff";
-				ctx.fillRect(0, 0, canvas.width, canvas.height);
-				if (pageFiveImage.complete && pageFiveImage.naturalWidth > 0) {
-					const scale = Math.max(canvas.width / pageFiveImage.naturalWidth, canvas.height / pageFiveImage.naturalHeight);
-					const dw = pageFiveImage.naturalWidth * scale;
-					const dh = pageFiveImage.naturalHeight * scale;
-					ctx.drawImage(pageFiveImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-				} else {
-					pageFiveImage.addEventListener(
-						"load",
-						() => this.decoratePageTexture(texture, pageNumber, isBack),
-						{ once: true },
-					);
-				}
-		} else if (pageNumber === 7) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageSevenImage.complete && pageSevenImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageSevenImage.naturalWidth, canvas.height / pageSevenImage.naturalHeight);
-				const dw = pageSevenImage.naturalWidth * scale;
-				const dh = pageSevenImage.naturalHeight * scale;
-				ctx.drawImage(pageSevenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageSevenImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 8) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageEightImage.complete && pageEightImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageEightImage.naturalWidth, canvas.height / pageEightImage.naturalHeight);
-				const dw = pageEightImage.naturalWidth * scale;
-				const dh = pageEightImage.naturalHeight * scale;
-				ctx.drawImage(pageEightImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageEightImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 9) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageNineImage.complete && pageNineImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageNineImage.naturalWidth, canvas.height / pageNineImage.naturalHeight);
-				const dw = pageNineImage.naturalWidth * scale;
-				const dh = pageNineImage.naturalHeight * scale;
-				ctx.drawImage(pageNineImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageNineImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 10) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageTenImage.complete && pageTenImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageTenImage.naturalWidth, canvas.height / pageTenImage.naturalHeight);
-				const dw = pageTenImage.naturalWidth * scale;
-				const dh = pageTenImage.naturalHeight * scale;
-				ctx.drawImage(pageTenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageTenImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 11) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageElevenImage.complete && pageElevenImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageElevenImage.naturalWidth, canvas.height / pageElevenImage.naturalHeight);
-				const dw = pageElevenImage.naturalWidth * scale;
-				const dh = pageElevenImage.naturalHeight * scale;
-				ctx.drawImage(pageElevenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageElevenImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 12) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageTwelveImage.complete && pageTwelveImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageTwelveImage.naturalWidth, canvas.height / pageTwelveImage.naturalHeight);
-				const dw = pageTwelveImage.naturalWidth * scale;
-				const dh = pageTwelveImage.naturalHeight * scale;
-				ctx.drawImage(pageTwelveImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageTwelveImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 13) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageThirteenImage.complete && pageThirteenImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageThirteenImage.naturalWidth, canvas.height / pageThirteenImage.naturalHeight);
-				const dw = pageThirteenImage.naturalWidth * scale;
-				const dh = pageThirteenImage.naturalHeight * scale;
-				ctx.drawImage(pageThirteenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageThirteenImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
-		} else if (pageNumber === 14) {
-			ctx.fillStyle = "#ffffff";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			if (pageFourteenImage.complete && pageFourteenImage.naturalWidth > 0) {
-				const scale = Math.max(canvas.width / pageFourteenImage.naturalWidth, canvas.height / pageFourteenImage.naturalHeight);
-				const dw = pageFourteenImage.naturalWidth * scale;
-				const dh = pageFourteenImage.naturalHeight * scale;
-				ctx.drawImage(pageFourteenImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-			} else {
-				pageFourteenImage.addEventListener(
-					"load",
-					() => this.decoratePageTexture(texture, pageNumber, isBack),
-					{ once: true },
-				);
-			}
+			const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+			const dw = image.width * scale;
+			const dh = image.height * scale;
+			ctx.drawImage(image, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
 		} else {
 			ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 		}
@@ -448,10 +193,30 @@ export default class Page {
 		// Load front and back textures
 		const _texture = (url: string, pageNumber?: number | null, isBack = false) => {
 			const isPageFace = typeof pageNumber !== "undefined";
-			const texture = this.textureLoader.load(url, loaded =>
+			const effectiveUrl = pageNumber != null ? PAGE_ART[pageNumber] || url : url;
+			const texture = this.textureLoader.load(effectiveUrl, loaded =>
 				isPageFace
 					? this.decoratePageTexture(loaded, pageNumber ?? null, isBack)
 					: undefined,
+				undefined,
+				() => {
+					const canvas = document.createElement("canvas");
+					canvas.width = isPageFace ? 384 : 8;
+					canvas.height = isPageFace ? 540 : 8;
+					const ctx = canvas.getContext("2d");
+					if (ctx) {
+						ctx.fillStyle = isPageFace ? "#fbf6ec" : "#a88e70";
+						ctx.fillRect(0, 0, canvas.width, canvas.height);
+						if (isPageFace) {
+							ctx.fillStyle = "#645b51";
+							ctx.font = "16px sans-serif";
+							ctx.textAlign = "center";
+							ctx.fillText("Page image unavailable", canvas.width / 2, canvas.height / 2);
+						}
+					}
+					texture.image = canvas;
+					texture.needsUpdate = true;
+				},
 			);
 			texture.colorSpace = THREE.SRGBColorSpace;
 			texture.minFilter = THREE.LinearFilter;
