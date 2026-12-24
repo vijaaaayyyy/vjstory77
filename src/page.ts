@@ -43,7 +43,7 @@ export default class Page {
 	public turnProgressLag: number = 0;
 	private xSegments = 1;
 	private ySegments = 1;
-	private zSegments = 32;
+	private zSegments = 20;
 	private vertexRelCoords: THREE.Vector3[] = [];
 	public bendingEnabled: boolean = true;
 	private textureLoader: THREE.TextureLoader;
@@ -473,7 +473,7 @@ export default class Page {
 			const z = index / this.zSegments;
 			const u = z / curveStretch;
 			const pos = curve.getPointAt(u);
-			const tangent = curve.getTangentAt(u);
+			const tangent = curve.getTangentAt(z);
 			const direction = vectorToRadians(tangent) + Math.PI / 2;
 			const halfThickness = lerp(this.rootThickness, this.thickness, z) / 2;
 			return {
