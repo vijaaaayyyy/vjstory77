@@ -31,7 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	const baseUrl = "https://qbject.github.io/tboq-assets";
 	const _url = (path: string) => baseUrl + path;
 
-	const loader = startLoader(document.getElementById("intro") as HTMLDivElement);
+	const intro = document.getElementById("intro") as HTMLDivElement;
+	const loader = startLoader(intro);
 	window.flipbook = new Flipbook({
 		loadingManager: loader.manager,
 		containerEl,
@@ -375,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initLanding(containerEl, window.flipbook);
+	initLanding(containerEl);
 	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
@@ -404,7 +405,13 @@ document.addEventListener("DOMContentLoaded", () => {
 		"fullscreen-button",
 	) as HTMLButtonElement | null;
 
+	const angle = document.querySelector<HTMLInputElement>("#camera-angle")!;
 	const controlPairs: ControlPair[] = [
+		{
+			item: document.querySelector("#angle-item"),
+			button: document.querySelector("#angle-button"),
+			drawer: document.querySelector("#angle-drawer"),
+		},
 		{
 			item: document.getElementById("zoom-item") as HTMLDivElement | null,
 			button: document.getElementById("zoom-icon-button") as HTMLButtonElement | null,
@@ -434,6 +441,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	};
 
 	const syncControls = () => {
+		angle.value = String(Math.round(window.flipbook.settings.cameraAngle * 180 / Math.PI));
+		setRangeFill(angle);
 		if (zoomInput) {
 			const zoom = cameraDistanceToZoom(
 				window.flipbook.settings.cameraDistance,
@@ -475,7 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	};
 
 	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
-	if (paperCanvas) initPaperScroll(paperCanvas);
+	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 
@@ -515,6 +524,11 @@ document.addEventListener("DOMContentLoaded", () => {
 		setRangeFill(zoomInput);
 	});
 
+	angle.addEventListener("input", () => {
+		window.flipbook.applySettings({ cameraAngle: Number(angle.value) * Math.PI / 180 });
+		setRangeFill(angle);
+	});
+
 	lightInput?.addEventListener("input", () => {
 		const spotLightIntensity = Number(lightInput.value);
 		window.flipbook.applySettings({ spotLightIntensity });
@@ -531,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	resetViewButton?.addEventListener("click", event => {
 		event.stopPropagation();
-		window.flipbook.applySettings({ freeView: false, cameraDistance: 1.15 });
+		window.flipbook.applySettings({ freeView: false, cameraDistance: 1.15, cameraAngle: Math.PI / 9, spotLightIntensity: 60 });
 		freeOrbitButton?.setAttribute("aria-checked", "false");
 		freeOrbitButton?.classList.remove("is-active");
 		syncControls();

@@ -128,7 +128,7 @@ export default class Flipbook {
 			this.settings.cameraFov,
 			window.innerWidth / window.innerHeight,
 			1200,
-			9000,
+			30000,
 		);
 
 		const isMobile =
@@ -216,7 +216,7 @@ export default class Flipbook {
 		this.controls.dampingFactor = 0.06;
 		this.controls.enablePan = true;
 		this.controls.screenSpacePanning = true;
-		// The book uses large world units and the camera clips at 1200/9000,
+		// The book uses large world units and the camera clips at 1200/30000,
 		// so orbit limits must match that scale (small values put the camera
 		// inside the book and everything disappears).
 		this.controls.minDistance = this.pageHeight * 1.2;
@@ -548,6 +548,10 @@ export default class Flipbook {
 		const animate = ((currentTime: number) => {
 			let dt = (currentTime - previousTime) / 1000;
 			previousTime = currentTime;
+			if (document.body.classList.contains("book-pending")) {
+				requestAnimationFrame(animate);
+				return;
+			}
 			this.stats.begin();
 			this.update(dt);
 			this.stats.end();
@@ -814,6 +818,7 @@ export default class Flipbook {
 	}
 
 	private render() {
+		if (document.body.classList.contains("book-pending")) return;
 		this.renderer.render(this.scene, this.camera);
 	}
 
@@ -832,6 +837,7 @@ export default class Flipbook {
 	private onWindowResize() {
 		this.updateVerticalMode();
 		this.camera.aspect = window.innerWidth / window.innerHeight;
+		this.lastCameraProgress = NaN;
 		this.camera.updateProjectionMatrix();
 		this.renderer.setSize(window.innerWidth, window.innerHeight);
 		this.render();
@@ -885,7 +891,7 @@ export default class Flipbook {
 		if (
 			!this.settings.freeView &&
 			(newSettings.cameraDistance ||
-				newSettings.cameraAngle ||
+				newSettings.cameraAngle !== undefined ||
 				newSettings.cameraFov)
 		) {
 			this.restoreCamera();
