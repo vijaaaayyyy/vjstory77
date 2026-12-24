@@ -58,9 +58,9 @@
 }
 
 .prompt-file:nth-child(1) { --tilt: -10deg; --drop: 16px; }
-.prompt-file:nth-child(2) { --tilt: -5deg; --drop: 4px; }
-.prompt-file:nth-child(4) { --tilt: 5deg; --drop: 4px; }
-.prompt-file:nth-child(5) { --tilt: 10deg; --drop: 16px; }
+.prompt-file:nth-child(2) { --tilt: -4deg; --drop: 4px; }
+.prompt-file:nth-child(3) { --tilt: 4deg; --drop: 4px; }
+.prompt-file:nth-child(4) { --tilt: 10deg; --drop: 16px; }
 
 .prompt-file:hover {
 	transform: translateY(-14px) rotate(var(--tilt, 0deg));
@@ -97,10 +97,25 @@
 	backdrop-filter: blur(18px) saturate(1.4);
 }
 
+.prompt-lens {
+	position: absolute;
+	top: 18px;
+	right: 18px;
+	width: 92px;
+	height: 92px;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 10px 24px rgba(20, 34, 71, 0.22);
+	object-fit: cover;
+	object-position: center;
+	transform: rotate(4deg);
+}
+
 .prompt-head {
 	display: flex;
 	align-items: center;
 	gap: 16px;
+	padding-right: 108px;
 }
 
 .prompt-icon {
@@ -148,7 +163,8 @@
 	display: flex;
 	align-items: flex-end;
 	gap: 14px;
-	margin-top: 18px;
+	margin-top: 22px;
+	padding-left: 8px;
 }
 
 .greeter-img {
