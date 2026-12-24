@@ -32,6 +32,10 @@ body {
 
 .paper-section {
 	height: 420vh;
+	margin: 0 16px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 36px;
+	background: linear-gradient(160deg, rgba(10, 132, 255, 0.14), rgba(191, 90, 242, 0.1) 55%, rgba(255, 159, 10, 0.08));
 }
 
 .flipbook-canvas {
