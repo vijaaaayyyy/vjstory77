@@ -140,7 +140,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		// Ease toward the scroll position so one wheel tick doesn't snap the page.
 		const elapsed = last ? Math.min(now - last, 50) : 16;
 		shown ??= target;
-		shown += (target - shown) * (1 - Math.exp(-elapsed / 220));
+		shown += (target - shown) * (1 - Math.exp(-elapsed / 500));
 		if (Math.abs(target - shown) < 0.001) shown = target;
 		else frame = requestAnimationFrame(draw);
 		last = frame ? now : 0;
