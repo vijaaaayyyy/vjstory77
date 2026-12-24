@@ -43,7 +43,7 @@ export default class Page {
 	public turnProgressLag: number = 0;
 	private xSegments = 1;
 	private ySegments = 1;
-	private zSegments = 20;
+	private zSegments = 32;
 	private vertexRelCoords: THREE.Vector3[] = [];
 	public bendingEnabled: boolean = true;
 	private textureLoader: THREE.TextureLoader;
@@ -466,30 +466,30 @@ export default class Page {
 		const curve = this.getCurve();
 		const curveStretch = Math.max(curve.getLength() / this.width, 1);
 
+		// All four faces share the same cross-section samples. Compute each
+		// sample only once, even at the higher mesh resolution, and use the
+		// identical arc-length parameter for its position and normal.
+		const samples = Array.from({ length: this.zSegments + 1 }, (_, index) => {
+			const z = index / this.zSegments;
+			const u = z / curveStretch;
+			const pos = curve.getPointAt(u);
+			const tangent = curve.getTangentAt(u);
+			const direction = vectorToRadians(tangent) + Math.PI / 2;
+			const halfThickness = lerp(this.rootThickness, this.thickness, z) / 2;
+			return {
+				x: pos.x,
+				y: pos.y,
+				dx: Math.cos(direction) * halfThickness,
+				dz: Math.sin(direction) * halfThickness,
+			};
+		});
 		const position = this.mesh.geometry.attributes.position;
 		for (let i = 0; i < position.count; i++) {
 			const relCoord = this.vertexRelCoords[i];
-
-			// const pos = curve.getPoint(relCoord.z * (1 / curveStretch));
-			const pos = curve.getPointAt(relCoord.z * (1 / curveStretch));
-
-			// TODO: get direction from previous point?
-			// const direction =
-			// 	vectorToRadians(curve.getTangent(relCoord.z)) + Math.PI / 2;
-			const direction =
-				vectorToRadians(curve.getTangentAt(relCoord.z)) + Math.PI / 2;
-
-			const thickness = lerp(
-				this.rootThickness,
-				this.thickness,
-				relCoord.z,
-			);
-
+			const sample = samples[clamp(Math.round(relCoord.z * this.zSegments), 0, this.zSegments)];
 			const sign = -Math.sign(relCoord.x - 0.5);
-			const newX = pos.x + Math.cos(direction) * (thickness / 2) * sign;
-			const newZ = pos.y + Math.sin(direction) * (thickness / 2) * sign;
-			position.setX(i, newX);
-			position.setZ(i, newZ);
+			position.setX(i, sample.x + sample.dx * sign);
+			position.setZ(i, sample.y + sample.dz * sign);
 		}
 
 		position.needsUpdate = true;
