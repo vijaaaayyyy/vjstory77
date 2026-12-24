@@ -31,8 +31,11 @@
 			name="description"
 			content="VJ Story is Vijay's interactive 3D portfolio. Explore projects, skills, education, experience, and interests in quantum software engineering, quantum and classical computing, Python, C++, data structures and algorithms, and emerging technologies."
 		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<meta name="author" content="Vijay" />
-		<meta name="theme-color" content="#142247" />
+		<meta name="theme-color" content="#fbf6ec" />
 		<link rel="canonical" href="https://vjstory77.vercel.app/" />
 
 		<meta property="og:site_name" content="VJ Story" />
@@ -43,7 +46,6 @@
 		/>
 		<meta property="og:url" content="https://vjstory77.vercel.app/" />
 		<meta property="og:type" content="website" />
-		<!-- TODO: replace with a public URL to your own profile picture or preview image. -->
 		<meta property="og:image" content="https://vjstory77.vercel.app/img/logo-shine.png?v=1" />
 		<meta property="og:image:alt" content="VJ Story — Vijay's interactive 3D book portfolio" />
 
@@ -83,11 +85,30 @@
 			</div>
 		</div>
 		<section id="landing" class="landing" aria-labelledby="landing-title">
-			<img class="landing-blossoms" src="/img/landing-blossoms.png" alt="" aria-hidden="true" />
-			<p class="landing-eyebrow">VJ Story</p>
-			<h1 id="landing-title" class="landing-title">Vijay</h1>
-			<p class="landing-subtitle">Quantum software engineering, Python, C++, and the projects built along the way.</p>
-			<button id="landing-open" class="landing-cta" type="button">Open the book</button>
+			<div class="prompt">
+				<ul class="prompt-files" aria-label="Attached files">
+					<li class="prompt-file"><span class="prompt-file-name">toys.png</span><img src="/img/landing/toys.webp" alt="Story page about childhood toys" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">chapter-2.png</span><img src="/img/landing/chapter-2.webp" alt="Chapter 2: Life" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">contents.png</span><img src="/img/landing/contents.webp" alt="Contents page" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">heart.png</span><img src="/img/landing/heart.webp" alt="Illustration of a heart made of leaves" /></li>
+				</ul>
+				<div class="prompt-card">
+					<div class="prompt-head">
+						<span class="prompt-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11 3l2 6.2L19 11l-6 1.8L11 19l-2-6.2L3 11l6-1.8zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
+						</span>
+						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me or cook me??</h1>
+					</div>
+					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
+					<div class="prompt-foot">
+						<span class="prompt-meta">Vijay · 5 files attached</span>
+						<button id="landing-open" class="landing-cta" type="button">
+							Open the book
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
+					</div>
+				</div>
+			</div>
 		</section>
 		<div id="book-stage" class="book-stage" aria-hidden="true"></div>
 		<div id="flipbook-container">
@@ -125,6 +146,83 @@
 		</div>
 
 			<section id="paper-section" class="paper-section" aria-hidden="true"></section>
+
+			<section class="topics reveal" aria-labelledby="topics-title">
+				<p class="eyebrow">What's inside</p>
+				<h2 id="topics-title" class="section-title">Topics I write about</h2>
+				<ul class="topics-list">
+					<li>Quantum software engineering</li>
+					<li>Quantum and classical computing</li>
+					<li>Python</li>
+					<li>C++</li>
+					<li>Data structures and algorithms</li>
+					<li>Emerging technologies</li>
+				</ul>
+			</section>
+
+			<section class="chapters reveal" aria-labelledby="chapters-title">
+				<p class="eyebrow">Table of contents</p>
+				<h2 id="chapters-title" class="section-title">Six chapters, one diary</h2>
+				<ul class="chapter-grid">
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 1–3</span>
+						<h3>About Me</h3>
+						<p>A quick introduction. Start here.</p>
+					</li>
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 4–11</span>
+						<h3>Life</h3>
+						<p>The story so far, page by page.</p>
+					</li>
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 11–18</span>
+						<h3>Portfolio</h3>
+						<p>Projects I've built, with demos where available.</p>
+					</li>
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 19–26</span>
+						<h3>Social Media</h3>
+						<p>Where to find me online.</p>
+					</li>
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 27–34</span>
+						<h3>Education &amp; Experience</h3>
+						<p>Where I studied and what I've worked on.</p>
+					</li>
+					<li class="chapter-card">
+						<span class="chapter-pages">Pages 35–43</span>
+						<h3>Contact</h3>
+						<p>How to reach me.</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="faq reveal" aria-labelledby="faq-title">
+				<p class="eyebrow">Questions</p>
+				<h2 id="faq-title" class="section-title">Before you open the book</h2>
+				<div class="faq-list">
+					<details class="faq-item">
+						<summary>What is this website?</summary>
+						<p>It's my personal portfolio, written like a diary. The book is the diary, so open it to read.</p>
+					</details>
+					<details class="faq-item">
+						<summary>How do I open the book?</summary>
+						<p>Press "Open the book" at the top, or click the book and choose to read it.</p>
+					</details>
+					<details class="faq-item">
+						<summary>How do I contact me?</summary>
+						<p>Use the Contact chapter in the book, or the Contact button in the bottom bar.</p>
+					</details>
+				</div>
+			</section>
+
+			<footer class="site-footer reveal">
+				<p class="footer-name">Vijay · VJ Story</p>
+				<nav class="footer-links" aria-label="Footer">
+					<a href="https://github.com/vijaaaayyyy" target="_blank" rel="noopener noreferrer">GitHub</a>
+				</nav>
+				<p class="footer-copy">© 2026 Vijay. All rights reserved.</p>
+			</footer>
 			<div id="read-prompt" class="read-prompt" role="dialog" aria-modal="true" aria-labelledby="read-prompt-title" hidden>
 				<div class="read-prompt-card">
 					<h2 id="read-prompt-title" class="read-prompt-title">Would you like to read the book?</h2>
