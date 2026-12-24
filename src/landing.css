@@ -88,6 +88,18 @@
 	background: #ffffeb;
 }
 
+body.reading {
+	overflow: hidden;
+}
+
+body.reading .book-stage {
+	position: fixed;
+	inset: 0;
+	height: auto;
+	margin: 0;
+	border-radius: 0;
+}
+
 .prompt {
 	position: relative;
 	width: min(100%, 780px);

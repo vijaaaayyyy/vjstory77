@@ -38,6 +38,7 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 		savedScrollY = window.scrollY;
 		reading = true;
 		document.body.classList.add("reading");
+		window.dispatchEvent(new Event("resize"));
 		exitButton.hidden = false;
 		exitButton.focus();
 		if (updateUrl && !isReadPath()) {
@@ -50,6 +51,7 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 		if (!reading) return;
 		reading = false;
 		document.body.classList.remove("reading");
+		window.dispatchEvent(new Event("resize"));
 		exitButton.hidden = true;
 		window.scrollTo(0, savedScrollY);
 		if (!updateUrl || !isReadPath()) {
@@ -76,10 +78,7 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 		{ capture: true },
 	);
 
-	openButton?.addEventListener("click", () => {
-		startReading();
-		window.scrollTo({ top: stage.offsetTop, behavior: "smooth" });
-	});
+	openButton?.addEventListener("click", () => startReading());
 
 	yesButton.addEventListener("click", () => startReading());
 	noButton.addEventListener("click", closePrompt);
