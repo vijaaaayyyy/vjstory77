@@ -26,6 +26,10 @@ html::-webkit-scrollbar {
 
 body {
 	background-color: #142247;
+	background-image: url("/img/landing-blossoms.png");
+	background-repeat: no-repeat;
+	background-position: top center;
+	background-size: 100% auto;
 	padding: 0;
 	overflow-x: hidden;
 }
