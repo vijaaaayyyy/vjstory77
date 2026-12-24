@@ -1,4 +1,3 @@
-import { LoadingManager } from "three";
 import "./style.css";
 import "./sections.css";
 import Flipbook from "./flipbook";
@@ -33,11 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const _url = (path: string) => baseUrl + path;
 
 	const intro = document.getElementById("intro") as HTMLDivElement;
-	// The landing page is usable while the reader textures load.
-	const loader = location.pathname.startsWith("/readmode")
-		? startLoader(intro)
-		: { manager: new LoadingManager() };
-	if (!location.pathname.startsWith("/readmode")) intro.remove();
+	const loader = startLoader(intro);
 	window.flipbook = new Flipbook({
 		loadingManager: loader.manager,
 		containerEl,
@@ -381,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	initChapterConsole(window.flipbook);
-	initLanding(containerEl, window.flipbook);
+	initLanding(containerEl);
 	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */

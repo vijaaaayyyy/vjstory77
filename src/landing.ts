@@ -1,16 +1,24 @@
 import "./landing.css";
-import type Flipbook from "./flipbook";
 
-export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
+
+export function initLanding(bookContainer: HTMLElement) {
 	const stage = document.getElementById("book-stage");
 	const bookCanvas = bookContainer.querySelector<HTMLElement>("canvas.flipbook-canvas");
 	if (!stage || !bookCanvas) return;
 
-	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
+	const bookSection = document.getElementById("book")!;
+	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+	document.getElementById("send-prompt")?.addEventListener("click", () => {
+		bookSection.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" });
+	});
 
 	const placeBook = () => {
 		const reading = document.body.classList.contains("reading");
 		const stageRect = reading ? new DOMRect(0, 0, innerWidth, innerHeight) : stage.getBoundingClientRect();
+		const bounds = bookSection.getBoundingClientRect();
+		const travel = Math.max(1, bounds.height - innerHeight);
+		const progress = Math.min(1, Math.max(0, -bounds.top / travel));
+		const turn = reading || reduceMotion.matches ? 1 : Math.min(1, progress / .8);
 		const fit = Math.min(
 			1,
 			stageRect.height / bookCanvas.offsetHeight,
@@ -18,7 +26,7 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 		);
 		const stageCenterY = stageRect.top + stageRect.height / 2;
 		const y = stageCenterY - bookCanvas.offsetHeight / 2;
-		bookCanvas.style.transform = `translate3d(0, ${y}px, 0) scale(${fit})`;
+		bookCanvas.style.transform = `translate3d(0, ${y}px, 0) perspective(1600px) rotateY(${(turn - 1) * 19}deg) rotateZ(${(turn - 1) * 5}deg) scale(${fit * (.91 + .09 * turn)})`;
 		document.body.classList.toggle("book-pending", stageRect.bottom < 0 || stageRect.top > innerHeight);
 	};
 
@@ -42,7 +50,7 @@ export function initLanding(bookContainer: HTMLElement, book: Flipbook) {
 				event.preventDefault();
 				return;
 			}
-			if (isBookInView() && book.settings.freeView) return;
+
 			event.stopImmediatePropagation();
 		},
 		{ capture: true, passive: false },

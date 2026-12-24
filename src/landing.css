@@ -119,7 +119,7 @@ body.reading .book-stage {
 }
 
 body:not(.reading) :is(#flipbook-container,.flipbook-canvas) {pointer-events:none}
-body:not(.reading) :is(.dock,.chapter-code,.view-panel),body.reading .story > :not(#book),body.reading #book > :not(.book-stage) {visibility:hidden}
+body:not(.reading) :is(.dock,.chapter-code,.view-panel),body.reading .story > :not(#book),body.reading .book-pin button {visibility:hidden}
 body.reading .story,body.reading #book {animation:none;overflow:visible;transform:none}
 body.reading .book-stage {z-index:1}
 .flipbook-canvas {z-index:2}

@@ -9,6 +9,7 @@ type Layout = {
 };
 
 type Sheet = {
+	mesh: THREE.Mesh;
 	geometry: THREE.BufferGeometry;
 	material: THREE.ShaderMaterial;
 	positions: Float32Array;
@@ -28,16 +29,16 @@ const SEGMENTS = 64;
 const INTEGRATION_STEPS = 48;
 const CORNER_RADIUS = 28;
 const HINGE_RATIO = 0.675;
-const TIP_RATIO = 1;
+const TIP_RATIO = .96;
 const ROLLER_RATIO = 0.15;
-const REST_RATIO = 0.07;
+const REST_RATIO = 0;
 const BEND_REACH_RATIO = 0.3;
 const MAX_BEND = Math.PI * 0.42;
 const FOV = 40;
 const SHEET_WIDTH_RATIO = 0.92;
-const SMOOTHING = 0.28;
+
 const SHEET_GAP = 2;
-const SHEET_TIP_GAP = 40;
+const SHEET_TIP_GAP = 0;
 const LIGHT = new THREE.Vector3(0.2, 0.6, 0.8).normalize();
 const SHEET_COLORS = [
 	new THREE.Color(0xf6f0e0),
@@ -113,7 +114,8 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		const mesh = new THREE.Mesh(geometry, material);
 		mesh.renderOrder = zOffset;
 		scene.add(mesh);
-		return { geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, restFed: 0, maxFed: 0, start, end };
+		mesh.frustumCulled = false;
+		return { mesh, geometry, material, positions, colors, sides, tips, color, zOffset, tipInset, restFed: 0, maxFed: 0, start, end };
 	};
 
 	const sheets = SHEET_COLORS.map((color, i) =>
@@ -179,18 +181,34 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	};
 
 	const notes = document.querySelectorAll<HTMLElement>(".notes article");
+	const trace = document.querySelector<SVGPathElement>("#trace")!;
+	const points = document.querySelectorAll<SVGCircleElement>(".thread circle");
 	const render = (progress: number) => {
-		// Let each sheet rest long enough to read before the next curl.
-		const phase = progress * sheets.length;
-		const index = Math.min(sheets.length - 1, Math.floor(phase));
-		const turn = Math.min(1, (phase - index) / 0.58);
-		progress = (index + turn) / sheets.length;
-		notes.forEach((note, i) => {
-			const offset = (index + turn - i - 1);
-			note.style.opacity = String(Math.max(0, 1 - Math.abs(offset) * 2.7));
-			note.style.transform = "translateY(" + (-offset * 55) + "vh)";
+		// One reversible timeline. The outgoing page overlaps the next rise.
+		const phase = progress * (sheets.length + .42);
+		const smooth = (t: number) => THREE.MathUtils.smoothstep(t, 0, 1);
+		const link = THREE.MathUtils.clamp(phase - .45, 0, sheets.length - 1);
+		trace.style.strokeDasharray = (link / (sheets.length - 1)) + " 1";
+		points.forEach((point, i) => point.style.fill = i <= link ? "#292337" : "#fffaf4");
+		sheets.forEach((sheet, i) => {
+			const local = phase - i;
+			const note = notes[i];
+			sheet.mesh.visible = local >= 0 && local < 1.42;
+			if (!sheet.mesh.visible) {
+				note.style.opacity = "0";
+				return;
+			}
+			const rise = smooth(local / .46);
+			const exit = smooth((local - .92) / .5);
+			const dx = innerWidth * (1.16 * exit - .18 * (1 - rise));
+			const dy = innerHeight * (.34 * (1 - rise) - .46 * exit);
+			const angle = 17 * exit - 9 * (1 - rise);
+			sheet.mesh.position.set(dx, -dy, 0);
+			sheet.mesh.rotation.z = -angle * Math.PI / 180;
+			renderSheet(sheet, sheet.start + (sheet.end - sheet.start) * rise);
+			note.style.opacity = String(smooth((rise - .68) / .32) * (1 - smooth(exit)));
+			note.style.transform = `translate3d(${dx}px, ${dy + (1 - rise) * innerHeight * .48}px, 0) rotate(${angle}deg)`;
 		});
-		for (const sheet of sheets) renderSheet(sheet, progress);
 		renderer.render(scene, camera);
 	};
 
@@ -215,7 +233,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			rollerY,
 			hingeY,
 			bendReach: BEND_REACH_RATIO * height,
-			halfWidth: (width * SHEET_WIDTH_RATIO) / 2,
+			halfWidth: Math.min(530, width * SHEET_WIDTH_RATIO / 2),
 		};
 		sheets.forEach((sheet, i) => {
 			sheet.restFed = i === 0 ? (REST_RATIO + ROLLER_RATIO) * height : 0;
@@ -239,7 +257,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 	};
 
 	let target = 0;
-	let current = 0;
+
 	let frameId = 0;
 
 	const requestTick = () => {
@@ -248,10 +266,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 
 	const tick = () => {
 		frameId = 0;
-		current += (target - current) * SMOOTHING;
-		if (Math.abs(target - current) < 0.0005) current = target;
-		render(current);
-		if (current !== target) requestTick();
+		render(target);
 	};
 
 	const paperSection = document.getElementById("paper-section") as HTMLElement;

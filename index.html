@@ -85,59 +85,57 @@
 			</div>
 		</div>
 		<main id="landing" class="story">
-			<nav aria-label="Main">
-				<a class="brand" href="#landing"><svg viewBox="0 0 40 32" width="34" fill="currentColor" aria-hidden="true"><path d="M1 6l15 5 3 19-15-5zm38 0-15 5-3 19 15-5zM9 0l10 6 1 18-3-15-8-3zm22 0L21 6l-1 18 3-15 8-3z"/></svg>Vijay</a>
-				<a href="#about">About me</a>
-				<a href="#chapters">Chapters</a>
-				<a href="#faq">FAQ</a>
-				<a class="github" href="https://github.com/vijaaaayyyy">GitHub ↗</a>
-			</nav>
-			<header>
-				<h1>Hi, I’m Vijay.<br>I build with <i>code.</i></h1>
-				<p>Exploring software, algorithms and quantum computing.</p>
-				<a class="ink" href="#book">Explore my work <span>↓</span></a>
-				<div class="scene" aria-hidden="true">
-					<div class="mist"></div>
-					<div class="art">
-						<svg class="trail" viewBox="0 0 760 300" fill="none">
-							<path d="M4 190Q80 235 184 119T317 144M430 190Q525 280 605 155T753 87" stroke="#432b4b" stroke-dasharray="4 6"/>
-							<g fill="#211929"><path id="spark" d="M0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0Q-1-1 0-16" transform="translate(230 60)"/><path d="M536 205q1 17 15 18-14 1-15 18-1-17-15-18 14-1 15-18"/></g>
-							<g fill="white"><circle cx="190" cy="210" r="5"/><circle cx="553" cy="65" r="6"/><circle cx="492" cy="90" r="3"/></g>
-						</svg>
-						<div class="slip left"><b>✳</b><div><small>01 / Language</small>Python</div></div>
-						<div class="cover">
-							<small>Vijay &nbsp; / &nbsp; Vol. 01</small>
-							Field Notes
-							<svg viewBox="0 0 140 125" fill="none" stroke="currentColor" stroke-width="1.15">
-								<g transform="translate(70 62)"><ellipse id="orbit" rx="66" ry="22"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(-60)"/><circle r="7" fill="currentColor"/><circle cx="52" cy="-13.5" r="4" fill="currentColor"/></g>
-							</svg>
-						</div>
-						<div class="slip right"><b>&lt;/&gt;</b><div><small>02 / Language</small>C++</div></div>
+			<header><div class="prompt">
+				<ul class="prompt-files" aria-label="Sample attachments">
+					<li class="prompt-file"><span class="prompt-file-name">toys.png</span><img src="/img/landing/toys.webp" alt="Story page about childhood toys" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">chapter-2.png</span><img src="/img/landing/chapter-2.webp" alt="Chapter 2: Life" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">contents.png</span><img src="/img/landing/contents.webp" alt="Contents page" /></li>
+					<li class="prompt-file"><span class="prompt-file-name">heart.png</span><img src="/img/landing/heart.webp" alt="Illustration of a heart made of leaves" /></li>
+				</ul>
+				<div class="prompt-card">
+					<div class="prompt-head">
+						<span class="prompt-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11 3l2 6.2L19 11l-6 1.8L11 19l-2-6.2L3 11l6-1.8zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
+						</span>
+						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me or cook me??</h1>
+					</div>
+					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
+					<div class="prompt-foot">
+						<span class="prompt-meta">4 sample attachments</span>
+						<button id="send-prompt" aria-label="Scroll to the 3D book" class="landing-cta" type="button">
+
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
 					</div>
 				</div>
-			</header>
-			<section id="about">
-				<small>About me</small>
-				<h2>From bits to <i>qubits.</i></h2>
-				<p>I’m Vijay. I use Python and C++ to explore algorithms, and I’m working toward a career in quantum software engineering.</p>
-				<div class="skills"><strong>Python</strong><strong>C++</strong><strong>Three.js</strong><strong>TypeScript</strong><strong>Git</strong></div>
-			</section>
-			<section id="book">
-<small>Featured work &nbsp; / &nbsp; Three.js</small>
-<h2>An interactive <i>diary.</i></h2>
+			</div>
+		</header>
+<div id="book">
+<div class="book-pin">
 <div id="book-stage" class="book-stage" aria-hidden="true"></div>
 <button id="landing-open" class="ink">Full screen reader ↗</button>
-<p>Scroll down for six notes about me ↓</p>
-</section>
+</div>
+</div>
 <div id="paper-section" class="paper-section"><div class="paper-pin">
 <canvas class="paper-canvas" aria-hidden="true"></canvas>
-<div class="notes"><article><small>01 &nbsp; / &nbsp; About me</small><h2>Hi, I’m Vijay.</h2><p>I’m drawn to software that you can feel. This portfolio started with a question. Could a website feel like turning the pages of a book?</p></article>
-<article><small>02 &nbsp; / &nbsp; My toolkit</small><h2>Python & C++</h2><p>I use Python to try out ideas and C++ to explore how data structures and algorithms work.</p></article>
-<article><small>03 &nbsp; / &nbsp; Problem solving</small><h2>One step at a time.</h2><p>When I study an algorithm, I start with a small example and trace what changes at each step.</p></article>
-<article><small>04 &nbsp; / &nbsp; This project</small><h2>Paper, in pixels.</h2><p>I’m using Three.js and TypeScript to bring a book to the browser. Even the sheet you’re reading bends as you scroll.</p></article>
-<article><small>05 &nbsp; / &nbsp; My curiosity</small><h2>Beyond the bit.</h2><p>I’m exploring how qubits change the way we think about computation, starting with what I know about classical algorithms.</p></article>
-<article><small>06 &nbsp; / &nbsp; Looking ahead</small><h2>Quantum software.</h2><p>My goal is to become a quantum software engineer. For now, I’m building a foundation in programming and algorithms.</p></article>
+<svg class="thread" viewBox="0 0 330 32" aria-hidden="true">
+<path d="M10 16 H320" stroke="#211b2c33" fill="none"/>
+<path id="trace" pathLength="1" d="M10 16 H320" stroke="currentColor" stroke-width="2" fill="none"/>
+<circle cx="10" cy="16" r="5"/><circle cx="72" cy="16" r="5"/><circle cx="134" cy="16" r="5"/><circle cx="196" cy="16" r="5"/><circle cx="258" cy="16" r="5"/><circle cx="320" cy="16" r="5"/></svg>
+<div class="notes"><article><small>01 &nbsp; / &nbsp; About me</small><h2>Hi, I’m Vijay.</h2><p>I like figuring out how things work, from the way an algorithm sorts a list to the way a page bends as you turn it.</p></article>
+<article><small>02 &nbsp; / &nbsp; My work</small><h2>The last ball, again.</h2><p>I built a cricket review tool for local matches. It keeps two minutes of video ready so you can replay a close call, slow it down and step through it frame by frame.</p></article>
+<article><small>03 &nbsp; / &nbsp; What I love</small><h2>Tracing the logic.</h2><p>I use Python and C++ to study algorithms. I like starting with a tiny example, following the data and seeing where a faster solution might be hiding.</p></article>
+<article><small>04 &nbsp; / &nbsp; This website</small><h2>Paper, in pixels.</h2><p>The prompt at the top is a playful challenge. The four files are samples. The arrow takes you to a 3D diary built with TypeScript and Three.js.</p></article>
+<article><small>05 &nbsp; / &nbsp; The book</small><h2>A diary you can turn.</h2><p>I put childhood memories, projects and what I’m learning into six chapters. Open the reader and turn the pages at your own pace.</p></article>
+<article><small>06 &nbsp; / &nbsp; What’s next</small><h2>From bits to qubits.</h2><p>I want to become a quantum software engineer. I’m building up my understanding of classical algorithms and exploring what changes when you compute with qubits.</p></article>
 </div></div></div>
+<section id="work">
+<small>Selected work</small>
+<h2>Behind the <i>screens.</i></h2>
+<div class="projects">
+<a href="https://github.com/vijaaaayyyy/cricket-review-drs"><span class="replay" aria-hidden="true">◀ &nbsp; 0.25× &nbsp; ▶</span><h3>Cricket Review ↗</h3><p>Replay a delivery and make a call from a phone or webcam.</p></a>
+<a href="https://github.com/vijaaaayyyy/vjstory77"><img src="/img/landing/greeter.webp" alt=""><h3>Interactive diary ↗</h3><p>Explore the code behind the book, the curls and the scroll animation.</p></a>
+</div></section>
 <section id="chapters">
 				<small>Inside the book</small>
 				<h2>Six chapters, <i>one diary.</i></h2>
@@ -154,7 +152,7 @@
 			<section id="faq">
 				<h2>Before you<br><i>start reading.</i></h2>
 				<div>
-					<details open><summary>How do I read the diary?</summary><p>The book appears above the notes. Choose “Full screen reader” for a closer look. Scroll to turn pages, or use the chapter selector inside the book.</p></details>
+					<details open><summary>Does the prompt send anything to AI?</summary><p>No. The thumbnails are examples. The arrow scrolls to the book, and nothing is uploaded.</p></details><details><summary>How do I read the diary?</summary><p>The book appears above the notes. Choose “Full screen reader” for a closer look. Scroll to turn pages, or use the chapter selector inside the book.</p></details>
 					<details><summary>How do I return to this page?</summary><p>Choose “Exit reading” or press Escape.</p></details>
 					<details><summary>Where can I see your code?</summary><p>Visit <a href="https://github.com/vijaaaayyyy">my GitHub profile ↗</a> for repositories and recent work.</p></details>
 				</div>
@@ -164,7 +162,7 @@
 				<h2>Turn the <i>first page.</i></h2>
 				<button class="ink" id="open-again">Read full screen <span>↗</span></button>
 			</section>
-			<footer><strong class="brand">VJ Story</strong><a href="#landing">Back to top ↑</a></footer>
+			<footer><strong class="brand">© 2026 Vijay</strong><a href="#work">Projects</a><a href="#chapters">Chapters</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#landing">Back to top ↑</a></footer>
 		</main>
 
 		<div id="flipbook-container">
