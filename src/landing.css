@@ -44,8 +44,10 @@
 .book-stage {
 	height: 80vh;
 	height: 80svh;
-	border: 1px none rgb(0, 0, 0);
-	border-radius: 32px;
+	margin: 0 16px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 36px;
+	background: linear-gradient(200deg, rgba(191, 90, 242, 0.12), rgba(10, 132, 255, 0.12) 60%, rgba(48, 209, 88, 0.06));
 }
 
 .prompt {
