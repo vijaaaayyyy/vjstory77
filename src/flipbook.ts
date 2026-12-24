@@ -1346,7 +1346,7 @@ export default class Flipbook {
 
 	public goToPage(pageIndex: number) {
 		const progress =
-			pageIndex % 2 === 0 ? pageIndex / 2 : (pageIndex + 1) / 2;
+			THREE.MathUtils.clamp(Math.ceil(pageIndex / 2), 0, this.pages.length);
 		this.progress.setMin(progress);
 		this.progress.setMax(progress);
 		this.progress.setValue(progress);

@@ -1,6 +1,6 @@
 import type Flipbook from "./flipbook";
 
-const READ_PATH = "/readmode";
+import { READ_PATH, isReaderPath } from "./chapter-routes";
 const HOME_PATH = "/";
 
 export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
@@ -17,9 +17,7 @@ export function initReadingMode(book: Flipbook, bookContainer: HTMLElement) {
 	let savedScrollY = 0;
 	let enteredFromHome = false;
 
-	const isReadPath = () =>
-		window.location.pathname === READ_PATH ||
-		window.location.pathname.startsWith(`${READ_PATH}/`);
+	const isReadPath = () => isReaderPath();
 
 	const isBookInView = () => stage.getBoundingClientRect().top <= 1;
 
