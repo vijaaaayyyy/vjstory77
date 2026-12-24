@@ -29,7 +29,7 @@ export default class Flipbook {
 	private pageActiveAreas: PageActiveArea[] = [];
 	private pageEdgeColor: number;
 	public readonly settings: FlipbookSettings = {
-		cameraAngle: (Math.PI / 2) * 0.28,
+		cameraAngle: Math.PI / 9,
 		cameraDistance: 1.15,
 		cameraFov: 14,
 		freeView: false,
