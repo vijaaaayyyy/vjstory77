@@ -256,3 +256,92 @@ body:not(.reading) .story :is(.projects > a,.lab-board,.shelf article) {border-r
  body:not(.reading) .story #paper-section.story-sequence .story-progress {left:var(--band-gutter);right:var(--band-gutter);}
 }
 @media(max-width:650px){body:not(.reading) .story {--band-gutter:20px;--band-space:52px;}body:not(.reading) .story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) h2 {font-size:clamp(34px,10vw,58px);}}
+
+/* Full-device-screen outer frame + original scale zoom on the inner book frame. */
+body:not(.reading) .story #book {padding:0;}
+body:not(.reading) .story .book-pin {
+	--book-outer-in:0px;
+	--book-outer-radius:64px;
+	position:sticky;
+	top:var(--book-outer-in);
+	left:var(--book-outer-in);
+	right:var(--book-outer-in);
+	width:auto;
+	height:calc(100svh - 2 * var(--book-outer-in));
+	border:2px solid rgba(26,26,26,0.4);
+	background:rgba(10,18,25,0.5);
+	border-radius:var(--book-outer-radius);
+	margin:0;
+}
+body:not(.reading) .story #book-stage {
+	position:absolute;inset:0;width:100%;height:100%;
+}
+body:not(.reading) .story #book-stage::before {
+	inset:0;
+	transform:scale(var(--book-sx,.94),var(--book-sy,.79));
+	border-radius:var(--book-radius,32px);
+}
+body:not(.reading) #landing-open {
+	position:absolute;left:50%;bottom:clamp(18px,3vh,32px);
+	transform:translateX(-50%);z-index:3;margin:0;
+	opacity:var(--book-chrome-opacity,1);
+}
+body:not(.reading) .book-pin.book-chrome-hidden #landing-open {visibility:hidden;}
+@media(max-width:650px){
+	body:not(.reading) .story .book-pin {--book-outer-radius:36px;}
+}
+
+/* Clean editorial typography: Inter for UI, Instrument Serif for italic accents. */
+body:not(.reading) .story {
+	font-family:"Inter",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+	-webkit-font-smoothing:antialiased;
+}
+body:not(.reading) .story :is(h1,h2,h3) {
+	font-family:"Inter",Figtree,sans-serif;
+	font-weight:700;
+	letter-spacing:-.055em;
+}
+body:not(.reading) .story :is(h1,h2,h3) :is(em,i) {
+	font-family:"Instrument Serif",Georgia,serif;
+	font-style:italic;
+	font-weight:400;
+	letter-spacing:-.015em;
+}
+body:not(.reading) .story .prompt-title {
+	font-family:"Inter",Figtree,sans-serif;
+	letter-spacing:-.035em;
+}
+
+/* One shared frame so every section is divided like the book's outer border. */
+body:not(.reading) .story {
+	--frame-radius:64px;
+	--frame-border:2px solid rgba(26,26,26,0.4);
+	--frame-gap:clamp(14px,2.5vw,32px);
+}
+body:not(.reading) .story :is(#paper-section,#work,#playground,#behind-book,#bits,#chapters,#faq,.end,.deep) {
+	width:calc(100% - 2 * var(--frame-gap));
+	max-width:none;
+	margin:var(--frame-gap) auto;
+	border:var(--frame-border);
+	border-radius:var(--frame-radius);
+	overflow:clip;
+}
+body:not(.reading) .story header.head {border:0;border-radius:0;background:var(--flow-paper,#fbf6ec);}
+body:not(.reading) .story .paper-section.he {background:var(--flow-paper,#fbf6ec);}
+body:not(.reading) .story #paper-section.story-sequence .paper-pin {
+	top:var(--frame-gap);
+	height:calc(100svh - 2 * var(--frame-gap));
+	border-radius:var(--frame-radius);
+}
+body:not(.reading) .story .deep {
+	width:100%;
+	padding:0;
+	background:#151616;
+	border:0;
+	border-radius:var(--frame-radius) var(--frame-radius) 0 0;
+	margin:var(--frame-gap) 0 0;
+}
+body:not(.reading) .story footer.hed {border:0;border-radius:0;}
+@media(max-width:650px){
+	body:not(.reading) .story {--frame-radius:36px;}
+}

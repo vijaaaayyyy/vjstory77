@@ -46,13 +46,26 @@ export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
 		const fit = Math.min(1, frameHeight / canvasHeight, frameWidth / canvasWidth);
 		const lift = reading ? 0 : Math.max(0, innerHeight * .74 - innerWidth) * .28 * (1 - turn);
 		const y = stageRect.top + stageRect.height / 2 - lift - canvasHeight / 2;
-		// All geometry reads above precede writes. Only the decorative frame and
-		// the canvas transform change; no per-scroll layout resizing.
-		const frameState = [frameWidth / stageRect.width, frameHeight / stageRect.height, 35 * (1 - focus)].map(n => n.toFixed(4));
+		// All geometry reads above precede writes. The original scale zoom
+		// drives the inner frame; the outer frame expands to full browser
+		// width with it, and both radii go to 0 at max zoom.
+		const pin = stage.parentElement;
+		const sx = frameWidth / stageRect.width;
+		const sy = frameHeight / stageRect.height;
+		const outerInset = (1 - focus) * Math.min(32, Math.max(14, innerWidth * .025));
+		const outerRadius = (1 - focus) * (innerWidth <= 650 ? 36 : 64);
+		const chromeOpacity = Math.max(0, 1 - focus * 1.8);
+		const frameState = [sx, sy, 35 * (1 - focus), outerInset, outerRadius, chromeOpacity].map(n => n.toFixed(4));
 		if (frameState.join() !== previous) {
 			stage.style.setProperty("--book-sx", frameState[0]);
 			stage.style.setProperty("--book-sy", frameState[1]);
 			stage.style.setProperty("--book-radius", frameState[2] + "px");
+			if (pin) {
+				pin.style.setProperty("--book-outer-in", frameState[3] + "px");
+				pin.style.setProperty("--book-outer-radius", frameState[4] + "px");
+				pin.style.setProperty("--book-chrome-opacity", frameState[5]);
+				pin.classList.toggle("book-chrome-hidden", chromeOpacity <= 0);
+			}
 			previous = frameState.join();
 		}
 		book.setLandingRotation(landingTurnRadians(progress, reading || reduceMotion.matches) + (reading || reduceMotion.matches ? 0 : dragRotation));

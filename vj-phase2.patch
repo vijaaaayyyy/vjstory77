@@ -1,0 +1,77 @@
+diff --git a/index.html b/index.html
+index fab5d3a..16f349b 100644
+--- a/index.html
++++ b/index.html
+@@ -125,11 +125,7 @@
+ </div>
+ </div>
+ <div class="he paper-section" id="paper-section"><div class="paper-pin">
+-<canvas class="paper-canvas" aria-hidden="true"></canvas>
+-<svg class="thread" viewBox="0 0 330 32" aria-hidden="true">
+-<path d="M10 16 H320" stroke="#211b2c33" fill="none"/>
+-<path id="trace" pathLength="1" d="M10 16 H320" stroke="currentColor" stroke-width="2" fill="none"/>
+-<circle cx="10" cy="16" r="5"/><circle cx="72" cy="16" r="5"/><circle cx="134" cy="16" r="5"/><circle cx="196" cy="16" r="5"/><circle cx="258" cy="16" r="5"/><circle cx="320" cy="16" r="5"/></svg>
++<div class="editorial-intro"><small>THE STORY CONTINUES / 01–06</small><h2>More than <em>just code.</em></h2><p>Six small stories behind the person, the projects and the pages.</p></div>
+ <div class="notes"><article><small>01 &nbsp; / &nbsp; About me</small><h2>Hi, I’m Vijay.</h2><p>I like figuring out how things work, from the way an algorithm sorts a list to the way a page bends as you turn it.</p></article>
+ <article><small>02 &nbsp; / &nbsp; My work</small><h2>The last ball, again.</h2><p>I built a cricket review tool for local matches. It keeps two minutes of video ready so you can replay a close call, slow it down and step through it frame by frame.</p></article>
+ <article><small>03 &nbsp; / &nbsp; What I love</small><h2>Tracing the logic.</h2><p>I use Python and C++ to study algorithms. I like starting with a tiny example, following the data and seeing where a faster solution might be hiding.</p></article>
+diff --git a/src/landing.css b/src/landing.css
+index 58b0a0f..55ad82c 100644
+--- a/src/landing.css
++++ b/src/landing.css
+@@ -149,3 +149,34 @@ body:not(.reading) #book-stage {touch-action:pan-y;cursor:grab;}body:not(.readin
+ .story #paper-section .notes article:nth-child(3n+2){background:#e3efab;}.story #paper-section .notes article:nth-child(3n){background:#f6c9d9;}
+ .story #paper-section .notes article small {display:inline-block;background:#242424;color:#fff;padding:5px 12px;border-radius:100px;}.story #paper-section .notes article h2 {font:700 clamp(32px,5vw,64px)/.98 Georgia,serif;letter-spacing:-.06em;margin:24px 0;text-decoration:underline;text-decoration-color:#e47c45;text-decoration-thickness:4px;text-underline-offset:7px;}.story #paper-section .notes article p {font:500 17px/1.55 Figtree,system-ui,sans-serif;max-width:45ch;}
+ @media(max-width:650px){.ai-body{grid-template-columns:1fr;min-height:0;}.ai-sidebar{display:none;}.ai-conversation{padding:18px 12px;gap:20px;}.story .head .ai-workspace{border-radius:22px;}.story #paper-section .notes{grid-template-columns:1fr;}.story .head .ai-composer .prompt-file{flex-basis:60px;width:60px;height:60px;}}
++
++/* Phase two: editorial sections, shared geometry and lightweight scroll motion. */
++body:not(.reading) .story {--surface-radius:32px;--surface-gap:clamp(12px,2.5vw,32px);}
++body:not(.reading) .story .head {min-height:76svh;padding-bottom:var(--surface-gap);}
++.story .head .ai-workspace {border-radius:var(--surface-radius);}
++body:not(.reading) #book-stage {background:linear-gradient(145deg,#f4ead8,#e4e9d6 65%,#d6e7ec);}
++.story #paper-section {max-width:1200px;margin:auto;padding:var(--surface-gap);}
++.story #paper-section .paper-pin {background:transparent;border:0;overflow:visible;}
++.editorial-intro {text-align:left;padding:clamp(24px,6vw,80px) 12px 36px;}
++.editorial-intro small {font-size:12px;letter-spacing:.15em;}
++.story .editorial-intro h2 {font:800 clamp(44px,8vw,100px)/.95 Figtree,system-ui,sans-serif;letter-spacing:-.075em;margin:20px 0;}
++.editorial-intro em {font-family:Georgia,serif;font-weight:400;color:#52613a;}
++.story .editorial-intro p {margin:0;padding:0;text-align:left;}
++.story #paper-section .notes {width:100%;gap:var(--surface-gap);}
++.story #paper-section .notes article {text-align:left;min-height:320px;border:1px solid #25251d20;border-radius:var(--surface-radius);overflow:hidden;}
++.story #paper-section .notes article:nth-child(1) {grid-column:1/-1;background:#e5ebc7;}
++.story #paper-section .notes article:nth-child(4) {background:#dce7f4;}
++.story #paper-section .notes article:nth-child(6) {grid-column:1/-1;background:#f7d6a9;}
++.story #paper-section .notes article h2 {text-decoration:none;font-family:Figtree,system-ui,sans-serif;font-weight:800;max-width:16ch;}
++.story #paper-section .notes article:nth-child(even) h2 {font-family:Georgia,serif;font-style:italic;font-weight:400;}
++.story #paper-section .notes article p {margin:0;padding:0;text-wrap:pretty;}
++.story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) {width:calc(100% - 2 * var(--surface-gap));max-width:1136px;margin:var(--surface-gap) auto;padding:clamp(24px,5vw,72px);border:1px solid #24241c20;border-radius:var(--surface-radius);background:#f4f0e7;animation:none;}
++.story #work {background:#e5e9d6;}.story #behind-book {background:#e4e9f2;}.story #bits {background:#f4e3d2;}.story #chapters {background:#eee8f3;}
++.story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) h2 {font:750 clamp(34px,5vw,70px)/1 Figtree,system-ui,sans-serif;letter-spacing:-.065em;}
++.story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) h2 i {font-family:Georgia,serif;font-weight:400;}
++.story .shelf article {background:var(--paper,#ffefe5);border:1px solid #24241c20;}
++@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
++.story #paper-section .notes article {animation:editorial-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 65%;}
++@keyframes editorial-arrival {from {translate:0 36px;}to {translate:0 0;}}
++}}
++@media(max-width:650px){body:not(.reading) .story {--surface-radius:22px;--surface-gap:12px;}body:not(.reading) .story .head {min-height:65svh;}.story #paper-section .notes article {min-height:0;padding:28px 22px;}.story #paper-section .notes article h2 {font-size:clamp(34px,9vw,52px);}.story .editorial-intro {padding:32px 8px 22px;}.story .shelf article {flex-basis:90%;}.story #faq {gap:12px;}.story .lab-board {min-width:0;max-width:100%;}.story .lab-actions {flex-wrap:wrap;}}
+diff --git a/src/main.ts b/src/main.ts
+index a2907c1..503616a 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -4,7 +4,6 @@ import Flipbook from "./flipbook";
+ import { initReveal } from "./reveal";
+ import { initChapterConsole } from "./chapter-console";
+ import { initDynamicIsland } from "./dynamic-island";
+-import { initPaperScroll } from "./paperScroll";
+ import { initHomepageExtras } from "./homepage-extras";
+ import { startLoader } from "./loader";
+ import { initLanding } from "./landing";
+@@ -452,8 +451,6 @@ document.addEventListener("DOMContentLoaded", () => {
+ 		};
+ 
+ 	initHomepageExtras();
+-	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
+-	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
+ 
+ 	const lockBook = () => document.body.classList.add("ui-locked");
+ 

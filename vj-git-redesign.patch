@@ -1,0 +1,97 @@
+diff --git a/index.html b/index.html
+index 84043e4..fab5d3a 100644
+--- a/index.html
++++ b/index.html
+@@ -93,7 +93,7 @@
+ 			</div>
+ 		</div>
+ 		<main id="landing" class="story">
+-			<header class="head"><div class="prompt-art-row"><img src="/img/landing/reader.webp" alt="Illustration of a boy sitting and reading a book" /></div><div class="prompt">
++			<header class="head"><div class="prompt-art-row"><img src="/img/landing/reader.webp" alt="Illustration of a boy sitting and reading a book" /></div><div class="prompt ai-workspace"><div class="ai-top"><span>✳ &nbsp; New chat</span><span aria-hidden="true">···</span></div><div class="ai-body"><div class="ai-sidebar"><strong>＋ New chat</strong><small>Recent</small><a href="#book">My diary</a><a href="#work">My projects</a></div><div class="ai-conversation"><div class="ai-welcome">What can I help you with?</div><div class="ai-composer">
+ 								<ul class="prompt-files" aria-label="Sample attachments">
+ 					<li class="prompt-file"><span class="prompt-file-name">toys.png</span><img src="/img/landing/toys.webp" alt="Story page about childhood toys" /></li>
+ 					<li class="prompt-file"><span class="prompt-file-name">chapter-2.png</span><img src="/img/landing/chapter-2.webp" alt="Chapter 2: Life" /></li>
+@@ -109,14 +109,14 @@
+ 					</div>
+ 					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
+ 					<div class="prompt-foot">
+-						<span class="prompt-meta">4 sample attachments</span>
++						<span class="prompt-meta" aria-hidden="true">＋ &nbsp; Attachments</span>
+ 						<button id="send-prompt" aria-label="Scroll to the 3D book" class="landing-cta" type="button">
+ 
+ 							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+ 						</button>
+ 					</div>
+ 				</div>
+-			</div>
++			</div></div></div></div>
+ 		</header>
+ <div id="book">
+ <div class="book-pin">
+diff --git a/src/landing.css b/src/landing.css
+index 92a9ed2..58b0a0f 100644
+--- a/src/landing.css
++++ b/src/landing.css
+@@ -124,3 +124,28 @@ body.reading .story,body.reading #book {animation:none;overflow:visible;transfor
+ body.reading .book-stage {z-index:1}
+ .flipbook-canvas {z-index:2}
+ .book-pending .flipbook-canvas {visibility:hidden}
++
++/* Targeted landing refresh; reader styles remain untouched. */
++body:not(.reading) .story .head {min-height:0;height:auto;padding:clamp(16px,4vw,56px) 12px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;}
++.story .head .prompt-art-row {display:none;}
++.story .head .ai-workspace {display:block;position:relative;width:min(1080px,100%);max-width:none;margin:0 auto;padding:0;overflow:hidden;border:1px solid #bcb9af;border-radius:28px;background:rgba(255,255,255,.80);color:#232323;box-shadow:0 12px 36px #29251b12;font-family:Figtree,system-ui,sans-serif;}
++.ai-top {display:flex;justify-content:space-between;padding:15px 22px;border-bottom:1px solid #dedbd3;font-size:14px;font-weight:600;}
++.ai-body {display:grid;grid-template-columns:190px minmax(0,1fr);min-height:clamp(330px,52svh,540px);}
++.ai-sidebar {padding:24px 16px;display:flex;flex-direction:column;gap:16px;border-right:1px solid #dedbd3;background:#f3f1eb80;font-size:14px;}
++.ai-sidebar a {color:inherit;text-decoration:none;}.ai-sidebar small {color:#666;}
++.ai-conversation {display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(16px,4vw,48px);}
++.ai-welcome {font-size:clamp(24px,3vw,38px);font-weight:600;letter-spacing:-.04em;text-align:center;}
++.story .head .ai-composer {display:flex;flex-direction:column;gap:12px;width:100%;padding:16px;background:#fff;border:1px solid #d6d4cf;border-radius:24px;box-sizing:border-box;}
++.story .head .ai-composer .prompt-files {display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;position:static;margin:0;padding:0;list-style:none;transform:none;}
++.story .head .ai-composer .prompt-file {position:relative;flex:0 0 76px;width:76px;height:76px;margin:0;padding:0;transform:none;border-radius:10px;overflow:hidden;}
++.story .head .ai-composer .prompt-file img {width:100%;height:100%;object-fit:cover;}.story .head .ai-composer .prompt-file-name {position:absolute;bottom:0;left:0;right:0;font-size:9px;background:#fffE;padding:3px;}
++.story .head .ai-composer .prompt-card {position:static;width:100%;padding:0;margin:0;background:none;border:0;box-shadow:none;transform:none;}
++.story .head .ai-composer .prompt-icon {display:none;}.story .head .ai-composer .prompt-title {font:600 17px/1.4 Figtree,system-ui,sans-serif;letter-spacing:0;color:#222;margin:0;}.story .head .ai-composer .prompt-text {font:400 15px/1.5 Figtree,system-ui,sans-serif;color:#333;margin:8px 0;}
++.story .head .ai-composer .prompt-foot {display:flex;justify-content:space-between;align-items:center;}.story .head .ai-composer .landing-cta {width:40px;height:40px;border-radius:50%;background:#222;color:white;}
++body:not(.reading) #book-stage {touch-action:pan-y;cursor:grab;}body:not(.reading) #book-stage:active {cursor:grabbing;}
++.story #paper-section {height:auto;min-height:0;padding:24px 12px;}.story #paper-section .paper-pin {position:relative;top:auto;height:auto;min-height:0;display:block;}.story #paper-section :is(.paper-canvas,.thread){display:none;}
++.story #paper-section .notes {position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(1100px,100%);margin:auto;transform:none;}
++.story #paper-section .notes article {position:relative;inset:auto;opacity:1!important;visibility:visible;transform:none!important;display:block;min-height:240px;padding:clamp(22px,4vw,48px);border-radius:28px;background:#f8eedb;color:#222;box-sizing:border-box;}
++.story #paper-section .notes article:nth-child(3n+2){background:#e3efab;}.story #paper-section .notes article:nth-child(3n){background:#f6c9d9;}
++.story #paper-section .notes article small {display:inline-block;background:#242424;color:#fff;padding:5px 12px;border-radius:100px;}.story #paper-section .notes article h2 {font:700 clamp(32px,5vw,64px)/.98 Georgia,serif;letter-spacing:-.06em;margin:24px 0;text-decoration:underline;text-decoration-color:#e47c45;text-decoration-thickness:4px;text-underline-offset:7px;}.story #paper-section .notes article p {font:500 17px/1.55 Figtree,system-ui,sans-serif;max-width:45ch;}
++@media(max-width:650px){.ai-body{grid-template-columns:1fr;min-height:0;}.ai-sidebar{display:none;}.ai-conversation{padding:18px 12px;gap:20px;}.story .head .ai-workspace{border-radius:22px;}.story #paper-section .notes{grid-template-columns:1fr;}.story .head .ai-composer .prompt-file{flex-basis:60px;width:60px;height:60px;}}
+diff --git a/src/landing.ts b/src/landing.ts
+index 0c3b844..2847776 100644
+--- a/src/landing.ts
++++ b/src/landing.ts
+@@ -21,6 +21,7 @@ export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
+ 		const x = Math.max(0, Math.min(1, n));
+ 		return x * x * (3 - 2 * x);
+ 	};
++	let dragRotation = 0;
+ 	let previous = "";
+ 	let previousTransform = "";
+ 	const placeBook = () => {
+@@ -54,7 +55,7 @@ export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
+ 			stage.style.setProperty("--book-radius", frameState[2] + "px");
+ 			previous = frameState.join();
+ 		}
+-		book.setLandingRotation(landingTurnRadians(progress, reading || reduceMotion.matches));
++		book.setLandingRotation(landingTurnRadians(progress, reading || reduceMotion.matches) + (reading || reduceMotion.matches ? 0 : dragRotation));
+ 		const transform = `translate3d(0, ${y.toFixed(3)}px, 0) scale(${(fit * (.91 + .09 * turn)).toFixed(5)})`;
+ 		if (transform !== previousTransform) {
+ 			bookCanvas.style.transform = transform;
+@@ -74,7 +75,11 @@ export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
+ 		});
+ 	};
+ 
+-	window.addEventListener("scroll", schedulePlacement, { passive: true });
++	let drag: {id:number; x:number; y:number; start:number} | null = null;
++ stage.addEventListener('pointerdown', e => { if(document.body.classList.contains('reading') || reduceMotion.matches || e.button !== 0) return; drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:dragRotation}; stage.setPointerCapture(e.pointerId); });
++ stage.addEventListener('pointermove', e => { if(!drag || drag.id!==e.pointerId) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>Math.abs(e.clientY-drag.y)){dragRotation=drag.start+dx*.012; schedulePlacement();} });
++ const endDrag=()=>{drag=null;}; stage.addEventListener('pointerup',endDrag); stage.addEventListener('pointercancel',endDrag);
++ window.addEventListener("scroll", schedulePlacement, { passive: true });
+ 	window.addEventListener("resize", schedulePlacement);
+ 	reduceMotion.addEventListener("change", schedulePlacement);
+ 

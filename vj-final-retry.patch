@@ -1,0 +1,91 @@
+diff --git a/src/landing.css b/src/landing.css
+index 64ba586..56e8272 100644
+--- a/src/landing.css
++++ b/src/landing.css
+@@ -224,3 +224,35 @@ body:not(.reading) .story #book-stage::before {content:"";position:absolute;inse
+  .story .editorial-intro h2 {font-size:clamp(44px,12vw,72px);}
+ }
+ @media(prefers-reduced-motion:reduce){body:not(.reading) .story #book{height:auto;}body:not(.reading) .story .book-pin{position:relative;}}
++
++/* Scroll-led editorial story: one chapter at a time, with natural page scrolling. */
++@media (prefers-reduced-motion:no-preference) {
++ .story #paper-section.story-sequence {overflow:visible;background:transparent;border:0;}
++ .story #paper-section.story-sequence .paper-pin {display:block;position:sticky;top:var(--surface-gap);height:calc(100svh - 2 * var(--surface-gap));min-height:0;overflow:hidden;border:1px solid var(--flow-line);border-radius:var(--surface-radius);background:var(--flow-paper);}
++ .story #paper-section.story-sequence .notes {display:contents;}
++ .story #paper-section.story-sequence :is(.editorial-intro,.notes article) {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;height:100%;min-height:0;margin:0;padding:clamp(24px,7vw,100px);box-sizing:border-box;border:0;border-radius:0;animation:none;opacity:var(--scene-opacity,0)!important;transform:translate3d(0,var(--scene-y,30px),0) scale(var(--scene-scale,.98))!important;visibility:var(--scene-visibility,hidden);pointer-events:none;}
++ .story #paper-section.story-sequence :is(.editorial-intro,.notes article) h2 {font-size:clamp(48px,9vw,120px);max-width:13ch;line-height:.98;margin:20px 0;}
++ .story #paper-section.story-sequence :is(.editorial-intro,.notes article) p {font-size:clamp(16px,2vw,24px);max-width:38ch;}
++ .story #paper-section .story-progress {position:absolute;bottom:20px;left:clamp(24px,7vw,100px);right:clamp(24px,7vw,100px);height:3px;background:#25282020;z-index:4;}
++ .story #paper-section .story-progress::after {content:"";display:block;width:100%;height:100%;background:#688a4a;transform:scaleX(var(--story-progress,0));transform-origin:left;}
++ @media(max-width:650px){.story #paper-section.story-sequence :is(.editorial-intro,.notes article) h2 {font-size:clamp(40px,11vw,76px);} }
++}
++@media(prefers-reduced-motion:reduce){.story #paper-section.story-sequence{height:auto!important;}.story #paper-section .story-progress{display:none;}}
++
++/* Continuous editorial bands; only individual interactive surfaces are cards. */
++body:not(.reading) .story {--band-gutter: max(clamp(20px,5vw,80px),calc((100% - 1280px)/2));--band-space:clamp(48px,8vw,112px);--flow-paper:#f8f7f2;--flow-green:#e5e9da;--flow-cream:#eeede6;--flow-line:#d5d7cc;}
++body:not(.reading) .story :is(#paper-section,#work,#playground,#behind-book,#bits,#chapters,#faq,.end) {width:100%;max-width:none;margin:0;box-sizing:border-box;border:0;border-top:1px solid var(--flow-line);border-radius:0;box-shadow:none;padding:var(--band-space) var(--band-gutter);animation:none;translate:none;}
++body:not(.reading) .story :is(#work,#behind-book,#chapters) {background:var(--flow-green);}
++body:not(.reading) .story :is(#playground,#bits,#faq) {background:var(--flow-paper);}
++body:not(.reading) .story #paper-section {padding:0;background:var(--flow-paper);}
++body:not(.reading) .story #paper-section .editorial-intro {margin:0;border:0;border-radius:0;padding:var(--band-space) var(--band-gutter);}
++body:not(.reading) .story #paper-section:not(.story-sequence) .notes {display:block;max-width:none;}
++body:not(.reading) .story #paper-section:not(.story-sequence) .notes article {border:0;border-top:1px solid var(--flow-line);border-radius:0;padding:var(--band-space) var(--band-gutter);}
++body:not(.reading) .story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) h2 {font-size:clamp(38px,6vw,88px);line-height:1.02;text-wrap:balance;}
++body:not(.reading) .story :is(.projects > a,.lab-board,.shelf article) {border-radius:clamp(16px,2vw,28px);}
++@media(prefers-reduced-motion:no-preference){
++ body:not(.reading) .story #paper-section.story-sequence .paper-pin {top:0;height:100svh;border:0;border-radius:0;}
++ body:not(.reading) .story #paper-section.story-sequence :is(.editorial-intro,.notes article) {padding:clamp(24px,6vh,80px) var(--band-gutter);border:0;border-radius:0;}
++ body:not(.reading) .story #paper-section.story-sequence .story-progress {left:var(--band-gutter);right:var(--band-gutter);}
++}
++@media(max-width:650px){body:not(.reading) .story {--band-gutter:20px;--band-space:52px;}body:not(.reading) .story :is(#work,#playground,#behind-book,#bits,#chapters,#faq,.end) h2 {font-size:clamp(34px,10vw,58px);}}
+diff --git a/src/landing.ts b/src/landing.ts
+index 2847776..97ec3b3 100644
+--- a/src/landing.ts
++++ b/src/landing.ts
+@@ -97,5 +97,45 @@ export function initLanding(book: Flipbook, bookContainer: HTMLElement) {
+ 		{ capture: true, passive: false },
+ 	);
+ 
+-	placeBook();
++	placeBook();
++	initEditorialSequence();
+ }
++
++
++function initEditorialSequence() {
++ const section = document.getElementById("paper-section");
++ const pin = section?.querySelector<HTMLElement>(".paper-pin");
++ if (!section || !pin) return;
++ const scenes = Array.from(pin.querySelectorAll<HTMLElement>(".editorial-intro, .notes article"));
++ if (!scenes.length) return;
++ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
++ const bar = document.createElement("div");
++ bar.className = "story-progress";
++ bar.setAttribute("aria-hidden", "true");
++ pin.append(bar);
++ let raf = 0;
++ const update = () => {
++  raf = 0;
++  if (reduced.matches) { section.classList.remove("story-sequence"); section.style.removeProperty("height"); bar.hidden = true; return; }
++  section.classList.add("story-sequence"); bar.hidden = false;
++  section.style.height = `${(scenes.length + 1) * 72}svh`;
++  const bounds = section.getBoundingClientRect();
++  const travel = Math.max(1, bounds.height - pin.offsetHeight);
++  const progress = Math.max(0, Math.min(1, -bounds.top / travel));
++  const position = progress * (scenes.length - 1);
++  scenes.forEach((scene, i) => {
++   const distance = i - position;
++   const opacity = Math.max(0, Math.min(1, (1 - Math.abs(distance)) * 1.7));
++   scene.style.setProperty("--scene-opacity", String(opacity));
++   scene.style.setProperty("--scene-y", `${distance * 65}px`);
++   scene.style.setProperty("--scene-scale", String(1 - Math.min(1, Math.abs(distance)) * .035));
++   scene.style.setProperty("--scene-visibility", opacity > 0 ? "visible" : "hidden");
++  });
++  bar.style.setProperty("--story-progress", String(progress));
++ };
++ const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
++ window.addEventListener("scroll", schedule, {passive:true});
++ window.addEventListener("resize", schedule);
++ reduced.addEventListener("change", schedule);
++ update();
++}

@@ -4,11 +4,12 @@ import Flipbook from "./flipbook";
 import { initReveal } from "./reveal";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
-import { initPaperScroll } from "./paperScroll";
 import { initHomepageExtras } from "./homepage-extras";
 import { startLoader } from "./loader";
 import { initLanding } from "./landing";
 import { initReadingMode } from "./reading-mode";
+import { initChatScroll } from "./chat-scroll";
+import "./wispr-theme.css";
 
 declare global {
 	interface Window {
@@ -452,8 +453,11 @@ document.addEventListener("DOMContentLoaded", () => {
 		};
 
 	initHomepageExtras();
-	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
-	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
+	initChatScroll();
+
+	document.querySelectorAll<HTMLButtonElement>("[data-open-reader]").forEach(button => {
+		button.addEventListener("click", () => document.getElementById("landing-open")?.click());
+	});
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 
