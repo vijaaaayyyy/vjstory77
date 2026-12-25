@@ -207,7 +207,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 		// wheel deltas ease in rather than snapping the sheets across the screen.
 		shown += (target - shown) * (1 - Math.exp(-elapsed / 82));
 		if (Math.abs(target - shown) < 0.001) shown = target;
-		else frame = requestAnimationFrame(draw);
+		frame = requestAnimationFrame(draw);
 		last = frame ? now : 0;
 		const phase = shown;
 		const focus = smooth(progress / 0.055) * (1 - smooth((progress - .945) / .055));
@@ -216,7 +216,7 @@ export function initPaperScroll(canvas: HTMLCanvasElement) {
 			lastFocus = focus;
 		}
 		const width = camera.right * 2, height = camera.top * 2;
-		if (trailContext) paintBinaryStream(trailContext, width, height, phase);
+		if (trailContext) paintBinaryStream(trailContext, width, height, now/2000);
 		sheets.forEach(({ mesh, uniforms }, i) => {
 			const state = paperState(phase - i);
 			mesh.visible = state.visible;
