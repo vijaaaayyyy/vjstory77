@@ -190,14 +190,15 @@ body:not(.reading) #book-stage {background:radial-gradient(ellipse at 10% 95%,#f
 /* User's deployed bg commit (39a42a2); retain the scroll section's required class. */
 .story .und {text-decoration:underline;color:black}
 .story .ho:hover {font-size:20px}
-.story header.head {background-color: #cec5c0;border:1px,dotted;border-radius:0 0 35px 35px;}
-.story .paper-section.he {background-color:#182534;border:solid;border-radius:35px}
+.story header.head {background-color: #cec5c0;border:none;border-radius:0 0 35px 35px;}
+.story .paper-section.he {background-color:#182534;border:none;border-radius:35px}
 .story footer.hed {background-color:#151616;border:dotted;border-radius:35px 35px 35px 35px;color: #cec5c0;}
 .story footer .brand-last {margin-left:36px}
 .deep{
-	border:1.5px solid ;
+	border:none;
 	border-radius: 34px 34px 0px 0px;
-	color: #7cbbff;
+	color: #020910;
+	padding-bottom: 0px;
 }
 .story{
 	padding-bottom: 0px;

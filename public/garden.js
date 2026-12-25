@@ -19,11 +19,11 @@
       #landing header.head > .vj-hero-bits { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
       #landing header.head > .prompt { position: relative; z-index: 1; }
       #landing header.head > .prompt-art-row { position: relative; z-index: 2; }
-      #landing .vj-footer-art { display: flex; justify-content: center; align-items: flex-end; margin: 0; padding: 0; position: relative; z-index: 1; }
-      #landing .vj-footer-art img { display: block; height: clamp(130px, 22svh, 200px); width: auto; margin: 0 0 -2px; }
+      #landing .vj-footer-art { display: inline-block; justify-content: center; align-items: flex-end; margin: 0; padding: 0; position: relative; z-index: 1; }
+      #landing .vj-footer-art img { display: block; height: clamp(130px, 22svh, 200px); width: auto; margin: 0 0 -4px; }
       #landing .vj-footer-art + .deep { margin-top: 0 !important; }
       #landing .vj-footer-art + .deep > footer { margin-top: 0 !important; }
-      @media (min-width: 760px) {
+      @media (min-width: 760px) {F
         #landing section.lab-section { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
         #landing section#behind-book.lab-section { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); }
         #landing section#behind-book.lab-section > h2,
@@ -59,9 +59,9 @@
     landing.prepend(garden);
     const ctx = garden.getContext("2d");
     const bush = new Image(), flowers = new Image();
-    let ready = false, flowerReady = false, timer = 0, scale = 1;
+    let ready = false, flowerReady = false, timer = 0, scale = 1,zoom = 1,seenW = 0,seenH = 0;
     let plants = [], last = null, lastPointer = 0;
-    const enabled = () => desktop.matches && !document.hidden &&
+    const enabled = () => !document.hidden &&
       !document.body.classList.contains("reading") && ready;
     const hash = n => { const a = Math.sin(n*127.1+311.7)*43758.5453; return a-Math.floor(a); };
     const render = () => {
@@ -88,7 +88,8 @@
     const schedule = () => { if (!timer && enabled()) timer=setTimeout(tick,0); };
     const resize = () => {
       if (!enabled() || !ctx) return;
-      const vw=innerWidth+20, vh=innerHeight+20;
+      zoom=innerWidth<760?.6:1; seenW=innerWidth; seenH=innerHeight;
+      const vw=(innerWidth+20)/zoom, vh=(innerHeight+20)/zoom;
       scale=Math.min(1,1100/vw,850/vh);
       garden.width=Math.ceil(vw*scale); garden.height=Math.ceil(vh*scale);
       plants=[]; last=null;
@@ -126,10 +127,10 @@
       bush.onerror=()=>{landing.dataset.gardenState='image-error';};
       flowers.onload=()=>{flowerReady=true;if(enabled())resize();};
       bush.src='/bush.webp'; flowers.src='/img/landing-blossoms.png';
-      addEventListener('pointermove',e=>{
-        if(!enabled()||reduced.matches||e.pointerType!=='mouse')return;
+      const brush=(px,py)=>{
+        if(!enabled()||reduced.matches)return;
         const now=performance.now(); if(now-lastPointer<35)return;
-        const x=e.clientX+10,y=e.clientY+10;
+        const x=(px+10)/zoom, y=(py+10)/zoom;
         const a=last&&now-lastPointer<150?last:{x,y};
         const dx=x-a.x,dy=y-a.y,len=dx*dx+dy*dy;
         for(const p of plants){
@@ -138,16 +139,21 @@
           if(Math.hypot(p.x-a.x-u*dx,cy-a.y-u*dy)<95) p.until=now+3500;
         }
         last={x,y};lastPointer=now;schedule();
-      },{passive:true});
-      addEventListener('pointerout',e=>{if(!e.relatedTarget)last=null;});
+      };
+      addEventListener('pointermove',e=>{if(e.pointerType==='mouse')brush(e.clientX,e.clientY);},{passive:true});
+      const touch=e=>brush(e.touches[0].clientX,e.touches[0].clientY);
+      addEventListener('touchstart',e=>{last=null;touch(e);},{passive:true});
+      addEventListener('touchmove',touch,{passive:true});
+      addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget)last=null;});{passive:true};
       let resizeTimer;
-      addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{plants=[];resize();},140);},{passive:true});
-      desktop.addEventListener('change',sync);
+      addEventListener('resize',()=>{
+        if(matchMedia('(pointer: coarse)').matches&&innerWidth===seenW&&Math.abs(innerHeight-seenH)<150)return;
+        clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{plants=[];resize();},140);
+      },{passive:true});
       reduced.addEventListener('change',()=>{clearTimeout(timer);timer=0;schedule();});
       document.addEventListener('visibilitychange',sync);
       new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
     } else landing.dataset.gardenState='canvas-unavailable';
-
     // A separate, subtle bottom-left to top-right binary current in the HERO,
     // never over the prompt card. It continues while scroll is idle.
     const hero = landing.querySelector("header.head");
