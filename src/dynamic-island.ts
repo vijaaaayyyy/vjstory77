@@ -53,6 +53,9 @@ const ICONS = {
 	mail: svg(
 		'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
 	),
+	chat: svg(
+		'<path d="M20 12a8 8 0 0 1-8 8H5l-1.5 2v-6.5A8 8 0 1 1 20 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/>',
+	),
 };
 
 export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
@@ -70,6 +73,14 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	});
 
 	const sections: Section[] = [
+		{
+			id: "chat",
+			label: "Chat",
+			icon: ICONS.chat,
+			run: () => {
+				window.dispatchEvent(new CustomEvent("socialbook:leave"));
+			},
+		},
 		{ id: "chapters", label: "Chapters", icon: ICONS.book,
 			actions: [
 				chapter("Front Cover", ICONS.book, 0),

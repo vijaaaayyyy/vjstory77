@@ -5,7 +5,7 @@
 		<title>SocialBook — Vijay's Social Diary</title>
 		<meta
 			name="viewport"
-			content="width=device-width, initial-scale=1.0"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
 		/>
 
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -148,51 +148,68 @@
 										<path d="m7 10 5 5 5-5" />
 									</svg>
 								</span>
-								<span class="sb-chat-icon">
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-										<path d="M12 15V4M8 8l4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" />
+							<button type="button" class="sb-chat-icon sb-chat-diary" id="sb-diary-shortcut" aria-label="Open the diary" title="Open the diary">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+									<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+									<path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+								</svg>
+							</button>
+						</div>
+
+						<div class="sb-chat-suggest" role="group" aria-label="Quick questions">
+							<button type="button" data-sb-ask="Who is Vijay?">Who is Vijay?</button>
+							<button type="button" data-sb-ask="What are you building?">What are you building?</button>
+							<button type="button" data-sb-ask="What have you built?">What have you built?</button>
+							<button type="button" data-sb-ask="How do I reach you?">How do I reach you?</button>
+						</div>
+
+						<div class="sb-chat-scroll" id="sb-chat-scroll">
+							<div class="sb-welcome" id="sb-welcome">
+								<span class="sb-welcome-mark" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false">
+										<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
+										<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
 									</svg>
 								</span>
+								<h2 id="sb-welcome-title">Hey, good to see you.</h2>
+								<p>I&apos;m Vijay&apos;s story — quantum software, code, and the chapters in between. Ask me anything, or scroll and this chat takes over the screen.</p>
+								<div class="sb-suggestions" role="group" aria-label="Suggested questions">
+									<button type="button" data-sb-ask="Who is Vijay?">Who is Vijay?</button>
+									<button type="button" data-sb-ask="What have you built?">What have you built?</button>
+									<button type="button" data-sb-ask="What&apos;s in the diary?">What&apos;s in the diary?</button>
+								</div>
 							</div>
+							<div class="sb-thread" id="sb-thread" aria-live="off"></div>
+						</div>
 
-							<div class="sb-chat-scroll" id="sb-chat-scroll">
-								<div class="sb-welcome" id="sb-welcome">
-									<span class="sb-welcome-mark" aria-hidden="true">
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false">
-											<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
-											<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+						<form class="sb-composer" id="sb-composer" autocomplete="off">
+							<div class="sb-composer-box">
+								<label class="sr-only" for="sb-input">Ask Vijay&apos;s story a question</label>
+								<input
+									id="sb-input"
+									class="sb-composer-input"
+									name="question"
+									type="text"
+									maxlength="200"
+									placeholder="Ask about my work, projects, or studies…"
+									enterkeyhint="send"
+								/>
+								<div class="sb-composer-row">
+									<button type="button" class="sb-composer-plus" id="sb-topics" aria-label="Show suggested questions" title="Suggested questions">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false" aria-hidden="true">
+											<path d="M12 5v14M5 12h14" />
 										</svg>
-									</span>
-									<h2>Good evening.</h2>
-									<p>I&apos;m the diary of Vijay — quantum software, small experiments, and the chapters in between.</p>
-									<div class="sb-suggestions" role="group" aria-label="Suggested questions">
-										<button type="button" data-sb-jump="1">Who is Vijay?</button>
-										<button type="button" data-sb-jump="5">What&apos;s in the diary?</button>
-										<button type="button" data-sb-jump="9">Why a book?</button>
-									</div>
+									</button>
+									<span class="sb-composer-model">Vijay&apos;s story</span>
+									<button type="submit" class="sb-send" id="sb-send" aria-label="Send question or continue the conversation">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+											<path d="M12 19V5M6 11l6-6 6 6" />
+										</svg>
+									</button>
 								</div>
-								<div class="sb-thread" id="sb-thread" aria-live="off"></div>
 							</div>
-
-							<div class="sb-composer">
-								<div class="sb-composer-box">
-									<p class="sb-composer-text" id="sb-composer-text">How can I help you today?</p>
-									<div class="sb-composer-row">
-										<span class="sb-composer-plus" aria-hidden="true">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false">
-												<path d="M12 5v14M5 12h14" />
-											</svg>
-										</span>
-										<span class="sb-composer-model">Vijay&apos;s story</span>
-										<button type="button" class="sb-send" id="sb-send" aria-label="Continue the conversation">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-												<path d="M12 19V5M6 11l6-6 6 6" />
-											</svg>
-										</button>
-									</div>
-								</div>
-								<p class="sb-composer-note" id="sb-composer-note">Scroll, or press the arrow, to keep the conversation going</p>
-							</div>
+							<p class="sb-composer-note" id="sb-composer-note">Ask a question — or scroll and the chat takes over</p>
+						</form>
 						</div>
 					</div>
 			</section>
@@ -207,6 +224,13 @@
 				</div>
 			</section>
 		</main>
+
+		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to chat and top of the page">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+				<path d="M19 12H5M11 6l-6 6 6 6" />
+			</svg>
+			<span>Back to chat</span>
+		</button>
 
 		<div id="flipbook-container">
 			<div id="chapter-code" class="chapter-code" aria-hidden="true">
