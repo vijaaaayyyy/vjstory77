@@ -81,8 +81,8 @@ body {
 	z-index: 5;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
+	justify-content: flex-start;
+	gap: clamp(20px, 3vw, 40px);
 	min-height: 0;
 	height: auto;
 	padding: clamp(16px, 2.6vw, 26px) clamp(18px, 4vw, 44px);
@@ -102,16 +102,6 @@ body {
 
 .story .sb-brand:hover {
 	text-decoration: none;
-}
-
-.sb-brand-img {
-	width: 36px;
-	height: 36px;
-	flex: none;
-	object-fit: cover;
-	border: 2px solid var(--sb-ink);
-	border-radius: 50%;
-	background: #f7f2e6;
 }
 
 .sb-brand-mark {

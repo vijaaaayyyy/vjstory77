@@ -295,7 +295,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		const heroBottom = shortLandscape
 			? topbar.offsetTop + topbar.offsetHeight
 			: hero.offsetTop + hero.offsetHeight;
-		const cardGapTop = compact ? 10 : 14;
+		const cardGapTop = compact ? 18 : 28;
 		const cardGapBottom = Math.min(48, Math.max(compact ? 16 : 22, vh * 0.045));
 		const freeHeight = vh - heroBottom - cardGapTop - cardGapBottom;
 		const cardH = Math.min(660, Math.max(300, freeHeight));
