@@ -109,27 +109,36 @@
 							<span>socialbook</span>
 						</a>
 						<nav class="sb-nav" aria-label="Page sections">
-							<a href="#about-me">About Me</a>
-							<a href="#portfolio">Portfolio</a>
-							<a href="#contact">Contact</a>
-							<a href="#projects">Projects</a>
+							<a href="#About-me">About Me</a>
+							<a href="#Portfolio">Portfolio</a>
+							<a href="#Contact">Contact</a>
+							<a href="#Projects">Projects</a>
+							<a href="#setting">settings</a>
+
 						</nav>
 					</header>
 
 					<div class="sb-hero" id="sb-hero">
 						<h1 class="sb-headline">
-							<span class="sb-hello">hello, my name is</span>
-							<span class="sb-name">vijay<i aria-hidden="true">×</i><span class="sr-only"> </span>vj.</span>
+							<span class="sb-name">
+								<span class="name-wheel" id="nameWheel">
+									<span>" Hello "</span>
+									<span>" నమస్కారం "</span>
+									<span>" नमस्ते "</span>
+									<span>" Bonjour "</span>
+									<span>" Hello "</span>
+								</span>
+							</span>
+							<span class="sb-name">....Vijay<i aria-hidden="true" style="color: black;">×</i><span class="sr-only"> </span>Teja.</span>
 						</h1>
 						<p class="sb-sub">
 							I am a <em>builder</em>, a <em>quantum</em> tinkerer and a <em>dreamer</em>.
 							I love turning questions into code.
 						</p>
 					</div>
-
 					<div class="sb-frame" id="sb-frame" data-state="card">
 						<div class="sb-chat" role="region" aria-label="Chat with Vijay's diary">
-							<div class="sb-chat-top" aria-hidden="true">
+							<div class="sb-chat-top" style="background: transparent;z-index: 0;" aria-hidden="true">
 								<span class="sb-chat-icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
 										<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
@@ -154,14 +163,14 @@
 							</button>
 						</div>
 
-						<div class="sb-chat-suggest" role="group" aria-label="Quick questions">
+						<div class="sb-chat-suggest" style="background-color: darkslategray;" role="group" aria-label="Quick questions">
 							<button type="button" data-sb-ask="Who is Vijay?">Who is Vijay?</button>
 							<button type="button" data-sb-ask="What are you building?">What are you building?</button>
 							<button type="button" data-sb-ask="What have you built?">What have you built?</button>
 							<button type="button" data-sb-ask="How do I reach you?">How do I reach you?</button>
 						</div>
 
-						<div class="sb-chat-scroll" id="sb-chat-scroll">
+						<div class="sb-chat-scroll" style="border: 0.5px solid;border-radius: 34px;" id="sb-chat-scroll">
 							<div class="sb-welcome" id="sb-welcome">
 								<span class="sb-welcome-mark" aria-hidden="true">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false">
@@ -169,7 +178,10 @@
 										<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
 									</svg>
 								</span>
-								<h2 id="sb-welcome-title">Hey, good to see you.</h2>
+								<div class="sb-title-wrap">
+									<img class="sb-sitter" src="/img/landing/reader.webp" alt="" />
+									<h2 id="sb-welcome-title">Hey, good to see you.</h2>
+								</div>
 								<p>I&apos;m Vijay&apos;s story — quantum software, code, and the chapters in between. Ask me anything, or scroll and this chat takes over the screen.</p>
 								<div class="sb-suggestions" role="group" aria-label="Suggested questions">
 									<button type="button" data-sb-ask="Who is Vijay?">Who is Vijay?</button>
@@ -329,5 +341,14 @@
 				</div>
 			</div>
 		<script type="module" src="/src/main.ts"></script>
+		<script>
+			const wheel = document.getElementById('nameWheel');
+			const total = wheel.children.length - 1;
+			let index = 0;
+			setInterval(() => {
+				index = (index + 1) % total;
+				wheel.style.transform = `translateY(-${index * 1.2}em)`;
+			}, 2500);
+		</script>
 	</body>
 </html>
