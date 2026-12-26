@@ -17,6 +17,7 @@ const EXPAND_END = 0.16;
 const CONVO_START = 0.2;
 const CONVO_END = 0.9;
 const REVEAL_SPAN = 0.046;
+const REVEAL_FEATHER = 2.6;
 const SEND_AT = 0.48;
 const CTA_AT = 0.925;
 const READER_AT = 0.965;
@@ -203,6 +204,15 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		prepareReveal(el.querySelector<HTMLElement>(".sb-msg-body") ?? el),
 	);
 	const completed = new Set<number>();
+
+	/** Continuous fade + rise for each word, quantized to keep scroll frames cheap. */
+	const setStepReveal = (step: HTMLElement, amount: number) => {
+		const q = Math.round(clamp(amount, 0, 1) * 50) / 50;
+		if (step.dataset.reveal === String(q)) return;
+		step.dataset.reveal = String(q);
+		step.style.opacity = String(q);
+		step.style.transform = `translate3d(0, ${((1 - q) * 0.3).toFixed(3)}em, 0)`;
+	};
 
 	const cta = document.createElement("button");
 	cta.type = "button";
@@ -431,28 +441,25 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					return;
 				}
 				if (el.hidden) el.hidden = false;
-				steps.forEach(step => {
-					if (step.dataset.reveal === "1") return;
-					step.dataset.reveal = "1";
-					step.style.opacity = "1";
-					step.style.transform = "translate3d(0, 0, 0)";
-				});
-				el.style.transform = "translate3d(0, 0, 0)";
+				const sendIn = full
+					? 1
+					: smooth(clamp((local - SEND_AT) / (1 - SEND_AT), 0, 1));
+				steps.forEach(step => setStepReveal(step, sendIn));
+				el.style.transform = `translate3d(0, ${((1 - sendIn) * 10).toFixed(2)}px, 0)`;
 				return;
 			}
 			if (el.hidden) el.hidden = false;
-			const threshold = (i: number) => (i + 1) / steps.length;
+			const feather = clamp(REVEAL_FEATHER / Math.max(1, steps.length), 0.04, 0.55);
+			const staggerSpan = 1 - feather;
 			steps.forEach((step, i) => {
-				const shown = full || local >= threshold(i) ? 1 : 0;
-				if (step.dataset.reveal === String(shown)) return;
-				step.dataset.reveal = String(shown);
-				step.style.opacity = String(shown);
-				step.style.transform = shown
-					? "translate3d(0, 0, 0)"
-					: "translate3d(0, 0.12em, 0)";
+				const start = steps.length > 1 ? (i / (steps.length - 1)) * staggerSpan : 0;
+				const wordIn = full
+					? 1
+					: smooth(clamp((local - start) / feather, 0, 1));
+				setStepReveal(step, wordIn);
 			});
-			const rowIn = full ? 1 : clamp(local * 6, 0, 1);
-			el.style.transform = `translate3d(0, ${((1 - rowIn) * 8).toFixed(2)}px, 0)`;
+			const rowIn = full ? 1 : smooth(clamp(local * 5, 0, 1));
+			el.style.transform = `translate3d(0, ${((1 - rowIn) * 10).toFixed(2)}px, 0)`;
 		});
 
 		if (typingPreview) {
