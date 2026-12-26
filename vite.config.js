@@ -15,7 +15,7 @@ function staticReaderRoutes() {
 		},
 		closeBundle() {
 			const html = readFileSync(resolve(outputDirectory, "index.html"), "utf8");
-			for (const route of ["readmode", ...CHAPTERS.map(chapter => "readmode/" + chapter.slug)]) {
+				for (const route of ["socialbook", "readmode", ...CHAPTERS.map(chapter => "readmode/" + chapter.slug)]) {
 				const directory = resolve(outputDirectory, route);
 				mkdirSync(directory, { recursive: true });
 				writeFileSync(resolve(directory, "index.html"), html);
@@ -24,7 +24,7 @@ function staticReaderRoutes() {
 	};
 }
 function customNotFound() {
-	const known = new Set(["/", "/index.html", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
+		const known = new Set(["/", "/index.html", "/socialbook", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
 	const install = (server, directory) => {
 		server.middlewares.use((req, res, next) => {
 			const path = new URL(req.url ?? "/", "http://localhost").pathname;

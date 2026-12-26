@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/socialbook", "destination": "/index.html" },
     { "source": "/readmode", "destination": "/index.html" },
     { "source": "/readmode/:chapter(about-me|life|portfolio|social-media|edu-exp|contact)", "destination": "/index.html" }
   ]

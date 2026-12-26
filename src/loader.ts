@@ -84,10 +84,10 @@ export function startLoader(container: HTMLDivElement) {
 		shown += (target - shown) * 0.15;
 		overlay.onProgress(shown);
 		count.textContent = `${Math.min(99, Math.round(shown * 100))}%`;
-		let message = "Loading book artwork";
+		let message = "Loading SocialBook";
 		if (fatal) message = "The 3D book could not start. Please retry.";
 		else if (allReady && errors.size && !approvedFallback) message = `${errors.size} asset${errors.size === 1 ? "" : "s"} could not load.`;
-		else if (assetsLoaded && !sceneReady) message = "Preparing the 3D book";
+		else if (assetsLoaded && !sceneReady) message = "Preparing the diary";
 		else if (assetsLoaded && !fontsReady) message = "Loading fonts";
 		else if (canFinish) message = "Ready";
 		else if (elapsed >= SLOW_LOAD_MS) message = "Still loading — some assets are taking longer.";

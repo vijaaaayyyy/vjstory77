@@ -4,7 +4,8 @@ import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { startLoader } from "./loader";
-import { initLanding } from "./landing";
+import { initSocialbook } from "./socialbook";
+import { isReaderPath } from "./chapter-routes";
 
 declare global {
 	interface Window {
@@ -30,11 +31,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	const intro = document.getElementById("intro") as HTMLDivElement;
 	const loader = startLoader(intro);
+	const startInReader = isReaderPath();
+	if (startInReader) document.body.classList.add("reading");
 	try {
-	window.flipbook = new Flipbook({
-		loadingManager: loader.manager,
-		onSceneReady: loader.markSceneReady,
-		onSceneError: loader.markFatal,
+		window.flipbook = new Flipbook({
+			loadingManager: loader.manager,
+			// Pause the 3D scene once its first frame exists; the chat landing
+			// resumes it when the diary starts to swing into view.
+			onSceneReady: () => {
+				loader.markSceneReady();
+				if (!startInReader) document.body.classList.add("book-pending");
+			},
+			onSceneError: loader.markFatal,
 		containerEl,
 		textureUrls: {
 			pages: [
@@ -375,8 +383,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		],
 	});
 
-	initChapterConsole(window.flipbook);
-	initLanding(window.flipbook, containerEl);
+		initChapterConsole(window.flipbook);
+		initSocialbook(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	const viewPanel = document.getElementById(
