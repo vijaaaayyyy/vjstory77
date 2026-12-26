@@ -269,8 +269,8 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
-	gap: 16px;
-	padding-top: 18px;
+	gap: 2px;
+	padding-top: 8px;
 	text-align: right;
 }
 
@@ -280,8 +280,8 @@ body {
 	justify-content: flex-end;
 	gap: 10px;
 	width: 100%;
-	padding: 6px 2px;
-	font: italic 400 clamp(25px, 7vw, 32px)/1.15 "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+	padding: 4px 2px;
+	font: italic 400 clamp(23px, 6.2vw, 28px)/1.15 "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
 	text-transform: capitalize;
 	color: var(--sb-ink);
 	text-decoration: none;
