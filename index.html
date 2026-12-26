@@ -34,7 +34,7 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
 			rel="stylesheet"
 		/>
 		<meta name="author" content="Vijay" />
@@ -181,7 +181,7 @@
 										<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
 										<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
 									</svg>
-									chat 
+									Vijay &times; AI
 									<svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
 										<path d="m7 10 5 5 5-5" />
 									</svg>
@@ -195,10 +195,12 @@
 						</div>
 
 						<div class="sb-chat-suggest" role="group" aria-label="Jump to a topic">
-							<button type="button" data-sb-jump="0">Who is Vijay?</button>
-							<button type="button" data-sb-jump="2">What&apos;s he building?</button>
-							<button type="button" data-sb-jump="4">What has he built?</button>
-							<button type="button" data-sb-jump="12">The diary</button>
+							<button type="button" data-sb-jump="0">The audit</button>
+							<button type="button" data-sb-jump="2">Strongest project</button>
+							<button type="button" data-sb-jump="4">Beyond tutorials</button>
+							<button type="button" data-sb-jump="6">Why quantum?</button>
+							<button type="button" data-sb-jump="8">Post-quantum crypto</button>
+							<button type="button" data-sb-jump="12">The verdict</button>
 							<button type="button" data-sb-email>Email Vijay</button>
 						</div>
 
@@ -214,11 +216,12 @@
 									<img class="sb-sitter" src="/img/landing/reader.webp" alt="" />
 									<h2 id="sb-welcome-title">Hey, good to see you.</h2>
 								</div>
-								<p>Lets have a good chat</p>
+								<p>Vijay handed an AI his GitHub and asked one question: <strong>are you going to replace me?</strong> Scroll to watch the audit — then ask it anything a recruiter would.</p>
 								<div class="sb-suggestions" role="group" aria-label="Jump to a topic">
-									<button type="button" data-sb-jump="0">Who is Vijay?</button>
-									<button type="button" data-sb-jump="4">What has he built?</button>
-									<button type="button" data-sb-jump="12">The diary</button>
+									<button type="button" data-sb-jump="0">Start the audit</button>
+									<button type="button" data-sb-jump="2">Strongest project</button>
+									<button type="button" data-sb-jump="8">Post-quantum crypto</button>
+									<button type="button" data-sb-jump="12">The verdict</button>
 								</div>
 							</div>
 							<div class="sb-thread" id="sb-thread" aria-live="off"></div>
@@ -227,17 +230,16 @@
 						<form class="sb-composer" id="sb-composer" autocomplete="off">
 							<div class="sb-composer-box">
 								<div class="sb-composer-line">
-									<span class="sb-composer-who" aria-hidden="true">Vijay</span>
-									<label class="sr-only" for="sb-input">Vijay&apos;s question in the conversation</label>
+									<span class="sb-composer-who" aria-hidden="true">Ask</span>
+									<label class="sr-only" for="sb-input">Ask the AI a question about Vijay</label>
 									<input
 										id="sb-input"
 										class="sb-composer-input"
 										name="question"
 										type="text"
-										readonly
-										tabindex="-1"
-										placeholder="hey! Are you gonna......."
-										aria-label="Vijay's question in the conversation"
+										maxlength="240"
+										enterkeyhint="send"
+										placeholder="Ask about his projects, quantum, PQC, or roles"
 									/>
 									<span class="sb-composer-typing" id="sb-composer-typing" aria-hidden="true" hidden></span>
 								</div>
@@ -247,15 +249,15 @@
 											<path d="M12 5v14M5 12h14" />
 										</svg>
 									</button>
-									<span class="sb-composer-model">read & scroll</span>
-									<span class="sb-send sb-send--demo" id="sb-send" aria-hidden="true">
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+									<span class="sb-composer-model">Vijay vs. AI &middot; audit mode</span>
+									<button type="submit" class="sb-send sb-send--demo" id="sb-send" aria-label="Send question">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
 											<path d="M12 19V5M6 11l6-6 6 6" />
 										</svg>
-									</span>
+									</button>
 								</div>
 							</div>
-							<p class="sb-composer-note" id="sb-composer-note">Vijay &amp; AI are talking — scroll to follow along</p>
+							<p class="sb-composer-note" id="sb-composer-note">Vijay vs. the AI — scroll to follow the audit, or ask your own question</p>
 						</form>
 						</div>
 					</div>

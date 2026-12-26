@@ -1,6 +1,14 @@
 import type Flipbook from "./flipbook";
 import { isReaderPath } from "./chapter-routes";
-import { contactHref, plainText, SCRIPTED, type ChatMessage } from "./socialbook-story";
+import {
+	answerFor,
+	contactHref,
+	FALLBACK_ANSWER,
+	fallbackFor,
+	plainText,
+	SCRIPTED,
+	type ChatMessage,
+} from "./socialbook-story";
 import "./socialbook.css";
 
 const SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>`;
@@ -38,6 +46,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const composerBox = composer?.querySelector<HTMLElement>(".sb-composer-box");
 	const typingPreview = document.getElementById("sb-composer-typing");
 	const sendIndicator = document.getElementById("sb-send");
+	const composerWho = composer?.querySelector<HTMLElement>(".sb-composer-who");
 	const caption = document.getElementById("sb-book-caption");
 	const canvas = containerEl.querySelector<HTMLCanvasElement>("canvas.flipbook-canvas");
 	if (
@@ -105,7 +114,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	);
 	const scriptedQuestions = SCRIPTED.map(message => plainText(message.html));
 	const firstQuestion = scriptedQuestions[0].split(/[.!?]/)[0] || scriptedQuestions[0];
-	const defaultPlaceholder = "scroll to follow along";
+	const defaultPlaceholder = "Ask about his projects, quantum, PQC, or roles";
 	input.placeholder = firstQuestion;
 
 	const createAssistantRow = (html: string, extraClass = "") => {
@@ -164,10 +173,19 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					node = next;
 					continue;
 				}
-			} else if ((node as HTMLElement).matches?.(".sb-shots, .sb-tags, .sb-star")) {
+				} else if (
+				(node as HTMLElement).matches?.(".sb-card, .sb-shots, .sb-tags, .sb-links, .sb-files, .sb-star")
+			) {
+				// Structured blocks reveal as one unit; skip their inner text.
 				const decor = node as HTMLElement;
 				decor.classList.add("sb-reveal-step");
 				steps.push(decor);
+				let next = walker.nextSibling();
+				while (!next && walker.parentNode() && walker.currentNode !== body) {
+					next = walker.nextSibling();
+				}
+				node = next;
+				continue;
 			}
 			node = walker.nextNode();
 		}
@@ -438,10 +456,14 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		});
 
 		if (typingPreview) {
-			const isTyping = typingQuestion !== null;
+			// A visitor drafting their own question owns the composer.
+			const visitorDrafting = document.activeElement === input || input.value.length > 0;
+			const isTyping = typingQuestion !== null && !visitorDrafting;
 			typingPreview.hidden = !isTyping;
 			input.hidden = isTyping;
 			if (isTyping) typingPreview.textContent = typingQuestion;
+			const who = isTyping ? "Vijay" : "Ask";
+			if (composerWho && composerWho.textContent !== who) composerWho.textContent = who;
 			composerBox?.classList.toggle("is-typing", isTyping);
 			sendIndicator?.classList.toggle("is-sending", aboutToSend);
 		}
@@ -480,10 +502,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 
 		const note =
 			p >= CTA_AT
-				? "Scroll once more to open the diary · or jump to a topic"
+				? "Ask like an interviewer would · anything I can't verify goes to Vijay's inbox"
 				: state === "full"
-					? "chat about vijay — scroll to follow along"
-					: "Scroll and their conversation takes over the screen";
+					? "Vijay vs. the AI — scroll to follow the audit, or ask your own question"
+					: "Scroll and the audit takes over the screen";
 		if (composerNote.textContent !== note) composerNote.textContent = note;
 
 		const bp = clamp(-bookSection.getBoundingClientRect().top / bookTravel(), 0, 1);
@@ -572,11 +594,69 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		else scrollToChat(startAt[nextIndex] + REVEAL_SPAN + 0.004);
 	};
 
-	// The composer is a read-only window into Vijay's side of the chat:
-	// visitors watch, jump to a topic, or use email for anything else.
+	/* Visitor questions ------------------------------------------------------ */
+
+	let answering = false;
+	const syncSendState = () => {
+		sendIndicator?.classList.toggle("is-ready", input.value.trim().length > 0);
+		schedule();
+	};
+
+	const askQuestion = (raw: string) => {
+		const question = raw.trim().slice(0, 240);
+		if (!question || answering) return;
+		answering = true;
+		revealConversation();
+		emailCard?.setAttribute("hidden", "");
+
+		const userRow = createUserRow(question, " sb-msg--live sb-msg--visitor");
+		thread.insertBefore(userRow, cta);
+		const typingRow = createAssistantRow(
+			'<span class="sb-typing-dots" role="status" aria-label="AI is checking Vijay&apos;s files"><i></i><i></i><i></i></span>',
+			" sb-msg--typing",
+		);
+		thread.insertBefore(typingRow, cta);
+		followThread = true;
+		requestAnimationFrame(() => scrollToLatest(true, true));
+
+		const answer = answerFor(question);
+		const html = answer === FALLBACK_ANSWER ? fallbackFor(question) : answer;
+		window.setTimeout(
+			() => {
+				const reply = createAssistantRow(html, " sb-msg--live");
+				reply.setAttribute("aria-live", "polite");
+				typingRow.replaceWith(reply);
+				answering = false;
+				followThread = true;
+				requestAnimationFrame(() => scrollToLatest(true, true));
+			},
+			reduceMotion.matches ? 0 : 650,
+		);
+	};
+
+	input.addEventListener("input", syncSendState);
+	input.addEventListener("focus", schedule);
+	input.addEventListener("blur", schedule);
+
+	// Typed questions get a live answer; an empty send advances the scripted audit.
 	composer.addEventListener("submit", event => {
 		event.preventDefault();
-		advanceConversation();
+		const value = input.value;
+		if (!value.trim()) {
+			advanceConversation();
+			return;
+		}
+		input.value = "";
+		syncSendState();
+		askQuestion(value);
+	});
+
+	sequence.addEventListener("click", event => {
+		if (!(event.target instanceof Element)) return;
+		const ask = event.target.closest<HTMLElement>("[data-sb-ask]");
+		if (!ask) return;
+		event.preventDefault();
+		askQuestion(ask.dataset.sbAsk ?? ask.textContent ?? "");
 	});
 
 	topicsButton?.addEventListener("click", () => {
