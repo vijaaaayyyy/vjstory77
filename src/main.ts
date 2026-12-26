@@ -1,14 +1,10 @@
 import "./style.css";
 import "./sections.css";
 import Flipbook from "./flipbook";
-import { initReveal } from "./reveal";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
-import { initPaperScroll } from "./paperScroll";
-import { initHomepageExtras } from "./homepage-extras";
 import { startLoader } from "./loader";
 import { initLanding } from "./landing";
-import { initReadingMode } from "./reading-mode";
 
 declare global {
 	interface Window {
@@ -381,7 +377,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	initChapterConsole(window.flipbook);
 	initLanding(window.flipbook, containerEl);
-	initReadingMode(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	const viewPanel = document.getElementById(
@@ -450,10 +445,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			freeOrbitButton.setAttribute("aria-checked", String(on));
 			freeOrbitButton.classList.toggle("is-active", on);
 		};
-
-	initHomepageExtras();
-	const paperCanvas = document.querySelector<HTMLCanvasElement>(".paper-canvas");
-	if (paperCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) initPaperScroll(paperCanvas);
 
 	const lockBook = () => document.body.classList.add("ui-locked");
 
@@ -535,7 +526,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		onClose: unlockBook,
 	});
 
-	initReveal();
 	syncControls();
 	loader.seal();
 	} catch (error) {

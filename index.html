@@ -35,7 +35,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<meta name="author" content="Vijay" />
-		<meta name="theme-color" content="#fbf6ec" />
+		<meta name="theme-color" content="#f5f1ed" />
 		<link rel="canonical" href="https://vjstory77.vercel.app/" />
 
 		<meta property="og:site_name" content="VJ Story" />
@@ -74,7 +74,8 @@
 		</script>
 
 	</head>
-	<body>
+	<body class="reading">
+
 		<div id="intro" class="intro" role="status" aria-label="Loading">
 			<div class="logo-mark">
 				<img class="logo" src="/img/logo.svg" alt="" />
@@ -92,141 +93,16 @@
 				<button type="button" class="loader-continue" hidden>Continue with missing artwork</button>
 			</div>
 		</div>
+		
 		<main id="landing" class="story">
-			<header class="head"><div class="prompt-art-row"><img src="/img/landing/reader.webp" alt="Illustration of a boy sitting and reading a book" /></div><div class="prompt ai-workspace"><div class="ai-top"><span>✳ &nbsp; New chat</span><span aria-hidden="true">···</span></div><div class="ai-body"><div class="ai-sidebar"><strong>＋ New chat</strong><small>Recent</small><a href="#book">My diary</a><a href="#work">My projects</a></div><div class="ai-conversation"><div class="ai-welcome">What can I help you with?</div><div class="ai-composer">
-								<ul class="prompt-files" aria-label="Sample attachments">
-					<li class="prompt-file"><span class="prompt-file-name">toys.png</span><img src="/img/landing/toys.webp" alt="Story page about childhood toys" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">chapter-2.png</span><img src="/img/landing/chapter-2.webp" alt="Chapter 2: Life" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">contents.png</span><img src="/img/landing/contents.webp" alt="Contents page" /></li>
-					<li class="prompt-file"><span class="prompt-file-name">heart.png</span><img src="/img/landing/heart.webp" alt="Illustration of a heart made of leaves" /></li>
-				</ul>
-				<div class="prompt-card">
-					<div class="prompt-head">
-						<span class="prompt-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11 3l2 6.2L19 11l-6 1.8L11 19l-2-6.2L3 11l6-1.8zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
-						</span>
-						<h1 id="landing-title" class="prompt-title">Hey AI, are you gonna replace me &amp; cook me??</h1>
-					</div>
-					<p class="prompt-text">These files are my work. Go on, try it.<br />Can you <em>really</em> do that?</p>
-					<div class="prompt-foot">
-						<span class="prompt-meta" aria-hidden="true">＋ &nbsp; Attachments</span>
-						<button id="send-prompt" aria-label="Scroll to the 3D book" class="landing-cta" type="button">
-
-							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-						</button>
-					</div>
-				</div>
-			</div></div></div></div>
-		</header>
 <div id="book">
 <div class="book-pin">
 <div id="book-stage" class="book-stage" aria-hidden="true"></div>
-<button id="landing-open" class="ink">Full screen reader ↗</button>
 </div>
 </div>
-<div class="he paper-section" id="paper-section"><div class="paper-pin">
-<div class="editorial-intro"><small>THE STORY CONTINUES / 01–06</small><h2>More than <em>just code.</em><span class="editorial-spark" aria-hidden="true">✳</span></h2><p>Six small stories behind the person, the projects and the pages.</p></div>
-<div class="notes"><article><small>01 &nbsp; / &nbsp; About me</small><h2>Hi, I’m <mark>Vijay.</mark></h2><p>I like figuring out how things work, from the way an algorithm sorts a list to the way a page bends as you turn it.</p></article>
-<article><small>02 &nbsp; / &nbsp; My work</small><h2>The last ball, again.</h2><p>I built a cricket review tool for local matches. It keeps two minutes of video ready so you can replay a close call, slow it down and step through it frame by frame.</p></article>
-<article><small>03 &nbsp; / &nbsp; What I love</small><h2>Tracing the <mark>logic.</mark></h2><p>I use Python and C++ to study algorithms. I like starting with a tiny example, following the data and seeing where a faster solution might be hiding.</p></article>
-<article><small>04 &nbsp; / &nbsp; This website</small><h2>Paper, in pixels.</h2><p>The prompt at the top is a playful challenge. The four files are samples. The arrow takes you to a 3D diary built with TypeScript and Three.js.</p></article>
-<article><small>05 &nbsp; / &nbsp; The book</small><h2>A diary you can turn.</h2><p>I put childhood memories, projects and what I’m learning into six chapters. Open the reader and turn the pages at your own pace.</p></article>
-<article><small>06 &nbsp; / &nbsp; What’s next</small><h2>From bits to <mark>qubits.</mark></h2><p>I want to become a quantum software engineer. I’m building up my understanding of classical algorithms and exploring what changes when you compute with qubits.</p></article>
-</div></div></div>
-<section id="work">
-<small>Selected work</small>
-<h2>Behind the <i>screens.</i></h2>
-<div class="projects">
-<a href="https://github.com/vijaaaayyyy/cricket-review-drs"><span class="replay" aria-hidden="true">◀ &nbsp; 0.25× &nbsp; ▶</span><h3>Cricket Review ↗</h3><p>Replay a delivery and make a call from a phone or webcam.</p></a>
-<a href="https://github.com/vijaaaayyyy/vjstory77"><img src="/img/landing/greeter.webp" alt=""><h3>Interactive diary ↗</h3><p>Explore the code behind the book, the curls and the scroll animation.</p></a>
-</div></section>
-<section id="playground" class="lab-section">
-	<h2>See the <i>logic move.</i></h2>
-	<p>Compare adjacent values and move the largest to the end. Try bubble sort one step at a time.</p>
-	<div class="lab-board">
-		<div class="sort-chart" role="img" aria-label="Array to sort"></div>
-		<div class="lab-status" aria-live="polite" id="sort-status">Ready to compare.</div>
-		<div class="lab-actions">
-			<button type="button" id="sort-step">Step</button><button type="button" id="sort-play">Play</button><button type="button" id="sort-shuffle">Shuffle</button>
-		</div>
-	</div>
-</section>
-<section id="behind-book" class="lab-section">
-	<h2>From artwork <i>to a book.</i></h2>
-	<p>Explore the layers that turn a flat illustration into an interactive page.</p>
-	<div class="book-layers lab-board">
-		<div class="layer-visual" data-layer="art" aria-hidden="true">
-			<div class="layer-backing"></div><div class="layer-paper"></div>
-			<div class="layer-art"><img src="/img/landing/heart.webp" alt="" loading="lazy"></div>
-		</div>
-		<div class="layer-controls">
-			<div class="lab-actions" role="group" aria-label="Book layers">
-				<button type="button" data-layer="art" aria-pressed="true">Artwork</button><button type="button" data-layer="paper" aria-pressed="false">Paper</button><button type="button" data-layer="book" aria-pressed="false">3D</button>
-			</div>
-			<p id="layer-description">The original artwork forms the printed surface of each page.</p>
-		</div>
-	</div>
-</section>
-<section id="bits" class="lab-section">
-	<h2>Start with <i>four bits.</i></h2>
-	<p>A small classical computing experiment. Toggle the bits to represent a number in binary.</p>
-	<div class="lab-board bit-board">
-		<div class="bit-switches" role="group" aria-label="Four binary digits">
-			<button type="button" data-bit="8" aria-pressed="false"><b>0</b><span>8</span></button>
-			<button type="button" data-bit="4" aria-pressed="true"><b>1</b><span>4</span></button>
-			<button type="button" data-bit="2" aria-pressed="false"><b>0</b><span>2</span></button>
-			<button type="button" data-bit="1" aria-pressed="true"><b>1</b><span>1</span></button>
-		</div>
-		<div class="bit-result"><span>Decimal value</span><output id="bit-result" aria-live="polite">5</output></div>
-		<p>Classical bits have two values. Qubits are a different model of information — the next thing I want to explore.</p>
-	</div>
-</section>
-<section id="chapters">
-				<small>Inside the book</small>
-				<h2>Six chapters, <i>one diary.</i></h2>
-				<div class="shelf" tabindex="0" role="region" aria-label="Swipe through chapters">
-					<article><small>01 / Pages 1–3</small><b>✳</b><h3>About me</h3><p>Meet the person behind the code.</p></article>
-					<article><small>02 / Pages 4–11</small><b>☼</b><h3>Life</h3><p>Childhood memories and the moments that shaped me.</p></article>
-					<article><small>03 / Pages 11–18</small><b>&lt;/&gt;</b><h3>Portfolio</h3><p>Explore my projects and the tools I used to build them.</p></article>
-					<article><small>04 / Pages 19–26</small><b>@</b><h3>Social media</h3><p>Find out where I share my work online.</p></article>
-					<article><small>05 / Pages 27–34</small><b>✎</b><h3>Education &amp; experience</h3><p>Where I studied and what I’ve worked on.</p></article>
-					<article><small>06 / Pages 35–43</small><b>✉</b><h3>Contact</h3><p>Find the best way to reach me.</p></article>
-				</div>
-				<div class="turn"><button aria-label="Previous chapter">←</button><output aria-live="polite"></output><button aria-label="Next chapter">→</button></div>
-			</section>
-			<section id="faq">
-				<h2>Before you<br><i>start reading.</i></h2>
-				<div>
-					<details open><summary>Does the prompt send anything to AI?</summary><p>No. The thumbnails are examples. The arrow scrolls to the book, and nothing is uploaded.</p></details><details><summary>How do I read the diary?</summary><p>The book appears above the notes. Choose “Full screen reader” for a closer look. Scroll to turn pages, or use the chapter selector inside the book.</p></details>
-					<details><summary>How do I return to this page?</summary><p>Choose “Exit reading” or press Escape.</p></details>
-					<details><summary>Where can I see your code?</summary><p>Visit <a href="https://github.com/vijaaaayyyy">my GitHub profile ↗</a> for repositories and recent work.</p></details>
-				</div>
-			</section>
-			<section class="end">
-				<div class="mist"></div>
-				<h2>Turn the <i>first page.</i></h2>
-				<button class="ink" id="open-again">Read full screen <span>↗</span></button>
-			</section>
-			<!-- Draft text and links. Update these as the portfolio grows. -->
-			<div class="deep"><footer class="hed">
-				<div><strong class="brand">Vijay</strong>
-					<strong class="brand" style="margin-left:36px;">teja</strong>
-					<p style="color: rgb(22, 114, 194); text-decoration:overline;" >I’m exploring Python, C++ and algorithms as I work toward becoming a quantum software engineer.</p>
-				</div>
-				<div><strong>About this site</strong>
-					<p style="color: aliceblue;">This is my portfolio in the form of a diary. Scroll through the notes or open the 3D book to turn the pages yourself.</p>
-					<a href="#book">Go to the book ↑</a>
-				</div>
-				<div><strong>Explore</strong>
-					<a class = "ho" style="color: red;" href="#work">Projects</a><a class = "ho" style="color: lawngreen;" href="#chapters">Chapters</a>
-					<a class = "ho" style="color: steelblue;" href="https://github.com/vijaaaayyyy">GitHub ↗</a>
-				</div>
-				<p  style="color: darkkhaki;" class="book-credit">The diary, my writing and the art work are done by <span class = "und" style="color:white;">ME</span> including images. I adapted the 3D reader from <a class = "ho" href="https://github.com/Qbject/the-book-of-qbject">Qbject’s original book</a> (MIT, © 2025 Qbject).</p>
-				<div class="credits"><span>© 2026 Vijay</span><a href="#landing">Back to top ↑</a></div>
-			</footer></div>
 		</main>
 
-		<div id="flipbook-container">
+<div id="flipbook-container">
 			<div id="chapter-code" class="chapter-code" aria-hidden="true">
 				<div id="chapter-code-surface" class="chapter-code-surface">
 					<div class="chapter-code-content">
@@ -259,40 +135,7 @@
 				</div>
 			</div>
 		</div>
-
-			<div id="read-prompt" class="read-prompt" role="dialog" aria-modal="true" aria-labelledby="read-prompt-title" hidden>
-				<div class="read-prompt-card">
-					<h2 id="read-prompt-title" class="read-prompt-title">Would you like to read the book?</h2>
-					<div class="read-prompt-actions">
-						<button id="read-yes" class="read-button read-button--primary" type="button">Yes, read the book</button>
-						<button id="read-no" class="read-button" type="button">Not now</button>
-					</div>
-				</div>
-			</div>
-			<button id="read-exit" class="read-exit" type="button" hidden>Exit reading</button>
-		<script type="module">
-			const shelf = document.querySelector(".shelf");
-			const [prev, next] = document.querySelectorAll(".turn button");
-			const counter = document.querySelector(".turn output");
-			const cards = shelf.querySelectorAll("article");
-			const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-
-			function syncChapters() {
-				const start = Math.round(shelf.scrollLeft / step()) + 1;
-				const count = Math.round(shelf.clientWidth / step());
-				const last = Math.min(cards.length, start + count - 1);
-				counter.textContent = (count > 1 ? start + "–" + last : start) + " / " + cards.length;
-				prev.disabled = shelf.scrollLeft <= 1;
-				next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 1;
-			}
-			prev.onclick = () => shelf.scrollBy({ left: -step() });
-			next.onclick = () => shelf.scrollBy({ left: step() });
-			shelf.addEventListener("scroll", syncChapters, { passive: true });
-			window.addEventListener("resize", syncChapters);
-			syncChapters();
-			document.getElementById("open-again").onclick = () => document.getElementById("landing-open").click();
-		</script>
-			<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
+<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
 				<div class="view-item" id="zoom-item">
 					<label class="view-row" for="camera-zoom">
 						<span class="view-icon view-icon--zoom">
@@ -357,6 +200,5 @@
 				</div>
 			</div>
 		<script type="module" src="/src/main.ts"></script>
-		<script defer src="/garden.js"></script>
 	</body>
 </html>

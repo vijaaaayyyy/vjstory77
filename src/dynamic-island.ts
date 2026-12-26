@@ -1,5 +1,4 @@
 import "./reader-island.css";
-import { noteProgress, notePhase } from "./note-motion";
 import type Flipbook from "./flipbook";
 import { CHAPTERS, READ_PATH, isReaderPath, syncChapterUrl } from "./chapter-routes";
 
@@ -71,8 +70,6 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	});
 
 	const sections: Section[] = [
-		{ id: "home", label: "Home", icon: ICONS.home,
-			run: () => document.getElementById("read-exit")?.click() },
 		{ id: "chapters", label: "Chapters", icon: ICONS.book,
 			actions: [
 				chapter("Front Cover", ICONS.book, 0),
@@ -213,98 +210,7 @@ export function initDynamicIsland(flipbook: Flipbook, settings: DockContent) {
 	}
 
 	document.body.appendChild(root);
-	document.getElementById("read-exit")?.addEventListener("click", close);
 	window.addEventListener("popstate", close);
-	initPageIsland();
 }
 
-// Show only the shortcuts relevant to the visible part of the portfolio.
-function initPageIsland() {
-	const nav = document.createElement("nav");
-	nav.className = "page-island";
-	nav.setAttribute("aria-label", "Page navigation");
-	document.body.appendChild(nav);
-	const book = document.getElementById("book")!;
-	const paper = document.getElementById("paper-section")!;
-	const notes = Array.from(paper.querySelectorAll("article"));
-	const work = document.getElementById("work")!;
-	const chapters = document.getElementById("chapters")!;
-	const playground = document.getElementById("playground");
-	const faq = document.getElementById("faq")!;
-	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-	let last = "";
-	let current = 0;
-	const behavior = () =>
-		reduced.matches ? ("instant" as const) : ("smooth" as const);
-	function jump(step: number) {
-		const next = current + step;
-		if (next < 0 || next >= notes.length) {
-			(next < 0 ? book : work).scrollIntoView({ behavior: behavior() });
-		} else if (reduced.matches)
-			notes[next].scrollIntoView({ behavior: "instant" });
-		else
-			window.scrollTo({
-				top:
-					paper.offsetTop + (paper.offsetHeight - innerHeight) * noteProgress(next, notes.length),
-				behavior: behavior(),
-			});
-	}
-	const update = () => {
-		const middle = innerHeight * 0.54;
-		const reached = (el: Element) =>
-			el.getBoundingClientRect().top <= middle;
-		const area = reached(faq)
-			? "footer"
-			: reached(chapters)
-				? "chapters"
-				: playground && reached(playground)
-					? "playground"
-					: reached(work)
-						? "work"
-					: reached(paper)
-						? "notes"
-						: reached(book)
-							? "book"
-							: "prompt";
-		if (area !== last) {
-			last = area;
-			nav.hidden = area === "prompt";
-			nav.dataset.area = area;
-			const actions = {
-				prompt: "",
-				book: '<a href="#landing">Home</a><button class="open">Read</button><a href="#paper-section">Notes ↓</a>',
-				notes: '<a href="#book">Book</a><button aria-label="Previous note">←</button><span></span><button aria-label="Next note">→</button><a href="#work">Work</a>',
-				work: '<a href="#book">Book</a><a href="https://github.com/vijaaaayyyy">GitHub ↗</a><a href="#playground">Playground</a>',
-				playground: '<a href="#work">Work</a><a href="#bits">Bits</a><a href="#chapters">Chapters</a>',
-				chapters:
-					'<a href="#work">Work</a><button class="open">Read</button><a href="#faq">FAQ</a>',
-				footer: '<a href="#landing">Top ↑</a><button class="open">Read</button><a href="https://github.com/vijaaaayyyy">GitHub ↗</a>',
-			};
-			nav.innerHTML = actions[area];
-			nav
-				.querySelector(".open")
-				?.addEventListener("click", () =>
-					document.getElementById("landing-open")!.click(),
-				);
-			if (area === "notes")
-				nav.querySelectorAll("button").forEach(
-					(btn, i) => (btn.onclick = () => jump(i ? 1 : -1)),
-				);
-		}
-		if (area === "notes") {
-			const phase =
-				notePhase((scrollY - paper.offsetTop) / Math.max(1, paper.offsetHeight - innerHeight), notes.length);
-			current = reduced.matches
-				? Math.max(0, notes.filter(reached).length - 1)
-				: Math.max(
-						0,
-						Math.min(notes.length - 1, Math.floor(phase)),
-					);
-			nav.querySelector("span")!.textContent =
-				current + 1 + " / " + notes.length;
-		}
-	};
-	window.addEventListener("scroll", update, { passive: true });
-	window.addEventListener("resize", update);
-	update();
-}
+
