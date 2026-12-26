@@ -7,6 +7,9 @@ import {
 	clamp,
 } from "./util";
 
+/** Pages from this number onward are blank cream/white paper (no content). */
+export const BLANK_PAGE_FROM = 15;
+
 // Effective artwork for pages that override the original texture. Load these
 // directly through the shared Three.js manager instead of untracked Image objects.
 const PAGE_ART: Record<number, string> = {
@@ -53,6 +56,39 @@ export default class Page {
 	private backPageNumber: number | null;
 	private hasTurnProgressUpdated = false;
 	private static paperTexture: THREE.CanvasTexture | null = null;
+	private static blankPageTexture: THREE.CanvasTexture | null = null;
+
+	/** Warm cream-white blank paper for pages 15 onward — no printed content. */
+	private getBlankPageTexture() {
+		if (Page.blankPageTexture) return Page.blankPageTexture;
+
+		const canvas = document.createElement("canvas");
+		canvas.width = 768;
+		canvas.height = 1080;
+		const ctx = canvas.getContext("2d");
+		if (ctx) {
+			ctx.fillStyle = "#faf5e9";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+			// Very light paper grain so the blank sheets still read as paper.
+			for (let i = 0; i < 900; i++) {
+				const x = Math.random() * canvas.width;
+				const y = Math.random() * canvas.height;
+				ctx.fillStyle =
+					Math.random() > 0.5
+						? "rgba(170, 145, 110, 0.035)"
+						: "rgba(255, 255, 255, 0.06)";
+				ctx.fillRect(x, y, 1 + Math.random() * 3, 1);
+			}
+		}
+
+		const texture = new THREE.CanvasTexture(canvas);
+		texture.colorSpace = THREE.SRGBColorSpace;
+		texture.minFilter = THREE.LinearFilter;
+		texture.generateMipmaps = false;
+		Page.blankPageTexture = texture;
+		return texture;
+	}
 
 	private getPaperTexture() {
 		if (Page.paperTexture) return Page.paperTexture;
@@ -194,6 +230,20 @@ export default class Page {
 		// Load front and back textures
 		const _texture = (url: string, pageNumber?: number | null, isBack = false) => {
 			const isPageFace = typeof pageNumber !== "undefined";
+			// From page 15 onward, skip loading any artwork and show blank
+			// cream-white paper only (outside of the back cover stays intact).
+			if (
+				pageNumber != null &&
+				pageNumber >= BLANK_PAGE_FROM &&
+				!(this.isCover && isBack)
+			) {
+				return {
+					map: this.getBlankPageTexture(),
+					vertexColors: !this.isCover,
+					alphaTest: 0,
+					transparent: false,
+				};
+			}
 			const effectiveUrl = pageNumber != null ? PAGE_ART[pageNumber] || url : url;
 			const texture = this.textureLoader.load(effectiveUrl, loaded =>
 				isPageFace

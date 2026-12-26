@@ -359,11 +359,13 @@ body {
 .story .sb-sub {
 	margin: 0 auto;
 	padding: 0 8px;
-	max-width: 54ch;
-	font-size: clamp(14.5px, 1.25vw, 17px);
-	line-height: 1.55;
-	color: var(--sb-muted);
+	font-size: clamp(1.05rem,2.6vw,1.5rem);
+	font-weight: 200;
+	color: #2b2b2b;
+	max-width: 28ch;
+	margin-inline: auto;
 	text-wrap: balance;
+	line-height: 1.35;
 }
 
 .sb-frame {
@@ -1521,10 +1523,6 @@ body.reading .sb-book-caption {
 		font-size: clamp(34px, 10.5vw, 48px);
 	}
 
-	.story .sb-sub {
-		font-size: 14px;
-	}
-
 	.sb-chat-top {
 		height: 48px;
 	}
@@ -1669,6 +1667,7 @@ body.reading .sb-book-caption {
 	.story .sb-sub {
 		display: none;
 	}
+
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -56,7 +56,7 @@ const SCRIPTED_RAW: ChatMessage[] = [
 	{
 		role: "user",
 		html:
-			'<p>hey! <span class="sb-red">a</span>rt<span class="sb-red">i</span>ficial</p>' +
+			'<p>hey! <span class="sb-red">A</span>rt<span class="sb-red">I</span>ficial</p>' +
 			'<p>are u gonna cook me ?? and take my place</p>' +
 			'<p>hold my files and check it u chck??</p>',
 	},

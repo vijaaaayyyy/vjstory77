@@ -105,7 +105,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	);
 	const scriptedQuestions = SCRIPTED.map(message => plainText(message.html));
 	const firstQuestion = scriptedQuestions[0].split(/[.!?]/)[0] || scriptedQuestions[0];
-	const defaultPlaceholder = "Vijay & AI · scroll to follow along";
+	const defaultPlaceholder = "scroll to follow along";
 	input.placeholder = firstQuestion;
 
 	const createAssistantRow = (html: string, extraClass = "") => {
@@ -482,7 +482,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 			p >= CTA_AT
 				? "Scroll once more to open the diary · or jump to a topic"
 				: state === "full"
-					? "Vijay & AI are talking — scroll to follow along"
+					? "chat about vijay — scroll to follow along"
 					: "Scroll and their conversation takes over the screen";
 		if (composerNote.textContent !== note) composerNote.textContent = note;
 

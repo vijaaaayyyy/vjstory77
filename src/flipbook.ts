@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { rotateY, scaleRectangle, sleep, toggleVisibility } from "./util";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import Stats from "stats.js";
-import Page from "./page";
+import Page, { BLANK_PAGE_FROM } from "./page";
 import * as dat from "dat.gui";
 import VideoOverlay from "./video-overlay";
 import SlidingNumber, { ValueChangeEvent } from "./sliding-number";
@@ -114,7 +114,10 @@ export default class Flipbook {
 		this.coverMarginY = params.coverMarginY || 8;
 		this.textureUrls = params.textureUrls;
 		this.pageEdgeColor = params.pageEdgeColor;
-		this.pageActiveAreas = params.pageActiveAreas || [];
+		// Blank paper from page 15 onward has no clickable content.
+		this.pageActiveAreas = (params.pageActiveAreas || []).filter(
+			area => area.faceIndex < BLANK_PAGE_FROM,
+		);
 
 		this.videoOverlay = new VideoOverlay(this.containerEl, () => {
 			this.unfocusActiveArea();
@@ -1172,7 +1175,7 @@ export default class Flipbook {
 		let restFinishAt = 1;
 		if (preset === "page-zoom" || preset === "page-unzoom") {
 			// all properties except z finish transition at 73% of animation
-			restFinishAt = 0.73;
+			restFinishAt = 0.66;
 		}
 
 		let [zDuration, restDuration, restDelay] = [0, 0, 0];
