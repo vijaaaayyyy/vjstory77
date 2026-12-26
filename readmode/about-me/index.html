@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>SocialBook — Vijay's Social Diary</title>
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+		/>
+
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/favicon-16x16.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/apple-touch-icon.png"
+		/>
+
+		<meta
+			name="description"
+			content="SocialBook is Vijay's personal website, told as a conversation. Chat through his story in quantum software engineering, then open his diary: Hope on Him — The Social Diary of a Young Man."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
+			rel="stylesheet"
+		/>
+		<meta name="author" content="Vijay" />
+		<meta name="theme-color" content="#f5efe2" />
+		<link rel="canonical" href="https://vjstory77.vercel.app/" />
+
+		<meta property="og:site_name" content="SocialBook" />
+		<meta property="og:title" content="SocialBook — Vijay's Social Diary" />
+		<meta
+			property="og:description"
+			content="A personal website told as a conversation. Chat through Vijay's story, then open his diary — Hope on Him: The Social Diary of a Young Man."
+		/>
+		<meta property="og:url" content="https://vjstory77.vercel.app/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="https://vjstory77.vercel.app/img/logo-shine.png?v=1" />
+		<meta property="og:image:alt" content="SocialBook — Vijay's interactive 3D social diary" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="SocialBook — Vijay's Social Diary" />
+		<meta
+			name="twitter:description"
+			content="A personal website told as a conversation, ending in a 3D diary you can turn page by page."
+		/>
+		<meta name="twitter:image" content="https://vjstory77.vercel.app/img/logo-shine.png?v=1" />
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Vijay",
+				"alternateName": "SocialBook",
+				"url": "https://vjstory77.vercel.app/",
+				"image": "https://vjstory77.vercel.app/img/logo-shine.png?v=1",
+				"jobTitle": "Quantum Software Engineering",
+				"description": "Vijay's personal website told as a conversation, leading into his interactive 3D diary: Hope on Him — The Social Diary of a Young Man.",
+				"sameAs": [
+					"https://github.com/vijaaaayyyy"
+				]
+			}
+		</script>
+
+		<script type="module" crossorigin src="/assets/index-XE3ucBnp.js"></script>
+		<link rel="stylesheet" crossorigin href="/assets/index-eUvg0Gm7.css">
+	</head>
+	<body>
+
+		<div id="intro" class="intro" role="status" aria-label="Loading">
+			<div class="logo-mark">
+				<img class="logo" src="/img/logo.svg" alt="" />
+				<img class="logo-shine" src="/img/logo-shine.png" alt="" />
+			</div>
+			<div class="loader-wip" role="status">
+				<span class="loader-wip-dot" aria-hidden="true"></span>
+				<span>Work in Progress</span>
+			</div>
+			<div class="progress">
+				<div class="progress-inner"></div>
+			</div>
+			<div class="loader-readout">
+				<span class="loader-status">Loading SocialBook</span>
+				<span class="loader-count" aria-hidden="true">0%</span>
+			</div>
+			<div class="loader-actions" hidden>
+				<button type="button" class="loader-retry">Retry loading</button>
+				<button type="button" class="loader-continue" hidden>Continue with missing artwork</button>
+			</div>
+		</div>
+
+		<main id="landing" class="story">
+			<section id="socialbook" class="sb-sequence" aria-label="SocialBook introduction">
+				<div class="sb-pin">
+					<header class="sb-topbar">
+						<a class="sb-brand" href="#socialbook" data-sb-scroll="chat" aria-label="SocialBook — back to the start">
+															<svg class="sb-brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false">
+								<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
+								<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+							</svg>
+							<span>socialbook</span>
+						</a>
+						<button type="button" class="sb-menu-btn" id="sb-menu-btn" aria-label="Open menu" aria-controls="sb-drawer" aria-expanded="false">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+								<path d="M4 7h16M4 12h16M4 17h16" />
+							</svg>
+						</button>
+						<nav class="sb-nav" aria-label="Page sections">
+							<a href="#About-me">About Me</a>
+							<a href="#Portfolio">Portfolio</a>
+							<a href="#Contact">Contact</a>
+							<a href="#Projects">Projects</a>
+							<a href="#setting">settings</a>
+
+						</nav>
+					</header>
+					<div class="sb-drawer" id="sb-drawer" aria-hidden="true">
+						<button type="button" class="sb-drawer-backdrop" id="sb-drawer-backdrop" aria-label="Close menu" tabindex="-1"></button>
+						<aside class="sb-drawer-panel" role="dialog" aria-modal="true" aria-label="Page sections">
+							<div class="sb-drawer-head">
+								<span class="sb-drawer-title">Menu</span>
+								<button type="button" class="sb-drawer-close" id="sb-drawer-close" aria-label="Close menu">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+										<path d="M6 6l12 12M18 6 6 18" />
+									</svg>
+								</button>
+							</div>
+							<nav class="sb-drawer-nav" aria-label="Mobile page sections">
+								<a href="#socialbook" data-sb-jump="0">About Me</a>
+								<a href="#socialbook" data-sb-jump="2">Portfolio</a>
+								<a href="#socialbook" data-sb-jump="4">Projects</a>
+								<a href="#socialbook" data-sb-jump="13">Contact</a>
+								<a href="#socialbook" data-sb-scroll="diary">settings</a>
+							</nav>
+							<div class="sb-drawer-foot">
+								<span class="sb-drawer-foot-title">Contact</span>
+								<div class="sb-drawer-contact">
+									<a href="mailto:your-email@example.com" id="sb-drawer-email">Email Vijay</a>
+									<a href="https://github.com/vijaaaayyyy" target="_blank" rel="noopener noreferrer">GitHub</a>
+									<a href="https://x.com/vijayyyyy_7" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+								</div>
+							</div>
+						</aside>
+					</div>
+
+					<div class="sb-hero" id="sb-hero">
+						<h1 class="sb-headline">
+							<span class="sb-name">
+								<span class="name-wheel" id="nameWheel">
+									<span>" Hello "</span>
+									<span>" నమస్కారం "</span>
+									<span>" नमस्ते "</span>
+									<span>" Bonjour "</span>
+									<span> print("hello world")</span>
+									<span> `return nums;`</span>
+									<span>" Hello "</span>
+								</span>
+							</span>
+							<span class="sb-name"> I'm Vijay<i aria-hidden="true" style="color: black;">*</i><span class="sr-only"> </span>Teja.</span>
+						</h1>
+						<p class="sb-sub">
+							<span style="color: black;font-size: 34px; font-weight: 700;">I</span> broke toys to <span style="font-size: 34px; font-family:palatino-italic;">learn</span> them. <br>Now I'm learning to build locks<br> <span style="font-size: 34px; font-family:palatino-italic;">Quantum</span> can't Break
+						</p>
+					</div>
+					<div class="sb-frame" id="sb-frame" data-state="card">
+						<div class="sb-chat" role="region" aria-label="Chat with Vijay's AI">
+							<div class="sb-chat-top">
+								<span class="sb-chat-icon sb-chat-deco" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+										<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+										<path d="M9.5 4.5v15" />
+									</svg>
+								</span>
+								<button type="button" class="sb-chat-icon sb-chat-back" id="sb-chat-back" aria-label="Back to home" title="Back to home">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+										<path d="M19 12H5M11 6l-6 6 6 6" />
+									</svg>
+								</button>
+								<span class="sb-chat-model">
+									<svg class="sb-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false">
+										<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
+										<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+									</svg>
+									Vijay &times; AI
+									<svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+										<path d="m7 10 5 5 5-5" />
+									</svg>
+								</span>
+							<button type="button" class="sb-chat-icon sb-chat-diary" id="sb-diary-shortcut" aria-label="Open the diary" title="Open the diary">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+									<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+									<path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+								</svg>
+							</button>
+						</div>
+
+						<div class="sb-chat-suggest" role="group" aria-label="Jump to a topic">
+							<button type="button" data-sb-jump="0">The audit</button>
+							<button type="button" data-sb-jump="2">Strongest project</button>
+							<button type="button" data-sb-jump="4">Beyond tutorials</button>
+							<button type="button" data-sb-jump="6">Why quantum?</button>
+							<button type="button" data-sb-jump="8">Post-quantum crypto</button>
+							<button type="button" data-sb-jump="12">The verdict</button>
+							<button type="button" data-sb-email>Email Vijay</button>
+						</div>
+
+						<div class="sb-chat-scroll" id="sb-chat-scroll">
+							<div class="sb-welcome" id="sb-welcome">
+								<span class="sb-welcome-mark" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false">
+										<path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8" />
+										<circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+									</svg>
+								</span>
+								<div class="sb-title-wrap">
+									<img class="sb-sitter" src="/img/landing/reader.webp" alt="" />
+									<h2 id="sb-welcome-title">Hey, good to see you.</h2>
+								</div>
+								<p>Have a Chat !</p>
+								<div class="sb-suggestions" role="group" aria-label="Jump to a topic">
+									<button type="button" data-sb-jump="0">Start the audit</button>
+									<button type="button" data-sb-jump="2">Strongest project</button>
+									<button type="button" data-sb-jump="8">Post-quantum crypto</button>
+									<button type="button" data-sb-jump="12">The verdict</button>
+								</div>
+							</div>
+							<div class="sb-thread" id="sb-thread" aria-live="off"></div>
+						</div>
+
+						<form class="sb-composer" id="sb-composer" autocomplete="off">
+							<div class="sb-composer-box">
+								<div class="sb-composer-line">
+									<span class="sb-composer-who" aria-hidden="true">Ask</span>
+									<label class="sr-only" for="sb-input">Ask the AI a question about Vijay</label>
+									<input
+										id="sb-input"
+										class="sb-composer-input"
+										name="question"
+										type="text"
+										maxlength="240"
+										enterkeyhint="send"
+										placeholder="Ask about his projects, quantum, PQC, or roles"
+									/>
+									<span class="sb-composer-typing" id="sb-composer-typing" aria-hidden="true" hidden></span>
+								</div>
+								<div class="sb-composer-row">
+									<button type="button" class="sb-composer-plus" id="sb-topics" aria-label="Show topics in this conversation" title="Jump to a topic">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false" aria-hidden="true">
+											<path d="M12 5v14M5 12h14" />
+										</svg>
+									</button>
+									<span class="sb-composer-model">Vijay vs. AI &middot; audit mode</span>
+									<button type="submit" class="sb-send sb-send--demo" id="sb-send" aria-label="Send question">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+											<path d="M12 19V5M6 11l6-6 6 6" />
+										</svg>
+									</button>
+								</div>
+							</div>
+							<p class="sb-composer-note" id="sb-composer-note">Vijay vs. the AI — scroll to follow the audit, or ask your own question</p>
+						</form>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="book" class="sb-book" aria-label="Hope on Him — The Social Diary of a Young Man">
+				<div class="book-pin">
+					<div id="book-stage" class="book-stage" aria-hidden="true"></div>
+					<div class="sb-book-caption" id="sb-book-caption">
+						<span class="sb-book-kicker">Hope on Him — The Social Diary of a Young Man</span>
+						<p>Keep scrolling. The diary turns into view.</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to chat and top of the page">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+				<path d="M19 12H5M11 6l-6 6 6 6" />
+			</svg>
+			<span>Back to chat</span>
+		</button>
+
+		<div id="flipbook-container">
+			<div id="chapter-code" class="chapter-code" aria-hidden="true">
+				<div id="chapter-code-surface" class="chapter-code-surface">
+					<div class="chapter-code-content">
+<pre class="chapter-code-block"><code><span class="py-kw">def</span> <span class="py-fn">contents</span>():
+    <span class="py-kw">return</span> {
+        <span class="py-str">"About Me"</span>: <span class="py-str">"1-3"</span>,
+        <span class="py-str">"LIFE"</span>: <span class="py-str">"4-11"</span>,
+        <span class="py-str">"Portfolio"</span>: <span class="py-str">"11-18"</span>,
+        <span class="py-str">"Social Media"</span>: <span class="py-str">"19-26"</span>,
+        <span class="py-str">"EDU & EXP"</span>: <span class="py-str">"27-34"</span>,
+        <span class="py-str">"Contact"</span>: <span class="py-str">"35-43"</span>,
+    }
+
+<span class="py-kw">def</span> <span class="py-fn">select_chapter</span>(name):
+    name = <span class="py-str">" "</span>.join(name.strip().split()).lower()
+    <span class="py-kw">for</span> title, pages <span class="py-kw">in</span> contents().items():
+        <span class="py-kw">if</span> title.lower() == name:
+            <span class="py-kw">return</span> title, pages
+    <span class="py-kw">return</span> <span class="py-str">"Chapter not found"</span>
+
+<span class="py-kw">def</span> <span class="py-fn">main</span>():
+    <span class="py-kw">name</span> = <span class="py-fn">input</span>(<span class="py-str">"</span><input id="chapter-name" class="chapter-name" type="text" placeholder="Select a chapter:" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Select a chapter" /><span class="py-str">"</span>)<span>:</span>
+    result = select_chapter(name)
+    <span class="py-fn">print</span>(result)
+
+<span class="py-fn">main</span>()
+</code></pre>
+					<div id="chapter-output" class="chapter-output" aria-live="polite"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+<div id="view-panel" class="view-panel" aria-label="Controls" hidden>
+				<div class="view-item" id="zoom-item">
+					<label class="view-row" for="camera-zoom">
+						<span class="view-icon view-icon--zoom">
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" stroke-width="1.8" /><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+						</span>
+						<span class="view-label">Zoom</span>
+						<output id="camera-zoom-value" class="view-value"></output>
+					</label>
+					<div id="zoom-drawer" class="control-drawer">
+						<input id="camera-zoom" class="control-range" type="range" min="0.5" max="2" step="0.01" value="0.95" aria-label="Zoom" />
+					</div>
+				</div>
+
+				<div class="view-item" id="light-item">
+					<label class="view-row" for="spot-intensity">
+						<span class="view-icon view-icon--light">
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+						</span>
+						<span class="view-label">Brightness</span>
+						<output id="spot-intensity-value" class="view-value"></output>
+					</label>
+					<div id="light-drawer" class="control-drawer">
+						<input id="spot-intensity" class="control-range control-range--light" type="range" min="0" max="100" step="1" value="60" aria-label="Brightness" />
+					</div>
+				</div>
+
+				<div class="view-item" id="angle-item">
+					<label class="view-row" for="camera-angle">
+						<span class="view-icon" aria-hidden="true">∠</span><span class="view-label">Camera angle</span>
+						<output id="camera-angle-value" class="view-value"></output>
+					</label>
+					<div id="angle-drawer" class="control-drawer">
+						<input id="camera-angle" class="control-range" type="range" min="0" max="55" value="20" aria-label="Camera angle in degrees">
+					</div>
+				</div>
+				<div class="view-item" id="orbit-item">
+					<button id="free-orbit-button" class="view-row" type="button" role="switch" aria-checked="false">
+						<span class="view-icon">
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M7 8 4 12l3 4M17 8l3 4-3 4M9 15l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</span>
+						<span class="view-label">Free view</span>
+						<span class="view-switch" aria-hidden="true"></span>
+					</button>
+				</div>
+
+				<div class="view-item" id="reset-item">
+					<button id="reset-view-button" class="view-row" type="button">
+						<span class="view-icon">
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M7 7.5H4.5V5M4.8 7.2A7 7 0 1 0 6 5.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</span>
+						<span class="view-label">Reset view</span>
+					</button>
+				</div>
+
+				<div class="view-item" id="fullscreen-item">
+					<button id="fullscreen-button" class="view-row" type="button">
+						<span class="view-icon">
+							<svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</span>
+						<span class="view-label">Fullscreen</span>
+					</button>
+				</div>
+			</div>
+		<script>
+			const wheel = document.getElementById('nameWheel');
+			const total = wheel.children.length - 1;
+			let index = 0;
+			setInterval(() => {
+				index = (index + 1) % total;
+				wheel.style.transform = `translateY(-${index * 1.2}em)`;
+			}, 2500);
+		</script>
+	</body>
+</html>
