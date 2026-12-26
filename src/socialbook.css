@@ -16,6 +16,7 @@
 	--sb-display: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	--sb-plain: system-ui, -apple-system, "Segoe UI", sans-serif;
 	--sb-sans: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--sb-typewriter: "lumios-typewriter-new", "Lumios Typewriter", "Courier New", ui-monospace, monospace;
 }
 
 html {
@@ -43,7 +44,7 @@ body {
 
 #landing #socialbook {
 	position: relative;
-	height: 720svh;
+	height: 960svh;
 	width: 100%;
 	max-width: none;
 	margin: 0;
@@ -281,7 +282,7 @@ body {
 	gap: 10px;
 	width: 100%;
 	padding: 4px 2px;
-	font: italic 400 clamp(23px, 6.2vw, 28px)/1.15 "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+	font: 400 clamp(21px, 5.8vw, 26px)/1.2 var(--sb-typewriter);
 	text-transform: capitalize;
 	color: var(--sb-ink);
 	text-decoration: none;
@@ -832,8 +833,7 @@ button.sb-chat-icon:hover {
 .sb-reveal-step {
 	opacity: 0;
 	transform: translate3d(0, 0.3em, 0);
-	transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
-		transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: opacity 100ms linear, transform 100ms linear;
 }
 
 .sb-red {
@@ -857,7 +857,7 @@ button.sb-chat-icon:hover {
 	border-radius: 20px 20px 6px 20px;
 	background: var(--sb-vijay);
 	color: var(--sb-vijay-ink);
-	font: 500 15px/1.55 var(--sb-sans);
+	font: 500 15px/1.55 var(--sb-typewriter);
 	letter-spacing: -0.01em;
 	text-align: left;
 	box-shadow: 0 10px 24px -18px rgba(18, 18, 22, 0.75);
@@ -927,7 +927,7 @@ button.sb-chat-icon:hover {
 	min-width: 0;
 	max-width: min(86%, 720px);
 	padding: 16px 20px 18px;
-	font: 500 17.5px/1.6 var(--sb-display);
+	font: 500 17.5px/1.6 var(--sb-typewriter);
 	color: var(--sb-ink);
 	text-align: left;
 	overflow-wrap: break-word;

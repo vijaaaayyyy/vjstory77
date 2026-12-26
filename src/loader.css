@@ -51,66 +51,23 @@
 	animation: intro-shine 2.6s ease-in-out infinite;
 }
 
-/* "Work in Progress" pop badge shown while the site loads. */
+/* Plain "Work in Progress" typewriter text above the load bar. */
 .loader-wip {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 9px 20px;
-	border: 1px solid rgba(233, 255, 158, 0.45);
-	border-radius: 999px;
-	background: linear-gradient(135deg, rgba(233, 255, 158, 0.18), rgba(255, 253, 248, 0.08));
-	box-shadow: 0 12px 32px -16px rgba(201, 247, 58, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	color: #e9ff9e;
-	font: italic 500 clamp(16px, 2.2vw, 21px)/1.15 "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
-	letter-spacing: 0.02em;
+	font: 400 clamp(16px, 2.4vw, 22px)/1.2 "lumios-typewriter-new", "Lumios Typewriter", "Courier New", ui-monospace, monospace;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
-	backdrop-filter: blur(8px);
-	animation:
-		wip-pop 650ms cubic-bezier(0.22, 1, 0.36, 1) both,
-		wip-float 3.6s ease-in-out 650ms infinite;
-}
-
-.loader-wip-dot {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	flex: 0 0 auto;
-	background: #c9f73a;
-	box-shadow: 0 0 0 4px rgba(201, 247, 58, 0.18), 0 0 12px rgba(201, 247, 58, 0.8);
-	animation: wip-pulse 1.6s ease-in-out infinite;
+	animation: wip-pop 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes wip-pop {
 	from {
 		opacity: 0;
-		transform: translate3d(0, 12px, 0) scale(0.86);
+		transform: translate3d(0, 8px, 0);
 	}
 	to {
 		opacity: 1;
-		transform: translate3d(0, 0, 0) scale(1);
-	}
-}
-
-@keyframes wip-float {
-	0%,
-	100% {
 		transform: translate3d(0, 0, 0);
-	}
-	50% {
-		transform: translate3d(0, -4px, 0);
-	}
-}
-
-@keyframes wip-pulse {
-	0%,
-	100% {
-		opacity: 1;
-		transform: scale(1);
-	}
-	50% {
-		opacity: 0.55;
-		transform: scale(0.8);
 	}
 }
 
@@ -145,8 +102,7 @@
 	}
 
 	.intro .logo-shine,
-	.loader-wip,
-	.loader-wip-dot {
+	.loader-wip {
 		animation: none;
 	}
 	.intro .logo-shine {
@@ -160,7 +116,6 @@
 	}
 
 	.loader-wip {
-		padding: 6px 14px;
 		font-size: 15px;
 	}
 }

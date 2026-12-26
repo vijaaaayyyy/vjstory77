@@ -16,8 +16,8 @@ const SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const EXPAND_END = 0.16;
 const CONVO_START = 0.2;
 const CONVO_END = 0.9;
-const REVEAL_SPAN = 0.046;
-const REVEAL_FEATHER = 2.6;
+const REVEAL_SPAN = 0.052;
+const REVEAL_FEATHER = 2.8;
 const SEND_AT = 0.48;
 const CTA_AT = 0.925;
 const READER_AT = 0.965;
@@ -75,6 +75,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	let raf = 0;
 	let followThread = true;
 	let lastVisible = -1;
+	let geoKey = "";
+	let cardGeometry = { cardW: 0, cardH: 0, cardCenterY: 0 };
+	let lastExpand = -1;
+	let lastPinnedTop = -1;
 
 	if (welcomeTitle) {
 		const hour = new Date().getHours();
@@ -205,9 +209,9 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	);
 	const completed = new Set<number>();
 
-	/** Continuous fade + rise for each word, quantized to keep scroll frames cheap. */
+	/** Continuous fade + rise for each word, quantized finely so scroll feels fluid. */
 	const setStepReveal = (step: HTMLElement, amount: number) => {
-		const q = Math.round(clamp(amount, 0, 1) * 50) / 50;
+		const q = Math.round(clamp(amount, 0, 1) * 200) / 200;
 		if (step.dataset.reveal === String(q)) return;
 		step.dataset.reveal = String(q);
 		step.style.opacity = String(q);
@@ -290,6 +294,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const scrollToLatest = (force = false, animate = false) => {
 		if (!force && !followThread) return;
 		if (chatScroll.clientHeight <= 0) return;
+		lastPinnedTop = -1;
 		if (animate && !reduceMotion.matches) {
 			chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: "smooth" });
 		} else {
@@ -359,25 +364,32 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		// starts right under the top bar and takes the space instead.
 		const shortLandscape = compact && vh < 520;
 		if (!shortLandscape && hero.style.display) hero.style.display = "";
-		const cardW = Math.min(1100, vw - (vw < 480 ? 24 : 32));
-		const heroBottom = shortLandscape
-			? topbar.offsetTop + topbar.offsetHeight
-			: hero.offsetTop + hero.offsetHeight;
-		const cardGapTop = compact ? 18 : 28;
-		const cardGapBottom = Math.min(48, Math.max(compact ? 16 : 22, vh * 0.045));
-		const freeHeight = vh - heroBottom - cardGapTop - cardGapBottom;
-		const cardH = Math.min(660, Math.max(300, freeHeight));
-		const cardCenterY = Math.min(
-			vh - cardH / 2 - cardGapBottom,
-			heroBottom + cardGapTop + cardH / 2,
-		);
-		const width = cardW + (vw - cardW) * e;
-		const height = cardH + (vh - cardH) * e;
-		const centerY = cardCenterY + (vh / 2 - cardCenterY) * e;
-		frame.style.width = `${width.toFixed(1)}px`;
-		frame.style.height = `${height.toFixed(1)}px`;
-		frame.style.top = `${centerY.toFixed(1)}px`;
-		frame.style.borderRadius = `${(36 * (1 - e)).toFixed(1)}px`;
+		const nextGeoKey = `${Math.round(vw)}x${Math.round(vh)}:${shortLandscape}`;
+		if (nextGeoKey !== geoKey) {
+			geoKey = nextGeoKey;
+			const cardW = Math.min(1100, vw - (vw < 480 ? 24 : 32));
+			const heroBottom = shortLandscape
+				? topbar.offsetTop + topbar.offsetHeight
+				: hero.offsetTop + hero.offsetHeight;
+			const cardGapTop = compact ? 18 : 28;
+			const cardGapBottom = Math.min(48, Math.max(compact ? 16 : 22, vh * 0.045));
+			const freeHeight = vh - heroBottom - cardGapTop - cardGapBottom;
+			const cardH = Math.min(660, Math.max(300, freeHeight));
+			const cardCenterY = Math.min(
+				vh - cardH / 2 - cardGapBottom,
+				heroBottom + cardGapTop + cardH / 2,
+			);
+			cardGeometry = { cardW, cardH, cardCenterY };
+			lastExpand = -1;
+		}
+		if (Math.abs(e - lastExpand) > 0.0004 || lastExpand < 0) {
+			lastExpand = e;
+			const { cardW, cardH, cardCenterY } = cardGeometry;
+			frame.style.width = `${(cardW + (vw - cardW) * e).toFixed(1)}px`;
+			frame.style.height = `${(cardH + (vh - cardH) * e).toFixed(1)}px`;
+			frame.style.top = `${(cardCenterY + (vh / 2 - cardCenterY) * e).toFixed(1)}px`;
+			frame.style.borderRadius = `${(36 * (1 - e)).toFixed(1)}px`;
+		}
 
 		const state = e > 0.985 ? "full" : e > 0.05 ? "moving" : "card";
 		const wasFull = frame.dataset.state === "full";
@@ -489,7 +501,11 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 				// While Vijay is typing in the composer, keep the chat pinned to
 				// the bottom so the typing bar and latest reply stay in view.
 				if (activeEl.hidden || activeLocal >= 1) {
-					scrollToLatest(true);
+					const latest = chatScroll.scrollHeight;
+					if (Math.abs(latest - lastPinnedTop) > 0.5) {
+						lastPinnedTop = latest;
+						chatScroll.scrollTop = latest;
+					}
 				} else {
 					const top =
 						activeEl.getBoundingClientRect().top -
