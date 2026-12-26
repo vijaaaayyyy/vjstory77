@@ -1,6 +1,6 @@
 import type Flipbook from "./flipbook";
 import { isReaderPath } from "./chapter-routes";
-import { answerFor, SCRIPTED, type ChatMessage } from "./socialbook-story";
+import { contactHref, plainText, SCRIPTED, type ChatMessage } from "./socialbook-story";
 import "./socialbook.css";
 
 const SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>`;
@@ -8,18 +8,15 @@ const SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const EXPAND_END = 0.16;
 const CONVO_START = 0.2;
 const CONVO_END = 0.9;
-const REVEAL_SPAN = 0.035;
+const REVEAL_SPAN = 0.046;
+const SEND_AT = 0.48;
 const CTA_AT = 0.925;
 const READER_AT = 0.965;
-const MAX_QUESTION_LENGTH = 200;
-const TYPING_DELAY = 520;
 
 const clamp = (value: number, min: number, max: number) =>
 	Math.min(max, Math.max(min, value));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-const wait = (ms: number) =>
-	new Promise<void>(resolve => window.setTimeout(resolve, ms));
 
 export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const sequence = document.getElementById("socialbook");
@@ -38,6 +35,9 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const topicsButton = document.getElementById("sb-topics");
 	const diaryShortcut = document.getElementById("sb-diary-shortcut");
 	const composerNote = document.getElementById("sb-composer-note");
+	const composerBox = composer?.querySelector<HTMLElement>(".sb-composer-box");
+	const typingPreview = document.getElementById("sb-composer-typing");
+	const sendIndicator = document.getElementById("sb-send");
 	const caption = document.getElementById("sb-book-caption");
 	const canvas = containerEl.querySelector<HTMLCanvasElement>("canvas.flipbook-canvas");
 	if (
@@ -103,6 +103,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const startAt = SCRIPTED.map(
 		(_, index) => CONVO_START + (index / (SCRIPTED.length - 1)) * (CONVO_END - CONVO_START),
 	);
+	const scriptedQuestions = SCRIPTED.map(message => plainText(message.html));
+	const firstQuestion = scriptedQuestions[0].split(/[.!?]/)[0] || scriptedQuestions[0];
+	const defaultPlaceholder = "Vijay & AI · scroll to follow along";
+	input.placeholder = firstQuestion;
 
 	const createAssistantRow = (html: string, extraClass = "") => {
 		const el = document.createElement("div");
@@ -121,10 +125,54 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		return el;
 	};
 
-	const createMessageEl = (message: ChatMessage) =>
-		message.role === "assistant"
-			? createAssistantRow(message.html)
-			: createUserRow(message.html);
+	const createMessageEl = (message: ChatMessage) => {
+		if (message.role === "assistant") return createAssistantRow(message.html);
+		const el = createUserRow("");
+		const body = el.querySelector<HTMLElement>(".sb-msg-body");
+		if (body) body.innerHTML = message.html;
+		return el;
+	};
+
+	/** Wrap each word in a reveal span while preserving inline HTML markup. */
+	const prepareReveal = (body: HTMLElement): HTMLElement[] => {
+		const steps: HTMLElement[] = [];
+		const walker = document.createTreeWalker(
+			body,
+			NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+		);
+		let node = walker.nextNode();
+		while (node) {
+			if (node.nodeType === Node.TEXT_NODE) {
+				const textNode = node as Text;
+				const text = textNode.nodeValue ?? "";
+				if (text.trim()) {
+					const frag = document.createDocumentFragment();
+					for (const part of text.split(/(\s+)/)) {
+						if (!part) continue;
+						if (/^\s+$/.test(part)) {
+							frag.appendChild(document.createTextNode(part));
+						} else {
+							const span = document.createElement("span");
+							span.className = "sb-word";
+							span.textContent = part;
+							frag.appendChild(span);
+							steps.push(span);
+						}
+					}
+					const next = walker.nextNode();
+					textNode.replaceWith(frag);
+					node = next;
+					continue;
+				}
+			} else if ((node as HTMLElement).matches?.(".sb-shots, .sb-tags, .sb-star")) {
+				const decor = node as HTMLElement;
+				decor.classList.add("sb-reveal-step");
+				steps.push(decor);
+			}
+			node = walker.nextNode();
+		}
+		return steps;
+	};
 
 	const messageEls = SCRIPTED.map((message, index) => {
 		const el = createMessageEl(message);
@@ -133,6 +181,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		thread.appendChild(el);
 		return el;
 	});
+	const revealSteps = messageEls.map(el =>
+		prepareReveal(el.querySelector<HTMLElement>(".sb-msg-body") ?? el),
+	);
+	const completed = new Set<number>();
 
 	const cta = document.createElement("button");
 	cta.type = "button";
@@ -195,7 +247,8 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		document.body.classList.remove("reading");
 		if (isReaderPath()) window.history.replaceState(null, "", "/");
 		book.setLandingRotation(0);
-		window.scrollTo({ top: 0, behavior: "auto" });
+		// Return to the end of the chat so "Back to chat" lands in the conversation.
+		scrollToY(docTop(bookSection) - 2, true);
 		lastVisible = -1;
 		followThread = true;
 		schedule();
@@ -204,66 +257,53 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		}, 0);
 	};
 
-	/* Live questions ------------------------------------------------------- */
+	/* Topic jumps & email fallback ----------------------------------------- */
 
-	const pendingQuestions: string[] = [];
-	let answering = false;
-	let typingEl: HTMLElement | null = null;
-
-	const scrollToLatest = (force = false) => {
+	const scrollToLatest = (force = false, animate = false) => {
 		if (!force && !followThread) return;
 		if (chatScroll.clientHeight <= 0) return;
-		chatScroll.scrollTop = chatScroll.scrollHeight;
-	};
-
-	const showTyping = () => {
-		typingEl = createAssistantRow(
-			`<span class="sb-typing-dots" role="status" aria-label="Typing a reply"><i></i><i></i><i></i></span>`,
-			" sb-msg--typing",
-		);
-		thread.appendChild(typingEl);
-		scrollToLatest(true);
-	};
-
-	const finishTypingWith = (answer: string) => {
-		const el = createAssistantRow(answer, " sb-msg--live");
-		if (typingEl) {
-			typingEl.replaceWith(el);
-			typingEl = null;
+		if (animate && !reduceMotion.matches) {
+			chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: "smooth" });
 		} else {
-			thread.appendChild(el);
+			chatScroll.scrollTop = chatScroll.scrollHeight;
 		}
-		scrollToLatest(true);
 	};
 
-	const drainQuestions = async () => {
-		if (answering) return;
-		answering = true;
-		while (pendingQuestions.length) {
-			const question = pendingQuestions.shift()!;
-			thread.appendChild(createUserRow(question, " sb-msg--live"));
-			scrollToLatest(true);
-			await wait(200);
-			showTyping();
-			await wait(TYPING_DELAY);
-			finishTypingWith(answerFor(question));
-			await wait(120);
+	let emailCard: HTMLElement | null = null;
+	const showEmailFallback = (openMail = false) => {
+		if (!emailCard) {
+			emailCard = document.createElement("div");
+			emailCard.className = "sb-email-card";
+			emailCard.innerHTML =
+				'<p>This chat only covers Vijay&apos;s story. For anything else, write to him directly.</p>' +
+				`<a href="${contactHref()}">Email Vijay <span aria-hidden="true">↗</span></a>`;
+			thread.appendChild(emailCard);
 		}
-		answering = false;
-	};
-
-	const ask = (question: string) => {
-		const text = question.trim().slice(0, MAX_QUESTION_LENGTH);
-		if (!text) return;
+		emailCard.hidden = false;
 		followThread = true;
-		revealConversation();
-		pendingQuestions.push(text);
-		void drainQuestions();
+		scrollToLatest(true, true);
+		if (openMail) window.location.href = contactHref();
+	};
+
+	/** Visitors don't type questions: chips jump to an existing scripted Q&A. */
+	const jumpToIndex = (index: number) => {
+		if (index < 0 || index >= messageEls.length) {
+			showEmailFallback(true);
+			return;
+		}
+		emailCard?.setAttribute("hidden", "");
+		scrollToChat(startAt[index] + REVEAL_SPAN * (SEND_AT + 0.12));
 	};
 
 	chatScroll.addEventListener(
 		"scroll",
 		() => {
+			// During the scripted word-by-word reveal the chat viewport is
+			// positioned by scroll progress, not by manual chat scrolling.
+			if (chatProgress() < CTA_AT) {
+				followThread = true;
+				return;
+			}
 			const distance =
 				chatScroll.scrollHeight - chatScroll.clientHeight - chatScroll.scrollTop;
 			followThread = distance < 48;
@@ -337,7 +377,14 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		welcome.style.visibility = welcomeOut >= 0.999 ? "hidden" : "visible";
 		welcome.style.pointerEvents = welcomeOut > 0.5 ? "none" : "";
 
+		if (p < CONVO_START - 0.03 && completed.size) completed.clear();
+
+		const placeholder = p < startAt[0] ? firstQuestion : defaultPlaceholder;
+		if (input.placeholder !== placeholder) input.placeholder = placeholder;
 		let visibleCount = 0;
+		let activeLocal = 0;
+		let typingQuestion: string | null = null;
+		let aboutToSend = false;
 		messageEls.forEach((el, index) => {
 			const local = rm
 				? p >= startAt[index]
@@ -345,19 +392,59 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					: 0
 				: clamp((p - startAt[index]) / REVEAL_SPAN, 0, 1);
 			if (local <= 0) {
-				if (!el.hidden) {
-					el.hidden = true;
-					el.style.opacity = "0";
-				}
+				if (!el.hidden) el.hidden = true;
 				return;
 			}
 			visibleCount = index + 1;
-			if (el.hidden) {
-				el.hidden = false;
+			activeLocal = local;
+			const steps = revealSteps[index];
+			const full = completed.has(index) || local >= 1;
+			if (SCRIPTED[index].role === "user") {
+				// Vijay's questions type into the composer first, then send.
+				const sent = full || local >= SEND_AT;
+				if (!sent) {
+					el.hidden = true;
+					const typed = clamp(local / SEND_AT, 0, 1);
+					typingQuestion = scriptedQuestions[index].slice(
+						0,
+						Math.ceil(typed * scriptedQuestions[index].length),
+					);
+					aboutToSend = typed > 0.85;
+					return;
+				}
+				if (el.hidden) el.hidden = false;
+				steps.forEach(step => {
+					if (step.dataset.reveal === "1") return;
+					step.dataset.reveal = "1";
+					step.style.opacity = "1";
+					step.style.transform = "translate3d(0, 0, 0)";
+				});
+				el.style.transform = "translate3d(0, 0, 0)";
+				return;
 			}
-			el.style.opacity = String(local);
-			el.style.transform = `translate3d(0, ${((1 - local) * 12).toFixed(2)}px, 0)`;
+			if (el.hidden) el.hidden = false;
+			const threshold = (i: number) => (i + 1) / steps.length;
+			steps.forEach((step, i) => {
+				const shown = full || local >= threshold(i) ? 1 : 0;
+				if (step.dataset.reveal === String(shown)) return;
+				step.dataset.reveal = String(shown);
+				step.style.opacity = String(shown);
+				step.style.transform = shown
+					? "translate3d(0, 0, 0)"
+					: "translate3d(0, 0.12em, 0)";
+			});
+			const rowIn = full ? 1 : clamp(local * 6, 0, 1);
+			el.style.transform = `translate3d(0, ${((1 - rowIn) * 8).toFixed(2)}px, 0)`;
 		});
+
+		if (typingPreview) {
+			const isTyping = typingQuestion !== null;
+			typingPreview.hidden = !isTyping;
+			input.hidden = isTyping;
+			if (isTyping) typingPreview.textContent = typingQuestion;
+			composerBox?.classList.toggle("is-typing", isTyping);
+			sendIndicator?.classList.toggle("is-sending", aboutToSend);
+		}
 
 		const ctaLocal = rm ? (p >= CTA_AT ? 1 : 0) : clamp((p - CTA_AT) / 0.03, 0, 1);
 		cta.hidden = ctaLocal <= 0;
@@ -368,7 +455,21 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		const becameFull = full && !wasFull;
 		if (becameFull) followThread = true;
 		if (full) {
-			if (becameFull || (visibleCount !== lastVisible && followThread)) {
+			if (p < CTA_AT && visibleCount > 0) {
+				const activeEl = messageEls[visibleCount - 1];
+				// While Vijay is typing in the composer, keep the chat pinned to
+				// the bottom so the typing bar and latest reply stay in view.
+				if (activeEl.hidden || activeLocal >= 1) {
+					scrollToLatest(true);
+				} else {
+					const top =
+						activeEl.getBoundingClientRect().top -
+						chatScroll.getBoundingClientRect().top +
+						chatScroll.scrollTop -
+						16;
+					chatScroll.scrollTop = Math.max(0, top);
+				}
+			} else if (becameFull || (visibleCount !== lastVisible && followThread)) {
 				scrollToLatest(true);
 			}
 		} else {
@@ -379,10 +480,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 
 		const note =
 			p >= CTA_AT
-				? "Ask anything — or scroll once more to open the diary"
+				? "Scroll once more to open the diary · or jump to a topic"
 				: state === "full"
-					? "Scroll to keep the conversation going · or ask your own question"
-					: "Ask a question — or scroll and the chat takes over";
+					? "Vijay & AI are talking — scroll to follow along"
+					: "Scroll and their conversation takes over the screen";
 		if (composerNote.textContent !== note) composerNote.textContent = note;
 
 		const bp = clamp(-bookSection.getBoundingClientRect().top / bookTravel(), 0, 1);
@@ -410,15 +511,59 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 
 	sequence.addEventListener("click", event => {
 		if (!(event.target instanceof Element)) return;
-		const askButton = event.target.closest<HTMLElement>("[data-sb-ask]");
-		if (askButton) {
+		const emailLink = event.target.closest<HTMLElement>("[data-sb-email]");
+		if (emailLink) {
 			event.preventDefault();
-			ask(askButton.dataset.sbAsk ?? askButton.textContent ?? "");
+			showEmailFallback(true);
+			return;
 		}
+		const jumpButton = event.target.closest<HTMLElement>("[data-sb-jump]");
+		if (jumpButton) {
+			event.preventDefault();
+			jumpToIndex(Number(jumpButton.dataset.sbJump));
+		}
+	});
+
+	// A tap/click completes the full reply for the current question instead of
+	// waiting for the scroll-driven word-by-word reveal to finish.
+	const completeReply = (index: number) => {
+		if (index < 0 || index >= messageEls.length) return;
+		const qaStart = SCRIPTED[index].role === "assistant" ? index - 1 : index;
+		const qaEnd = SCRIPTED[index].role === "user" ? index + 1 : index;
+		for (let i = qaStart; i <= qaEnd; i++) {
+			if (i >= 0 && i < messageEls.length) completed.add(i);
+		}
+		schedule();
+	};
+
+	document.addEventListener("click", event => {
+		if (reading || drawer?.classList.contains("is-open")) return;
+		if (!(event.target instanceof Element) || !pin.contains(event.target)) return;
+		if (
+			event.target.closest(
+				"button, a, input, textarea, select, label, .dock, .sb-drawer, .chapter-code, [contenteditable='true']",
+			)
+		) {
+			return;
+		}
+		const msg = event.target.closest<HTMLElement>(".sb-msg[data-index]");
+		if (msg) {
+			completeReply(Number(msg.dataset.index));
+			return;
+		}
+		const p = chatProgress();
+		let active = -1;
+		for (let i = 0; i < messageEls.length; i++) {
+			if (p >= startAt[i]) active = i;
+		}
+		if (active >= 0) completeReply(active);
 	});
 
 	diaryShortcut?.addEventListener("click", scrollToDiary);
 	cta.addEventListener("click", scrollToDiary);
+	document.getElementById("sb-chat-back")?.addEventListener("click", () => {
+		scrollToY(docTop(sequence), true);
+	});
 
 	const advanceConversation = () => {
 		const p = chatProgress();
@@ -427,28 +572,11 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		else scrollToChat(startAt[nextIndex] + REVEAL_SPAN + 0.004);
 	};
 
-	const submitComposer = () => {
-		const value = input.value.trim();
-		if (value) {
-			input.value = "";
-			ask(value);
-		} else {
-			advanceConversation();
-		}
-	};
-
+	// The composer is a read-only window into Vijay's side of the chat:
+	// visitors watch, jump to a topic, or use email for anything else.
 	composer.addEventListener("submit", event => {
 		event.preventDefault();
-		submitComposer();
-	});
-
-	input.addEventListener("keydown", event => {
-		if (event.key !== "Enter") return;
-		// CJK IMEs use Enter to confirm a composition; Safari also reports
-		// keyCode 229 on that final confirming keydown.
-		if (event.isComposing || event.keyCode === 229) return;
-		event.preventDefault();
-		submitComposer();
+		advanceConversation();
 	});
 
 	topicsButton?.addEventListener("click", () => {
@@ -460,13 +588,37 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		topicsButton.setAttribute("aria-expanded", String(!collapsed));
 	});
 
-	for (const el of [composer, topicsButton, diaryShortcut, ...sequence.querySelectorAll<HTMLElement>("[data-sb-scroll]")]) {
+	for (const el of [composer, topicsButton, diaryShortcut, document.getElementById("sb-chat-back"), ...sequence.querySelectorAll<HTMLElement>("[data-sb-scroll]")]) {
 		el?.addEventListener("keydown", event => {
 			if (event instanceof KeyboardEvent && event.key !== "Escape") {
 				event.stopPropagation();
 			}
 		});
 	}
+
+	/* Mobile side panel ---------------------------------------------------- */
+
+	const menuBtn = document.getElementById("sb-menu-btn");
+	const drawer = document.getElementById("sb-drawer");
+	const drawerBackdrop = document.getElementById("sb-drawer-backdrop");
+	const drawerClose = document.getElementById("sb-drawer-close");
+
+	const setMenuOpen = (open: boolean, restoreFocus = true) => {
+		if (!drawer || !menuBtn) return;
+		drawer.classList.toggle("is-open", open);
+		drawer.setAttribute("aria-hidden", String(!open));
+		menuBtn.setAttribute("aria-expanded", String(open));
+		menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+		if (open) drawerClose?.focus();
+		else if (restoreFocus) menuBtn.focus();
+	};
+
+	menuBtn?.addEventListener("click", () => setMenuOpen(!drawer?.classList.contains("is-open")));
+	drawerClose?.addEventListener("click", () => setMenuOpen(false));
+	drawerBackdrop?.addEventListener("click", () => setMenuOpen(false));
+	drawer?.querySelectorAll("a").forEach(link => {
+		link.addEventListener("click", () => setMenuOpen(false, false));
+	});
 
 	document.addEventListener("click", event => {
 		if (!(event.target instanceof Element)) return;
@@ -478,6 +630,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	window.addEventListener("socialbook:leave", leaveReader);
 
 	document.addEventListener("keydown", event => {
+		if (event.key === "Escape" && drawer?.classList.contains("is-open")) {
+			setMenuOpen(false);
+			return;
+		}
 		if (event.key !== "Escape" || !reading || document.fullscreenElement) return;
 		const target = event.target instanceof HTMLElement ? event.target : null;
 		if (target?.closest(".dock, .chapter-code, input, textarea, [contenteditable='true']")) return;
@@ -492,7 +648,23 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					event.stopImmediatePropagation();
 					return;
 				}
+				// Scrolling up on the book's first page returns to the chat.
+				if (event.deltaY < -8 && book.getProgress() <= 0.02) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					leaveReader();
+					return;
+				}
 				event.preventDefault();
+				return;
+			}
+			if (
+				drawer?.classList.contains("is-open") &&
+				event.target instanceof Node &&
+				drawer.contains(event.target)
+			) {
+				event.preventDefault();
+				event.stopImmediatePropagation();
 				return;
 			}
 			if (
@@ -505,16 +677,47 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					delta > 0
 						? chatScroll.scrollTop + chatScroll.clientHeight < chatScroll.scrollHeight - 1
 						: delta < 0 && chatScroll.scrollTop > 1;
+				// Let the browser handle wheel scrolling natively for smooth
+				// momentum; only stop other window-level handlers from stealing it.
 				if (canScroll) {
-					event.preventDefault();
 					event.stopImmediatePropagation();
-					chatScroll.scrollTop += delta;
 					return;
 				}
 			}
 			event.stopImmediatePropagation();
 		},
 		{ capture: true, passive: false },
+	);
+
+	// On touch devices, a swipe down or right from the book's cover returns
+	// to the chat (desktop uses wheel-up; both also have "Back to chat").
+	let touchOrigin: { x: number; y: number; inDock: boolean } | null = null;
+	window.addEventListener(
+		"touchstart",
+		event => {
+			if (!reading || event.touches.length !== 1) return;
+			const touch = event.touches[0];
+			touchOrigin = {
+				x: touch.clientX,
+				y: touch.clientY,
+				inDock: event.target instanceof Element && !!event.target.closest(".dock, .chapter-code"),
+			};
+		},
+		{ passive: true },
+	);
+	window.addEventListener(
+		"touchend",
+		event => {
+			if (!reading || !touchOrigin || touchOrigin.inDock) return;
+			const touch = event.changedTouches[0];
+			const dx = touch.clientX - touchOrigin.x;
+			const dy = touch.clientY - touchOrigin.y;
+			touchOrigin = null;
+			if (book.getProgress() <= 0.02 && (dy > 70 || dx > 100)) {
+				leaveReader();
+			}
+		},
+		{ passive: true },
 	);
 
 	window.addEventListener("scroll", schedule, { passive: true });

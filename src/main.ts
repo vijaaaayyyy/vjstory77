@@ -5,6 +5,7 @@ import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { startLoader } from "./loader";
 import { initSocialbook } from "./socialbook";
+import { contactHref } from "./socialbook-story";
 import { isReaderPath } from "./chapter-routes";
 
 declare global {
@@ -162,13 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				faceIndex: 3,
 				// simple spam crawler protection
 				// TODO: replace this placeholder with your own obfuscated email.
-				link: () =>
-					atob(
-						"=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb"
-							.split("")
-							.reverse()
-							.join(""),
-					),
+				link: contactHref,
 				top: 420 / pageHeight,
 				left: 68 / pageWidth,
 				width: 100 / pageWidth,

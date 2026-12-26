@@ -1,15 +1,74 @@
 export type ChatRole = "user" | "assistant";
 export type ChatMessage = { role: ChatRole; html: string };
 
+/** Shared obfuscated contact link (same source as the diary's E-Mail hotspot). */
+export const contactHref = () =>
+	atob(
+		"=02bj5SZsBXbhhXZAxWah1WZtIXdvlnOvRHbpFWb"
+			.split("")
+			.reverse()
+			.join(""),
+	);
+
+/** Plain text for placeholders / typewriter previews, safe outside the DOM. */
+export const plainText = (html: string) =>
+	html
+		.replace(/<[^>]*>/g, " ")
+		.replace(/&apos;/g, "'")
+		.replace(/&amp;/g, "&")
+		.replace(/&lt;/g, "<")
+		.replace(/&gt;/g, ">")
+		.replace(/&nbsp;/g, " ")
+		.replace(/\s+/g, " ")
+		.trim();
+
+const shot = (src: string, caption: string) =>
+	`<figure class="sb-shot"><img src="${src}" alt="" loading="lazy" decoding="async" /><figcaption>${caption}</figcaption></figure>`;
+
+const shots = (items: [string, string][]) =>
+	`<div class="sb-shots">${items.map(([src, caption]) => shot(src, caption)).join("")}</div>`;
+
+const SHOT_IMAGES: Record<string, string> = {
+	"A photo of me": "/img/landing/reader.webp",
+	BloodLink: "/img/pages/heart.png",
+	"BloodLink app": "/img/landing/heart.webp",
+	Seek: "/img/landing/magnifier.webp",
+	"Seek preview": "/img/landing/magnifier.webp",
+	"Cricket DRS": "/img/landing/toys.webp",
+	"Campus life": "/img/pages/abstract-people.webp",
+	"Diary cover": "/img/landing/cover.webp",
+	"Life moments": "/img/landing-blossoms.png",
+};
+
+/** Fills the chat's blank photo cards with real project images. */
+const withShots = (html: string) =>
+	html.replace(
+		/<figure class="sb-shot"><figcaption>([^<]+)<\/figcaption><\/figure>/g,
+		(_, caption: string) =>
+			shot(SHOT_IMAGES[caption] ?? "/img/landing/reader.webp", caption),
+	);
+
 /**
  * The scripted opening conversation. Keep answers to two or three short lines:
  * they are the quick tour of the diary, not the whole thing.
  */
-export const SCRIPTED: ChatMessage[] = [
-	{ role: "user", html: "Hey — who are you?" },
+const SCRIPTED_RAW: ChatMessage[] = [
+	{
+		role: "user",
+		html:
+			'<p>hey! <span class="sb-red">a</span>rt<span class="sb-red">i</span>ficial</p>' +
+			'<p>are u gonna cook me ?? and take my place</p>' +
+			'<p>hold my files and check it u chck??</p>',
+	},
 	{
 		role: "assistant",
-		html: '<p class="sb-lead">I&apos;m <mark>Vijay</mark> <i class="sb-star sb-star--blue" aria-hidden="true"></i> vj for short.</p><p>A <em>builder</em> from India studying at <span class="sb-underline">Amity University Bengaluru</span>. My focus is <span class="sb-circle">quantum</span> software engineering, mostly Python and C++, with a soft spot for web experiments like this one.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>A photo of me</figcaption></figure></div><p class="sb-tags"><span>Builder</span><span>Student</span><span>Dreamer</span></p>',
+		html:
+			'<p>nah, your files are safe with me <i class="sb-star sb-star--blue" aria-hidden="true"></i> not taking your place either. I&apos;m a <em>scripted</em> chat for <mark>Vijay&apos;s</mark> SocialBook — here&apos;s what I checked:</p>' +
+			shots([
+				["/img/landing/reader.webp", "Me"],
+				["/img/landing/cover.webp", "Diary cover"],
+				["/img/landing/contents.webp", "Contents"],
+			]),
 	},
 	{ role: "user", html: "What are you working on right now?" },
 	{
@@ -43,9 +102,14 @@ export const SCRIPTED: ChatMessage[] = [
 	},
 ];
 
+export const SCRIPTED: ChatMessage[] = SCRIPTED_RAW.map(message => ({
+	...message,
+	html: withShots(message.html),
+}));
+
 export type Topic = { id: string; keywords: string[]; answer: string };
 
-export const TOPICS: Topic[] = [
+const TOPICS_RAW: Topic[] = [
 	{
 		id: "who",
 		keywords: [
@@ -263,12 +327,17 @@ export const TOPICS: Topic[] = [
 		id: "greeting",
 		keywords: ["hi", "hello", "hey", "yo", "namaste", "hola", "good morning", "good evening", "good afternoon"],
 		answer:
-			'<p class="sb-lead"><em>Hey,</em> good to see you <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p>Ask me <mark>anything</mark> about my work, projects or studies, or scroll on and the chat takes over the screen.</p>',
+			'<p class="sb-lead"><em>Hey,</em> good to see you <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p>Scroll on to watch Vijay and the AI talk about his work, projects and studies.</p>',
 	},
 ];
 
+export const TOPICS: Topic[] = TOPICS_RAW.map(topic => ({
+	...topic,
+	answer: withShots(topic.answer),
+}));
+
 export const FALLBACK_ANSWER =
-	'<p class="sb-lead">Hmm, that one isn&apos;t <span class="sb-circle">here</span> yet.</p><p>Try &ldquo;who is Vijay&rdquo;, &ldquo;what have you built&rdquo;, &ldquo;what are you studying&rdquo;, or &ldquo;how do I reach you&rdquo;. The diary fills in the rest.</p>';
+	'<p class="sb-lead">That one isn&apos;t <span class="sb-circle">here</span> yet.</p><p>This chat only covers Vijay&apos;s story — for anything else, <a class="sb-email-link" data-sb-email>email Vijay directly</a>.</p>';
 
 export const QUICK_QUESTIONS = [
 	"Who is Vijay?",
