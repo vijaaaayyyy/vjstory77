@@ -79,14 +79,13 @@ body {
 	position: absolute;
 	inset: 0 0 auto 0;
 	z-index: 5;
-	display: flex;
-	align-items: center;
-	justify-content: flex-start;
-	gap: clamp(20px, 3vw, 40px);
+	display: grid;
+	justify-content: start;
+	justify-items: start;
+	gap: 18px;
 	min-height: 0;
 	height: auto;
 	padding: clamp(16px, 2.6vw, 26px) clamp(18px, 4vw, 44px);
-	place-items: center;
 	will-change: opacity;
 }
 
@@ -112,8 +111,9 @@ body {
 
 .story .sb-nav {
 	display: flex;
-	align-items: center;
-	gap: 24px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
 	max-width: none;
 	margin: 0;
 	padding: 0;
