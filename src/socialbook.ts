@@ -291,14 +291,14 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		// starts right under the top bar and takes the space instead.
 		const shortLandscape = compact && vh < 520;
 		if (!shortLandscape && hero.style.display) hero.style.display = "";
-		const cardW = Math.min(860, vw - (vw < 480 ? 24 : 32));
+		const cardW = Math.min(1100, vw - (vw < 480 ? 24 : 32));
 		const heroBottom = shortLandscape
 			? topbar.offsetTop + topbar.offsetHeight
 			: hero.offsetTop + hero.offsetHeight;
 		const cardGapTop = compact ? 10 : 14;
 		const cardGapBottom = Math.min(48, Math.max(compact ? 16 : 22, vh * 0.045));
 		const freeHeight = vh - heroBottom - cardGapTop - cardGapBottom;
-		const cardH = Math.min(500, Math.max(250, freeHeight));
+		const cardH = Math.min(660, Math.max(300, freeHeight));
 		const cardCenterY = Math.min(
 			vh - cardH / 2 - cardGapBottom,
 			heroBottom + cardGapTop + cardH / 2,
@@ -309,7 +309,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		frame.style.width = `${width.toFixed(1)}px`;
 		frame.style.height = `${height.toFixed(1)}px`;
 		frame.style.top = `${centerY.toFixed(1)}px`;
-		frame.style.borderRadius = `${(26 * (1 - e)).toFixed(1)}px`;
+		frame.style.borderRadius = `${(36 * (1 - e)).toFixed(1)}px`;
 
 		const state = e > 0.985 ? "full" : e > 0.05 ? "moving" : "card";
 		const wasFull = frame.dataset.state === "full";

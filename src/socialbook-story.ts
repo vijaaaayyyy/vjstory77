@@ -9,37 +9,37 @@ export const SCRIPTED: ChatMessage[] = [
 	{ role: "user", html: "Hey — who are you?" },
 	{
 		role: "assistant",
-		html: "<p>I&apos;m Vijay — vj for short — a builder from India studying at Amity University Bengaluru. My focus is quantum software engineering, mostly Python and C++, with a soft spot for web experiments like this one.</p>",
+		html: '<p class="sb-lead">I&apos;m <mark>Vijay</mark> <i class="sb-star sb-star--blue" aria-hidden="true"></i> vj for short.</p><p>A <em>builder</em> from India studying at <span class="sb-underline">Amity University Bengaluru</span>. My focus is <span class="sb-circle">quantum</span> software engineering, mostly Python and C++, with a soft spot for web experiments like this one.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>A photo of me</figcaption></figure></div><p class="sb-tags"><span>Builder</span><span>Student</span><span>Dreamer</span></p>',
 	},
 	{ role: "user", html: "What are you working on right now?" },
 	{
 		role: "assistant",
-		html: "<p>Most days split between university and my own builds: quantum computing fundamentals, data structures and algorithms, and whatever project has my attention. I&apos;d rather ship small things, learn from them, and keep going than wait for a perfect idea.</p>",
+		html: '<p class="sb-lead">University <i class="sb-star sb-star--orange" aria-hidden="true"></i> plus <em>my own builds.</em></p><p>Quantum computing <mark>fundamentals</mark>, data structures and algorithms, and whatever project has my attention. I&apos;d rather <span class="sb-underline">ship small things</span>, learn from them, and keep going than wait for a <span class="sb-circle">perfect</span> idea.</p>',
 	},
 	{ role: "user", html: "What have you built?" },
 	{
 		role: "assistant",
-		html: "<p>BloodLink and the BloodLink app for hyperlocal blood-donor matching, Seek at stack2set.me, a live Cricket DRS for box cricket, hackMATCH, and this SocialBook site. Each one started as a question I wanted to answer with code.</p>",
+		html: '<p class="sb-lead">Ideas I turned into <mark>real things</mark>.</p><p><strong>BloodLink</strong> and its app for hyperlocal blood-donor matching, <strong>Seek</strong> at stack2set.me, a live <strong>Cricket DRS</strong> for box cricket, <strong>hackMATCH</strong>, and this SocialBook site. Each one started as a <span class="sb-circle">question</span> I wanted to answer with <em>code.</em></p><div class="sb-shots"><figure class="sb-shot"><figcaption>BloodLink</figcaption></figure><figure class="sb-shot"><figcaption>Seek</figcaption></figure><figure class="sb-shot"><figcaption>Cricket DRS</figcaption></figure></div>',
 	},
 	{ role: "user", html: "What does your stack look like?" },
 	{
 		role: "assistant",
-		html: "<p>Python and C++ for problem solving and quantum work; TypeScript, JavaScript, HTML and CSS on the web. I build in the browser with Three.js, GSAP and Vite — the 3D book behind this chat is Three.js — and everything lives on GitHub.</p>",
+		html: '<p class="sb-lead">Python <i class="sb-star sb-star--green" aria-hidden="true"></i> C++ <i class="sb-star sb-star--orange" aria-hidden="true"></i> <em>the web.</em></p><p>Python and C++ for problem solving and quantum work; TypeScript, JavaScript, HTML and CSS on the web. I build with <mark>Three.js, GSAP and Vite</mark> and everything lives on GitHub.</p><p class="sb-tags"><span>Python</span><span>C++</span><span>TypeScript</span><span>Three.js</span></p>',
 	},
 	{ role: "user", html: "What's university like?" },
 	{
 		role: "assistant",
-		html: "<p>I&apos;m at Amity University Bengaluru. It&apos;s where the fundamentals come from — data structures, algorithms, software engineering — and BloodLink actually began there as a group project for a Software Configuration Management course.</p>",
+		html: '<p class="sb-lead">Where the <mark>fundamentals</mark> come from.</p><p>At Amity University Bengaluru: data structures, algorithms, software engineering. <em>BloodLink</em> actually began there as a <span class="sb-underline">group project</span> for a Software Configuration Management course.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Campus life</figcaption></figure></div>',
 	},
 	{ role: "user", html: "And the diary?" },
 	{
 		role: "assistant",
-		html: "<p>It&apos;s <em>Hope on Him — The Social Diary of a Young Man</em>: six chapters and 43 pages about my life, work, education and contact. It&apos;s the long version of this chat, and it opens just after the last message.</p>",
+		html: '<p class="sb-lead"><em>Hope on Him</em> <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p><em>The Social Diary of a Young Man</em>: <mark>six chapters</mark> and 43 pages about my life, work, education and contact. It&apos;s the long version of this chat, and it opens just after the last message.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Diary cover</figcaption></figure></div>',
 	},
 	{ role: "user", html: "Why a book instead of a normal portfolio?" },
 	{
 		role: "assistant",
-		html: "<p>A portfolio lists things; a diary keeps them in order — messy parts included. The chat is the quick tour, and the book is where the detail lives. Scroll a little more and it swings in.</p>",
+		html: '<p class="sb-lead">A portfolio lists things. A diary <span class="sb-circle">keeps</span> them.</p><p>In order, <span class="sb-underline">messy parts included</span>. The chat is the quick tour, and the book is where the <mark>detail</mark> lives. Scroll a little more and it swings in.</p>',
 	},
 ];
 
@@ -59,7 +59,7 @@ export const TOPICS: Topic[] = [
 			"who is this",
 		],
 		answer:
-			"<p>Vijay — friends call me vj — from India, studying at Amity University Bengaluru. I work on quantum software engineering with Python and C++, and I build small web experiments when an idea sticks. This site is my story told as a chat.</p>",
+			'<p class="sb-lead"><mark>Vijay</mark> <i class="sb-star sb-star--blue" aria-hidden="true"></i> friends call me vj.</p><p>From India, studying at Amity University Bengaluru. I work on <span class="sb-circle">quantum</span> software engineering with Python and C++, and I build small web experiments when an idea sticks. This site is <em>my story told as a chat.</em></p><div class="sb-shots"><figure class="sb-shot"><figcaption>A photo of me</figcaption></figure></div>',
 	},
 	{
 		id: "now",
@@ -76,7 +76,7 @@ export const TOPICS: Topic[] = [
 			"busy",
 		],
 		answer:
-			"<p>Right now it&apos;s university plus building: quantum computing fundamentals, Python and C++, data structures and algorithms, and shipping side projects end to end. I learn best by making things and then figuring out what I got wrong.</p>",
+			'<p class="sb-lead">University <i class="sb-star sb-star--orange" aria-hidden="true"></i> plus <em>building.</em></p><p>Quantum computing <mark>fundamentals</mark>, Python and C++, data structures and algorithms, and shipping side projects end to end. I learn best by <span class="sb-underline">making things</span> and then figuring out what I got wrong.</p>',
 	},
 	{
 		id: "built",
@@ -94,37 +94,37 @@ export const TOPICS: Topic[] = [
 			"shipped",
 		],
 		answer:
-			"<p>Recent builds: <strong>BloodLink</strong> and the BloodLink app for hyperlocal blood-donor matching, <strong>Seek</strong> at stack2set.me, a live <strong>Cricket DRS</strong> for box cricket, <strong>hackMATCH</strong>, and this SocialBook site. Ask me about any one of them and I&apos;ll go a level deeper.</p>",
+			'<p class="sb-lead">Recent <mark>builds</mark> <i class="sb-star sb-star--green" aria-hidden="true"></i></p><p><strong>BloodLink</strong> and the BloodLink app for hyperlocal blood-donor matching, <strong>Seek</strong> at stack2set.me, a live <strong>Cricket DRS</strong> for box cricket, <strong>hackMATCH</strong>, and this SocialBook site. <em>Ask me about any one of them</em> and I&apos;ll go a level deeper.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>BloodLink</figcaption></figure><figure class="sb-shot"><figcaption>Seek</figcaption></figure><figure class="sb-shot"><figcaption>Cricket DRS</figcaption></figure></div>',
 	},
 	{
 		id: "bloodlink",
 		keywords: ["bloodlink", "blood link", "blood donor", "donor", "blood donation", "scm course"],
 		answer:
-			"<p><strong>BloodLink</strong> is a hyperlocal blood-donor matching platform — it connects people who need blood with nearby donors instead of broadcasting a message and hoping. It started as a group project for my Software Configuration Management course at Amity University Bengaluru, and the app version adds a clean dark and light mode.</p>",
+			'<p class="sb-lead"><em>BloodLink:</em> donors who are <mark>nearby</mark>.</p><p>A hyperlocal blood-donor matching platform that connects people who need blood with donors close by <span class="sb-underline">instead of broadcasting and hoping</span>. It started as a group project for my Software Configuration Management course, and the app version adds a clean dark and light mode.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>BloodLink app</figcaption></figure></div>',
 	},
 	{
 		id: "seek",
 		keywords: ["seek", "stack2set", "stack 2 set"],
 		answer:
-			"<p><strong>Seek</strong> lives at stack2set.me — a product I&apos;ve been building and iterating on across TypeScript, JavaScript and Python. It&apos;s the project where I get to practise product thinking, not just code.</p>",
+			'<p class="sb-lead"><em>Seek</em> <i class="sb-star sb-star--blue" aria-hidden="true"></i> at <mark>stack2set.me</mark></p><p>A product I&apos;ve been building and iterating on across TypeScript, JavaScript and Python. It&apos;s where I practise <span class="sb-circle">product</span> thinking, not just code.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Seek preview</figcaption></figure></div>',
 	},
 	{
 		id: "cricket",
 		keywords: ["cricket", "drs", "umpire", "review system", "box cricket"],
 		answer:
-			"<p><strong>Cricket DRS</strong> is a live Decision Review System for local and box cricket — third umpire style reviews for games that never get a broadcast crew. It&apos;s a small HTML build and one of my favourite weekend ideas.</p>",
+			'<p class="sb-lead"><em>Cricket DRS:</em> <mark>third umpire</mark> for everyone.</p><p>A live Decision Review System for local and box cricket, for games that <span class="sb-underline">never get a broadcast crew</span>. It&apos;s a small HTML build and one of my favourite weekend ideas.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Cricket DRS</figcaption></figure></div>',
 	},
 	{
 		id: "hackmatch",
 		keywords: ["hackmatch", "hack match", "hackathon"],
 		answer:
-			"<p><strong>hackMATCH</strong> is a TypeScript build aimed at connecting people around hackathons — finding the right teammates and ideas. It&apos;s early, but it&apos;s the kind of tool I wanted for myself.</p>",
+			'<p class="sb-lead"><em>hackMATCH:</em> find your <mark>team</mark> <i class="sb-star sb-star--orange" aria-hidden="true"></i></p><p>A TypeScript build for connecting people around hackathons, with the right teammates and ideas. It&apos;s early, but it&apos;s the kind of tool I <span class="sb-circle">wanted</span> for myself.</p>',
 	},
 	{
 		id: "socialbook",
 		keywords: ["socialbook", "this website", "this site", "vjstory", "vj story", "this chat"],
 		answer:
-			"<p>SocialBook is this site: my portfolio told as a conversation that opens into a 3D diary built with Three.js, GSAP, TypeScript and Vite. The chat covers the essentials; scroll to the end and the book swings in for the full story.</p>",
+			'<p class="sb-lead">This site <i class="sb-star sb-star--green" aria-hidden="true"></i> is my <em>portfolio.</em></p><p>Told as a conversation that opens into a <mark>3D diary</mark> built with Three.js, GSAP, TypeScript and Vite. The chat covers the essentials; scroll to the end and the book swings in for the <span class="sb-underline">full story</span>.</p>',
 	},
 	{
 		id: "skills",
@@ -141,19 +141,19 @@ export const TOPICS: Topic[] = [
 			"what language",
 		],
 		answer:
-			"<p>Python and C++ for quantum work and problem solving; TypeScript, JavaScript, HTML and CSS for the web. On the front end I use Three.js, GSAP and Vite, and I keep everything versioned on GitHub. My interests also cover data structures, algorithms and emerging tech.</p>",
+			'<p class="sb-lead">My <mark>toolbox</mark> <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p>Python and C++ for quantum work and problem solving; TypeScript, JavaScript, HTML and CSS for the web. On the front end I use <em>Three.js, GSAP and Vite,</em> and I keep everything versioned on GitHub. My interests also cover data structures, algorithms and emerging tech.</p><p class="sb-tags"><span>Python</span><span>C++</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span></p>',
 	},
 	{
 		id: "python",
 		keywords: ["python", "c++", "cpp", "coding", "programming", "programmer", "developer", "engineer"],
 		answer:
-			"<p>Python is home for quick experiments and quantum tooling; C++ is where I go for performance and understanding how things work underneath. Most days I&apos;m in one of the two, usually with a data-structures problem on the side.</p>",
+			'<p class="sb-lead">Python to <span class="sb-circle">explore</span>, C++ to <em>understand.</em></p><p>Python is home for quick experiments and quantum tooling; C++ is where I go for <mark>performance</mark> and understanding how things work underneath.</p>',
 	},
 	{
 		id: "quantum",
 		keywords: ["quantum", "qubit", "qubits", "qiskit", "quantum computing", "quantum software"],
 		answer:
-			"<p>Quantum software engineering is my main focus: qubits, circuits and the maths underneath, explored with Python. I&apos;m early in that journey, so I build small experiments and write down what I learn instead of making big claims. The diary&apos;s About Me chapter goes into how I got started.</p>",
+			'<p class="sb-lead"><mark>Quantum</mark> is my main focus <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p>Qubits, circuits and the maths underneath, explored with Python. I&apos;m <span class="sb-underline">early in that journey</span>, so I build small experiments and write down what I learn instead of making big claims. The diary&apos;s <em>About Me</em> chapter goes into how I got started.</p>',
 	},
 	{
 		id: "study",
@@ -173,7 +173,7 @@ export const TOPICS: Topic[] = [
 			"school",
 		],
 		answer:
-			"<p>I&apos;m a student at Amity University Bengaluru. Coursework gives me the fundamentals — data structures, algorithms, software engineering — and BloodLink grew out of a Software Configuration Management group project there. Education and experience details live in the diary&apos;s Edu &amp; Exp chapter.</p>",
+			'<p class="sb-lead">A student at <mark>Amity Bengaluru</mark>.</p><p>Coursework gives me the fundamentals: data structures, algorithms, software engineering. <em>BloodLink</em> grew out of a <span class="sb-underline">group project</span> there. More lives in the diary&apos;s Edu &amp; Exp chapter.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Campus life</figcaption></figure></div>',
 	},
 	{
 		id: "contact",
@@ -194,7 +194,7 @@ export const TOPICS: Topic[] = [
 			"follow",
 		],
 		answer:
-			"<p>The easiest places are GitHub — <strong>github.com/vijaaaayyyy</strong> — and X, where I&apos;m <strong>@vijayyyyy_7</strong>. Email and LinkedIn aren&apos;t printed in the chat yet; the Contact chapter of the diary has the links as they go live. For a project or a quantum question, GitHub issues or a DM both work.</p>",
+			'<p class="sb-lead">Say <em>hello</em> <i class="sb-star sb-star--orange" aria-hidden="true"></i></p><p>GitHub: <mark>github.com/vijaaaayyyy</mark><br />X: <mark>@vijayyyyy_7</mark></p><p>Email and LinkedIn aren&apos;t printed in the chat yet; the Contact chapter of the diary has the links as they go live. For a project or a quantum question, GitHub issues or a DM both work.</p>',
 	},
 	{
 		id: "diary",
@@ -210,7 +210,7 @@ export const TOPICS: Topic[] = [
 			"open the book",
 		],
 		answer:
-			"<p>The diary is <em>Hope on Him — The Social Diary of a Young Man</em>: six chapters — About Me, Life, Portfolio, Social Media, Edu &amp; Exp and Contact — across 43 turnable pages. Scroll to the end of this chat and it swings in, or tap <strong>Open the diary</strong> in the top bar. From inside the book, use <strong>Back to chat</strong> to return here.</p>",
+			'<p class="sb-lead"><em>Hope on Him</em> <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p><em>The Social Diary of a Young Man</em>: <mark>six chapters</mark> (About Me, Life, Portfolio, Social Media, Edu &amp; Exp and Contact) across 43 turnable pages. Scroll to the end of this chat and it swings in, or tap <strong>Open the diary</strong> in the top bar. From inside the book, use <strong>Back to chat</strong> to return here.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Diary cover</figcaption></figure></div>',
 	},
 	{
 		id: "location",
@@ -227,7 +227,7 @@ export const TOPICS: Topic[] = [
 			"bangalore",
 		],
 		answer:
-			"<p>I&apos;m based in India, and university takes me to Bengaluru. The Life chapter of the diary covers home and the places in between.</p>",
+			'<p class="sb-lead">Based in <mark>India</mark> <i class="sb-star sb-star--green" aria-hidden="true"></i></p><p>University takes me to <span class="sb-circle">Bengaluru</span>. The Life chapter of the diary covers home and the places in between.</p>',
 	},
 	{
 		id: "life",
@@ -245,30 +245,30 @@ export const TOPICS: Topic[] = [
 			"books you read",
 		],
 		answer:
-			"<p>Outside code it&apos;s the ordinary things — friends, family, cricket, and whatever I&apos;m curious about that week. The Life chapter is the honest version, written as a diary instead of a bio.</p>",
+			'<p class="sb-lead">Outside code, <em>ordinary things.</em></p><p>Friends, family, <mark>cricket</mark>, and whatever I&apos;m <span class="sb-circle">curious</span> about that week. The Life chapter is the honest version, written as a diary instead of a bio.</p><div class="sb-shots"><figure class="sb-shot"><figcaption>Life moments</figcaption></figure></div>',
 	},
 	{
 		id: "philosophy",
 		keywords: ["philosophy", "motto", "why do you build", "your quote", "believe in", "principle", "advice"],
 		answer:
-			"<p>Learn continuously. Build creatively. Stay curious.</p><p>That&apos;s the short version: I treat every project as a chapter, and the point is to keep writing rather than to arrive.</p>",
+			'<p class="sb-lead">Learn <mark>continuously</mark>.<br />Build <em>creatively.</em><br />Stay <span class="sb-circle">curious</span>.</p><p>That&apos;s the short version: I treat every project as a chapter, and the point is to keep writing rather than to arrive.</p>',
 	},
 	{
 		id: "thanks",
 		keywords: ["thanks", "thank you", "thank u", "thx", "appreciate", "nice", "cool", "awesome", "great", "love it"],
 		answer:
-			"<p>Glad you liked it. GitHub is the best place to find me — and the diary is only one scroll away if you want the longer story.</p>",
+			'<p class="sb-lead"><em>Glad you liked it</em> <i class="sb-star sb-star--orange" aria-hidden="true"></i></p><p>GitHub is the best place to find me, and the diary is <span class="sb-underline">only one scroll away</span> if you want the longer story.</p>',
 	},
 	{
 		id: "greeting",
 		keywords: ["hi", "hello", "hey", "yo", "namaste", "hola", "good morning", "good evening", "good afternoon"],
 		answer:
-			"<p>Hey — good to see you. Ask me anything about my work, projects or studies, or scroll on and the chat takes over the screen.</p>",
+			'<p class="sb-lead"><em>Hey,</em> good to see you <i class="sb-star sb-star--blue" aria-hidden="true"></i></p><p>Ask me <mark>anything</mark> about my work, projects or studies, or scroll on and the chat takes over the screen.</p>',
 	},
 ];
 
 export const FALLBACK_ANSWER =
-	"<p>I only know what&apos;s on the site so far — try &ldquo;who is Vijay&rdquo;, &ldquo;what have you built&rdquo;, &ldquo;what are you studying&rdquo;, or &ldquo;how do I reach you&rdquo;. The diary fills in the rest.</p>";
+	'<p class="sb-lead">Hmm, that one isn&apos;t <span class="sb-circle">here</span> yet.</p><p>Try &ldquo;who is Vijay&rdquo;, &ldquo;what have you built&rdquo;, &ldquo;what are you studying&rdquo;, or &ldquo;how do I reach you&rdquo;. The diary fills in the rest.</p>';
 
 export const QUICK_QUESTIONS = [
 	"Who is Vijay?",
