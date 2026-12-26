@@ -682,6 +682,8 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const drawer = document.getElementById("sb-drawer");
 	const drawerBackdrop = document.getElementById("sb-drawer-backdrop");
 	const drawerClose = document.getElementById("sb-drawer-close");
+	const drawerEmail = document.getElementById("sb-drawer-email");
+	drawerEmail?.setAttribute("href", contactHref());
 
 	const setMenuOpen = (open: boolean, restoreFocus = true) => {
 		if (!drawer || !menuBtn) return;

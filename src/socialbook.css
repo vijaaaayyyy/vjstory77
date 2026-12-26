@@ -208,16 +208,17 @@ body {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	left: 0;
+	right: 0;
+	left: auto;
 	display: flex;
 	flex-direction: column;
-	width: min(80vw, 300px);
-	padding: max(18px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+	width: min(84vw, 320px);
+	padding: max(18px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
 	box-sizing: border-box;
 	background: var(--sb-surface);
-	border-right: 1px solid var(--sb-line);
-	box-shadow: 12px 0 40px -20px rgba(28, 28, 34, 0.35);
-	transform: translateX(-100%);
+	border-left: 1px solid var(--sb-line);
+	box-shadow: -12px 0 40px -20px rgba(28, 28, 34, 0.35);
+	transform: translateX(100%);
 	transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -227,15 +228,17 @@ body {
 
 .sb-drawer-head {
 	display: flex;
+	flex-direction: row-reverse;
 	align-items: center;
 	justify-content: space-between;
-	padding-bottom: 14px;
+	gap: 12px;
+	padding-bottom: 12px;
 	border-bottom: 1px solid var(--sb-line);
 }
 
 .sb-drawer-title {
-	font: 700 13px/1 var(--sb-sans);
-	letter-spacing: 0.12em;
+	font: 700 12px/1 var(--sb-mono);
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--sb-muted);
 }
@@ -246,7 +249,7 @@ body {
 	width: 34px;
 	height: 34px;
 	padding: 0;
-	border: 0;
+	border: 1px solid var(--sb-line);
 	border-radius: 10px;
 	background: transparent;
 	color: var(--sb-ink);
@@ -265,23 +268,82 @@ body {
 .sb-drawer-nav {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	padding-top: 14px;
+	align-items: flex-end;
+	gap: 16px;
+	padding-top: 18px;
+	text-align: right;
 }
 
 .sb-drawer-nav a {
-	padding: 12px 10px;
-	border-radius: 12px;
-	font: 700 clamp(22px, 6vw, 28px)/1.2 var(--sb-display);
+	display: flex;
+	align-items: baseline;
+	justify-content: flex-end;
+	gap: 10px;
+	width: 100%;
+	padding: 6px 2px;
+	font: italic 400 clamp(25px, 7vw, 32px)/1.15 "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
 	text-transform: capitalize;
 	color: var(--sb-ink);
 	text-decoration: none;
-	transition: background-color 0.2s ease, color 0.2s ease;
+	transition: color 0.2s ease, padding-right 0.2s ease;
+}
+
+.sb-drawer-nav a::after {
+	content: "↗";
+	font: 500 13px/1 var(--sb-mono);
+	color: var(--sb-accent);
+	opacity: 0.75;
 }
 
 .sb-drawer-nav a:hover,
 .sb-drawer-nav a:focus-visible {
+	color: var(--sb-accent);
+	padding-right: 6px;
+}
+
+/* Contact links pinned to the bottom of the right-side menu. */
+.sb-drawer-foot {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+	margin-top: auto;
+	padding-top: 18px;
+	border-top: 1px solid var(--sb-line);
+	text-align: right;
+}
+
+.sb-drawer-foot-title {
+	font: 700 11px/1 var(--sb-mono);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--sb-muted);
+}
+
+.sb-drawer-contact {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.sb-drawer-contact a {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 12px;
+	border: 1px solid var(--sb-line);
+	border-radius: 999px;
 	background: var(--sb-bubble);
+	font: 600 12.5px/1 var(--sb-sans);
+	color: var(--sb-ink);
+	text-decoration: none;
+	transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.sb-drawer-contact a:hover,
+.sb-drawer-contact a:focus-visible {
+	border-color: var(--sb-accent);
+	background: var(--sb-surface);
 	color: var(--sb-accent);
 }
 
@@ -1935,21 +1997,28 @@ body.reading .sb-book-caption {
 	position: relative;
 }
 
-/* Scale the decorative reader image down on phones so it never overflows
-   the chat frame or covers the top bar. */
+/* On phones the tall reader image sits at the bottom-right of the chat card,
+   behind the welcome text, so it never covers the header or the headline. */
 @media (max-width: 720px) {
+	.sb-frame .sb-title-wrap {
+		position: static;
+	}
+
 	.story .sb-sitter {
-		width: clamp(72px, 22vw, 108px);
-		left: calc(50% + clamp(28px, 9vw, 52px));
-		top: -88px;
+		z-index: -1;
+		left: auto;
+		right: clamp(4px, 2vw, 14px);
+		top: auto;
+		bottom: -6px;
+		width: clamp(58px, 18vw, 82px);
 	}
 }
 
 @media (max-width: 720px) and (max-height: 640px) {
 	.story .sb-sitter {
-		width: clamp(56px, 16vw, 76px);
-		left: calc(50% + clamp(20px, 6vw, 34px));
-		top: -56px;
+		width: clamp(48px, 15vw, 66px);
+		right: 6px;
+		bottom: -4px;
 	}
 }
 .sb-name {
