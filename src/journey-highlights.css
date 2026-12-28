@@ -17,12 +17,124 @@
 	text-underline-offset: 3px;
 }
 
-#clubs:has(.journey-card[aria-expanded="false"] + .journey-highlights)::before {
+/* Continuous reply threads with a curved connector at each heading. */
+#journey {
+	--thread: #948878;
+	--turn: clamp(21px, 5vw, 30px);
+}
+
+#journey .journey-list > li:not(:last-child)::before,
+#journey #clubs::before {
 	content: "";
 	position: absolute;
 	left: var(--rail);
-	top: 42px;
-	bottom: 10px;
-	width: 2px;
-	background: var(--thread, #716453);
+	top: 58px;
+	bottom: -18px;
+	width: 1px;
+	background: var(--thread);
+}
+
+#journey #clubs::before { bottom: 10px; }
+#journey #clubs:has([aria-expanded="true"])::before { bottom: 0; }
+#journey .journey-branches li::after { display: none; }
+
+#journey .journey-branches li::before {
+	top: -9px;
+	height: 28px;
+	width: var(--turn);
+	border: solid var(--thread);
+	border-width: 0 0 1px 1px;
+	border-bottom-left-radius: var(--turn) 22px;
+}
+
+#journey .journey-branches > li {
+	padding-left: calc(var(--turn) + 9px);
+}
+
+#journey #clubs .journey-branches li:last-child::before {
+	top: 0;
+	height: 19px;
+}
+
+#journey .wallet-thread {
+	--turn: clamp(15px, 4vw, 22px);
+	margin: 6px 0 0 5px;
+}
+
+#journey .wallet-thread > li {
+	padding: 22px 0 0 calc(var(--turn) + 8px);
+}
+
+#journey .wallet-thread > li::before {
+	top: 0;
+	height: 35px;
+	border-bottom-left-radius: var(--turn) 17px;
+}
+
+/* A separate reading surface within the cream landing page. */
+#journey {
+	--sb-paper: #0a192f;
+	--sb-surface: #112240;
+	--sb-line: #38506b;
+	--sb-ink: #e6f1ff;
+	--sb-muted: #a8b8d4;
+	--thread: #54728a;
+	--mint: #64ffda;
+	--sb-sans: "NTR", system-ui, sans-serif;
+	--sb-display: var(--sb-sans);
+	box-sizing: border-box;
+	width: 100%;
+	padding: clamp(64px, 7vw, 100px) max(clamp(20px, 6vw, 68px), (100% - 720px) / 2);
+	background: var(--sb-paper);
+	color: var(--sb-ink);
+	border: 1px solid var(--sb-line);
+	border-radius: clamp(32px, 5vw, 80px);
+}
+
+#journey #journey-title {
+	color: var(--sb-ink);
+	font: 700 clamp(29px, 5vw, 46px)/1.25 "Libre Baskerville", Georgia, serif;
+	letter-spacing: -.04em;
+}
+#journey-title::after { content: "."; color: var(--mint); }
+#journey .journey-card { border-radius: 14px; }
+#journey .journey-card svg,
+#journey .journey-toggle-label,
+#journey .journey-branches a { color: var(--mint); }
+#journey .journey-card::after { color: var(--mint); font: 400 21px/28px system-ui; }
+#journey .journey-card:is(:hover, :focus-visible, [aria-expanded="true"])::after,
+#journey .journey-next { background: var(--mint); color: var(--sb-paper); }
+#journey .journey-next { font: 400 21px/1.2 var(--sb-sans); padding: 13px 24px; }
+#journey .journey-copy { font: 400 18px/1.24 var(--sb-sans); }
+#journey .journey-copy strong { font: 400 clamp(26px, 4vw, 32px)/1.12 var(--sb-sans); }
+#journey .journey-branches strong { color: var(--sb-ink); font: 400 24px/1.15 var(--sb-sans); }
+#journey .journey-summary,
+#journey .journey-branches li {
+	color: #ccd6f6;
+	font: 400 20px/1.35 var(--sb-sans);
+	overflow-wrap: anywhere;
+}
+#journey .journey-toggle-label { font-weight: 400; text-underline-offset: 4px; }
+#journey :is(button, a):focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (max-width: 480px) {
+	#journey { --rail: 16px; --turn: 17px; }
+	#journey .journey-card { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+	#journey .journey-card svg { width: 32px; height: 32px; padding: 6px; border-radius: 11px; }
+	#journey .journey-list > li:not(:last-child)::before,
+	#journey #clubs::before { top: 49px; }
+	#journey .journey-card::after { width: 24px; line-height: 24px; font-size: 18px; }
+}
+
+#journey .journey-key {
+	color: #ffcf88;
+	background: transparent;
+}
+@media (min-width: 1201px) {
+	#landing:has(.sb-nav [aria-current]:is([data-section="journey"], [data-section="projects"])) .sb-topbar :is(.sb-brand, .sb-nav a[aria-current], .sb-nav a:hover) {
+		color: #64ffda;
+		text-shadow: 0 1px 3px #0a192f;
+	}
+	#landing:has(.sb-nav [data-section="diary-footer"][aria-current]) .sb-nav a:not([aria-current]):not(:hover) {
+		color: #716583;
+	}
 }

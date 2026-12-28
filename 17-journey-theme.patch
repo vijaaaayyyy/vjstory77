@@ -1,0 +1,74 @@
+diff --git a/index.html b/index.html
+index 7f85226..d196e47 100644
+--- a/index.html
++++ b/index.html
+@@ -3,6 +3,7 @@
+ 	<head>
+ 		<meta charset="UTF-8" />
+ 		<title>Vijay</title>
++		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=NTR&amp;family=Libre+Baskerville:wght@700&amp;display=swap" />
+ 		<meta
+ 			name="viewport"
+ 			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+diff --git a/src/journey-highlights.css b/src/journey-highlights.css
+index b2c8e66..8a71b7d 100644
+--- a/src/journey-highlights.css
++++ b/src/journey-highlights.css
+@@ -70,3 +70,57 @@
+ 	height: 35px;
+ 	border-bottom-left-radius: var(--turn) 17px;
+ }
++
++/* A separate reading surface within the cream landing page. */
++#journey {
++	--sb-paper: #0a192f;
++	--sb-surface: #112240;
++	--sb-line: #38506b;
++	--sb-ink: #e6f1ff;
++	--sb-muted: #a8b8d4;
++	--thread: #54728a;
++	--mint: #64ffda;
++	--sb-sans: "NTR", system-ui, sans-serif;
++	--sb-display: var(--sb-sans);
++	box-sizing: border-box;
++	width: min(824px, calc(100% - 24px));
++	padding: clamp(28px, 6vw, 62px) clamp(16px, 6vw, 68px);
++	background: var(--sb-paper);
++	color: var(--sb-ink);
++	border: 1px solid var(--sb-line);
++	border-radius: clamp(24px, 4vw, 42px);
++}
++
++#journey #journey-title {
++	color: var(--sb-ink);
++	font: 700 clamp(29px, 5vw, 46px)/1.25 "Libre Baskerville", Georgia, serif;
++	letter-spacing: -.04em;
++}
++#journey-title::after { content: "."; color: var(--mint); }
++#journey .journey-card { border-radius: 14px; }
++#journey .journey-card svg,
++#journey .journey-toggle-label,
++#journey .journey-branches a { color: var(--mint); }
++#journey .journey-card::after { color: var(--mint); font: 400 21px/28px system-ui; }
++#journey .journey-card:is(:hover, :focus-visible, [aria-expanded="true"])::after,
++#journey .journey-next { background: var(--mint); color: var(--sb-paper); }
++#journey .journey-next { font: 400 21px/1.2 var(--sb-sans); padding: 13px 24px; }
++#journey .journey-copy { font: 400 18px/1.24 var(--sb-sans); }
++#journey .journey-copy strong { font: 400 clamp(26px, 4vw, 32px)/1.12 var(--sb-sans); }
++#journey .journey-branches strong { color: var(--sb-ink); font: 400 24px/1.15 var(--sb-sans); }
++#journey .journey-summary,
++#journey .journey-branches li {
++	color: #ccd6f6;
++	font: 400 20px/1.35 var(--sb-sans);
++	overflow-wrap: anywhere;
++}
++#journey .journey-toggle-label { font-weight: 400; text-underline-offset: 4px; }
++#journey :is(button, a):focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
++@media (max-width: 480px) {
++	#journey { --rail: 16px; --turn: 17px; }
++	#journey .journey-card { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
++	#journey .journey-card svg { width: 32px; height: 32px; padding: 6px; border-radius: 11px; }
++	#journey .journey-list > li:not(:last-child)::before,
++	#journey #clubs::before { top: 49px; }
++	#journey .journey-card::after { width: 24px; line-height: 24px; font-size: 18px; }
++}

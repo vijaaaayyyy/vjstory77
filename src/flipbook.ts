@@ -1047,6 +1047,10 @@ export default class Flipbook {
 		}
 	}
 
+	public isAtBackCover(): boolean {
+		return this.pages.length > 0 && this.getProgress() >= this.pages.length - 0.001;
+	}
+
 	public getProgress(): number {
 		return this.progress.getValue();
 	}

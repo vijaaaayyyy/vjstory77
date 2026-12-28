@@ -1,0 +1,86 @@
+diff --git a/src/diary-footer.css b/src/diary-footer.css
+index 4045884..1ad6dc3 100644
+--- a/src/diary-footer.css
++++ b/src/diary-footer.css
+@@ -7,7 +7,9 @@ body.reading #diary-footer { display: none; }
+ 	box-sizing: border-box;
+ 	padding: max(85px, calc(env(safe-area-inset-top) + 64px)) 6vw 48px;
+ 	color: #191714;
+-	background: #eeeae2;
++	width: 100%;
++	background: #e4daf6;
++	border-radius: clamp(32px, 5vw,0px,0px);
+ 	font: 18px/1.35 var(--sb-sans);
+ }
+ .end-spread {
+diff --git a/src/journey-highlights.css b/src/journey-highlights.css
+index 8a71b7d..6dcf32d 100644
+--- a/src/journey-highlights.css
++++ b/src/journey-highlights.css
+@@ -83,12 +83,12 @@
+ 	--sb-sans: "NTR", system-ui, sans-serif;
+ 	--sb-display: var(--sb-sans);
+ 	box-sizing: border-box;
+-	width: min(824px, calc(100% - 24px));
+-	padding: clamp(28px, 6vw, 62px) clamp(16px, 6vw, 68px);
++	width: 100%;
++	padding: clamp(64px, 7vw, 100px) max(clamp(20px, 6vw, 68px), (100% - 720px) / 2);
+ 	background: var(--sb-paper);
+ 	color: var(--sb-ink);
+ 	border: 1px solid var(--sb-line);
+-	border-radius: clamp(24px, 4vw, 42px);
++	border-radius: clamp(32px, 5vw, 80px);
+ }
+ 
+ #journey #journey-title {
+@@ -124,3 +124,17 @@
+ 	#journey #clubs::before { top: 49px; }
+ 	#journey .journey-card::after { width: 24px; line-height: 24px; font-size: 18px; }
+ }
++
++#journey .journey-key {
++	color: #ffcf88;
++	background: transparent;
++}
++@media (min-width: 1201px) {
++	#landing:has(.sb-nav [aria-current]:is([data-section="journey"], [data-section="projects"])) .sb-topbar :is(.sb-brand, .sb-nav a[aria-current], .sb-nav a:hover) {
++		color: #64ffda;
++		text-shadow: 0 1px 3px #0a192f;
++	}
++	#landing:has(.sb-nav [data-section="diary-footer"][aria-current]) .sb-nav a:not([aria-current]):not(:hover) {
++		color: #716583;
++	}
++}
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index b62af8a..d1d322a 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -232,6 +232,28 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		});
+ 	});
+ 
++	// Apply the same emphasis in the short preview and expanded entries.
++	const keyFacts = /(8\.71 CGPA|96%|95%|WalletX|Turf DRS|120 (?:DSA )?problems|science fair prize|Qiskit)/gi;
++	const walker = document.createTreeWalker(journey, NodeFilter.SHOW_TEXT);
++	const facts: Text[] = [];
++	while (walker.nextNode()) {
++		const node = walker.currentNode as Text;
++		if (node.parentElement?.closest(".journey-branches") && !node.parentElement.closest("a")) {
++			facts.push(node);
++		}
++	}
++	for (const node of facts) {
++		const parts = node.data.split(keyFacts);
++		if (parts.length === 1) continue;
++		node.replaceWith(...parts.map((part, index) => {
++			if (index % 2 === 0) return part;
++			const emphasis = document.createElement("span");
++			emphasis.className = "journey-key";
++			emphasis.textContent = part;
++			return emphasis;
++		}));
++	}
++
+ 	/* Mobile side panel ---------------------------------------------------- */
+ 
+ 	const menuBtn = document.getElementById("sb-menu-btn");

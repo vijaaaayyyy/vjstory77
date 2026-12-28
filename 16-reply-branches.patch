@@ -1,0 +1,66 @@
+diff --git a/src/journey-highlights.css b/src/journey-highlights.css
+index 2b7f975..b2c8e66 100644
+--- a/src/journey-highlights.css
++++ b/src/journey-highlights.css
+@@ -17,12 +17,56 @@
+ 	text-underline-offset: 3px;
+ }
+ 
+-#clubs:has(.journey-card[aria-expanded="false"] + .journey-highlights)::before {
++/* Continuous reply threads with a curved connector at each heading. */
++#journey {
++	--thread: #948878;
++	--turn: clamp(21px, 5vw, 30px);
++}
++
++#journey .journey-list > li:not(:last-child)::before,
++#journey #clubs::before {
+ 	content: "";
+ 	position: absolute;
+ 	left: var(--rail);
+-	top: 42px;
+-	bottom: 10px;
+-	width: 2px;
+-	background: var(--thread, #716453);
++	top: 58px;
++	bottom: -18px;
++	width: 1px;
++	background: var(--thread);
++}
++
++#journey #clubs::before { bottom: 10px; }
++#journey #clubs:has([aria-expanded="true"])::before { bottom: 0; }
++#journey .journey-branches li::after { display: none; }
++
++#journey .journey-branches li::before {
++	top: -9px;
++	height: 28px;
++	width: var(--turn);
++	border: solid var(--thread);
++	border-width: 0 0 1px 1px;
++	border-bottom-left-radius: var(--turn) 22px;
++}
++
++#journey .journey-branches > li {
++	padding-left: calc(var(--turn) + 9px);
++}
++
++#journey #clubs .journey-branches li:last-child::before {
++	top: 0;
++	height: 19px;
++}
++
++#journey .wallet-thread {
++	--turn: clamp(15px, 4vw, 22px);
++	margin: 6px 0 0 5px;
++}
++
++#journey .wallet-thread > li {
++	padding: 22px 0 0 calc(var(--turn) + 8px);
++}
++
++#journey .wallet-thread > li::before {
++	top: 0;
++	height: 35px;
++	border-bottom-left-radius: var(--turn) 17px;
+ }

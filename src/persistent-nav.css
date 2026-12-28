@@ -1,0 +1,70 @@
+#landing > .sb-topbar {
+	position: fixed;
+	z-index: 55;
+	pointer-events: none;
+}
+#landing > .sb-topbar :is(a, button) { pointer-events: auto; }
+#landing > .sb-drawer { position: fixed; z-index: 60; }
+#landing .sb-nav a:is(:hover, :focus-visible, [aria-current]) {
+	color: #111;
+	text-decoration: none;
+}
+#landing .sb-drawer-nav a[aria-current] { color: var(--sb-accent); }
+#landing :is(#journey, #projects) { scroll-margin-top: 76px; }
+
+/* The same section labels stay in place throughout the page. */
+#landing [data-section] { cursor: default; }
+#landing > .sb-topbar .sb-nav { max-width: max(190px, calc(50vw - 480px)); }
+body.reading #sb-back { left: auto; right: 14px; }
+@media (max-width: 1200px) {
+	#landing > .sb-topbar {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		padding: max(8px, env(safe-area-inset-top)) 5px 0;
+		gap: 4px;
+	}
+	#landing > .sb-topbar .sb-brand { display: none; }
+	#landing > .sb-topbar .sb-nav {
+		order: -1;
+		display: flex;
+		max-width: 460px;
+		flex: 1;
+		flex-wrap: nowrap;
+		justify-content: space-evenly;
+		gap: 0;
+		padding: 0 2px;
+		background: var(--sb-paper);
+		border: 1px solid var(--sb-line);
+		border-radius: 26px;
+	}
+	#landing > .sb-topbar .sb-nav a {
+		flex: none;
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		padding: 0 3px;
+		font: 600 clamp(11px, 3.35vw, 16px)/1 var(--sb-sans);
+		color: #756f65;
+		white-space: nowrap;
+	}
+	#landing > .sb-topbar .sb-nav a:is(:hover, [aria-current]) {
+		color: #111;
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+}
+@media (max-width: 720px) {
+	body.reading #sb-menu-btn, body.reading #sb-back span { display: none; }
+	body.reading #landing > .sb-topbar { padding-right: 49px; }
+	body.reading #sb-back {
+		top: max(9px, env(safe-area-inset-top));
+		right: 5px;
+		padding: 0 13px;
+	}
+}
+@media (min-width: 1201px) {
+	/* Leave the same left gutter beside the footer as beside the timeline. */
+	#diary-footer .end-spread { max-width: 824px; }
+	#diary-footer #diary-end { font-size: min(8vw, 100px); }
+}

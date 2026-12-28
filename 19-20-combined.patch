@@ -1,0 +1,447 @@
+diff --git a/index.html b/index.html
+index b7bb0a1..797d4a0 100644
+--- a/index.html
++++ b/index.html
+@@ -119,7 +119,7 @@
+ 						<nav class="sb-nav" aria-label="Page sections">
+ 							<a href="#socialbook">About Me</a>
+ 							<a href="#journey">Portfolio</a>
+-							<a href="#contact" data-sb-email>Contact</a>
++							<a href="#diary-footer">Contact</a>
+ 							<a href="#projects">Projects</a>
+ 							<a href="#book" data-sb-scroll="diary">Diary</a>
+ 
+@@ -140,7 +140,7 @@
+ 								<a href="#socialbook">About Me</a>
+ 								<a href="#journey">Portfolio</a>
+ 								<a href="#projects">Projects</a>
+-								<a href="#contact" data-sb-email="true">Contact</a>
++								<a href="#diary-footer">Contact</a>
+ 								<a href="#socialbook" data-sb-scroll="diary">Diary</a>
+ 							</nav>
+ 							<div class="sb-drawer-foot">
+@@ -273,6 +273,7 @@
+ 
+ 			<section id="book" class="sb-book" aria-label="Hope on Him — The Social Diary of a Young Man">
+ 				<div class="book-pin">
++					<button type="button" id="open-diary">Open diary</button>
+ 					<div id="book-stage" class="book-stage" aria-hidden="true"></div>
+ 					<div class="sb-book-caption" id="sb-book-caption">
+ 						<span class="sb-book-kicker">Hope on Him — The Social Diary of a Young Man</span>
+@@ -282,13 +283,22 @@
+ 			</section>
+ 		</main>
+ 
+-		<footer id="diary-footer" hidden>
+-			<strong>Peddenti Vijay Teja</strong>
+-			<nav aria-label="Contact Vijay">
+-				<a href="https://github.com/vijaaaayyyy">GitHub</a>
+-				<a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn</a>
+-				<a href="mailto:vijay.peddenti434@gmail.com">Email</a>
+-			</nav>
++		<footer id="diary-footer" aria-labelledby="diary-end">
++			<div class="end-spread">
++				<div>
++					<h2 id="diary-end"><span>Want to</span> <em>start</em> <span><i>a</i> new</span> <span>project?</span></h2>
++					<p>Or just say hello.</p>
++				</div>
++				<div class="end-contact">
++					<a class="end-email" href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a>
++					<nav aria-label="Contact Vijay">
++						<a href="https://github.com/vijaaaayyyy">GitHub</a>
++						<a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn</a>
++					</nav>
++					<strong>Peddenti Vijay Teja</strong>
++					<button type="button" id="return-diary">Back to the diary <span aria-hidden="true">←</span></button>
++				</div>
++			</div>
+ 		</footer>
+ 
+ 		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to introduction">
+diff --git a/src/diary-footer.css b/src/diary-footer.css
+index 030a19e..4045884 100644
+--- a/src/diary-footer.css
++++ b/src/diary-footer.css
+@@ -1,40 +1,77 @@
+-#diary-footer { display: none; }
+-body.reading #diary-footer:not([hidden]) {
++body.reading #diary-footer { display: none; }
++#diary-footer {
+ 	display: grid;
+-	justify-items: center;
+-	position: fixed;
+-	z-index: 20;
+-	bottom: calc(64px + max(14px, env(safe-area-inset-bottom)));
+-	left: 50%;
+-	transform: translateX(-50%);
+-	width: min(360px, calc(100% - 32px));
+-	padding: 14px 8px 4px;
++	position: relative;
++	z-index: 4;
++	min-height: 100svh;
+ 	box-sizing: border-box;
+-	text-align: center;
+-	background: #0a192f;
+-	border-radius: 24px;
+-	color: #e6f1ff;
+-	font: 700 17px/1.4 "Libre Baskerville", Georgia, serif;
++	padding: max(85px, calc(env(safe-area-inset-top) + 64px)) 6vw 48px;
++	color: #191714;
++	background: #eeeae2;
++	font: 18px/1.35 var(--sb-sans);
+ }
+-#diary-footer nav { display: flex; justify-content: center; }
+-#diary-footer a {
++.end-spread {
++	width: min(100%, 980px);
++	margin: auto;
+ 	display: grid;
+-	place-items: center;
+-	min-height: 44px;
+-	padding-inline: clamp(8px, 3vw, 17px);
+-	color: #64ffda;
+-	font: 400 20px/1 "NTR", sans-serif;
+-	text-decoration: none;
++	grid-template-columns: 1fr 1fr;
++	align-items: center;
++	gap: 9%;
++}
++#diary-end {
++	font: 400 clamp(62px, 8.6vw, 120px)/.84 "Times New Roman", serif;
++	letter-spacing: -.075em;
++	margin: 0;
++}
++#diary-end > * { display: block; }
++#diary-end span:first-child { margin-left: 9%; }
++#diary-end em { margin-left: 18%; }
++#diary-end span:last-child { margin-left: 22%; }
++.end-spread p {
++	text-align: right;
++	margin: 32px 8% 0 0;
++	font: italic 24px Georgia, serif;
+ }
+-#diary-footer a:is(:hover, :focus-visible) { text-decoration: underline; }
+-@media (max-height: 480px) {
+-	body.reading #diary-footer:not([hidden]) {
+-		display: flex;
+-		justify-content: center;
+-		gap: 12px;
+-		width: min(480px, calc(100% - 24px));
+-		padding: 0 8px;
+-		font-size: 14px;
+-	}
+-	#diary-footer a { padding-inline: 8px; font-size: 17px; }
++.end-contact { display: grid; justify-items: start; min-width: 0; }
++#diary-footer a { color: inherit; text-underline-offset: 5px; }
++.end-email { font: 400 clamp(19px, 2.2vw, 31px) "Times New Roman", serif; overflow-wrap: anywhere; }
++.end-contact nav { display: flex; gap: 24px; margin: 18px 0 clamp(35px, 9vh, 88px); }
++.end-contact nav a { padding: 12px 0; font-size: 16px; text-decoration: none; }
++.end-contact strong { font: 400 26px "Times New Roman", serif; }
++#return-diary {
++	color: inherit;
++	background: none;
++	border: 0;
++	border-bottom: 1px solid;
++	display: flex;
++	align-items: center;
++	justify-content: space-between;
++	padding: 10px 0;
++	width: 100%;
++	font: 500 16px var(--sb-sans);
++	cursor: pointer;
++}
++#return-diary span { font: 32px Georgia, serif; }
++#diary-footer :is(a,button):is(:hover,:focus-visible) { color: #a3321e; text-decoration: underline; }
++@media (max-width: 720px) {
++	.end-spread { grid-template-columns: 1fr; gap: 34px; max-width: 400px; }
++	#diary-end { font-size: clamp(57px, 17vw, 84px); }
++	.end-spread p { margin-top: 20px; font-size: 20px; }
++	.end-contact nav { margin: 8px 0 22px; }
++	.end-email { font-size: clamp(18px, 5.8vw, 24px); }
++}
++
++#open-diary {
++	position: absolute;
++	z-index: 5;
++	bottom: max(18px, 5svh);
++	left: 50%;
++	transform: translateX(-50%);
++	border-radius: 99px;
++	padding: 13px 25px;
++	background: #0a192f;
++	color: #fff;
++	white-space: nowrap;
+ }
++#open-diary:hover { color: #64ffda; }
++body.reading #open-diary { display: none; }
+diff --git a/src/persistent-nav.css b/src/persistent-nav.css
+new file mode 100644
+index 0000000..7207324
+--- /dev/null
++++ b/src/persistent-nav.css
+@@ -0,0 +1,78 @@
++#landing > .sb-topbar {
++	position: fixed;
++	z-index: 55;
++	pointer-events: none;
++}
++#landing > .sb-topbar :is(a, button) { pointer-events: auto; }
++#landing > .sb-drawer { position: fixed; z-index: 60; }
++#landing .sb-nav a:is(:hover, :focus-visible, [aria-current]) {
++	color: #111;
++	text-decoration: none;
++}
++#landing .sb-drawer-nav a[aria-current] { color: var(--sb-accent); }
++#landing :is(#journey, #projects) { scroll-margin-top: 76px; }
++
++@media (min-width: 721px) and (max-width: 1340px) {
++	#landing > .sb-topbar:not(.is-compact) .sb-nav { max-width: 24vw; gap: 4px 12px; }
++	#landing > .sb-topbar:not(.is-compact) .sb-nav a { font-size: clamp(20px, 2.5vw, 34px); }
++}
++#landing > .sb-topbar.is-compact {
++	display: flex;
++	padding: 10px 14px;
++	justify-content: flex-start;
++}
++#landing > .sb-topbar.is-compact .sb-brand {
++	display: none;
++}
++#landing > .sb-topbar.is-compact .sb-nav {
++	display: flex;
++	flex-wrap: nowrap;
++	max-width: none;
++	gap: 0;
++	padding: 0 6px;
++	background: var(--sb-paper);
++	border: 1px solid var(--sb-line);
++	border-radius: 26px;
++	box-shadow: 0 3px 14px #231b1014;
++	pointer-events: auto;
++}
++#landing > .sb-topbar.is-compact .sb-nav a {
++	flex: none;
++	display: grid;
++	place-items: center;
++	min-height: 44px;
++	padding: 0 10px;
++	font: 600 16px/1 var(--sb-sans);
++	color: #756f65;
++	white-space: nowrap;
++}
++#landing > .sb-topbar.is-compact .sb-nav a:is(:hover, :focus-visible, [aria-current]) {
++	color: #111;
++	text-decoration: underline;
++	text-underline-offset: 5px;
++}
++body.reading #landing > .sb-topbar { padding-left: 166px; }
++@media (max-width: 720px) {
++	#landing > .sb-topbar { align-items: center; }
++	#landing > .sb-topbar.is-compact {
++		padding: max(8px, env(safe-area-inset-top)) 5px 0;
++		gap: 3px;
++	}
++	#landing > .sb-topbar.is-compact .sb-nav {
++		order: -1;
++		flex: 1;
++		justify-content: space-evenly;
++		padding: 0 2px;
++	}
++	#landing > .sb-topbar.is-compact .sb-nav a {
++		font-size: clamp(11px, 3.35vw, 16px);
++		padding: 0 3px;
++	}
++	body.reading #landing > .sb-topbar.is-compact { padding-left: 52px; }
++	body.reading #sb-menu-btn, body.reading #sb-back span { display: none; }
++	body.reading #sb-back {
++		top: max(9px, env(safe-area-inset-top));
++		left: 5px;
++		padding: 0 13px;
++	}
++}
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index bf6d2a0..b277b14 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -2,11 +2,11 @@ import type Flipbook from "./flipbook";
+ import { isReaderPath } from "./chapter-routes";
+ import { contactHref } from "./socialbook-story";
+ import "./socialbook.css";
++import "./persistent-nav.css";
+ import "./diary-footer.css";
+ import "./journey.css";
+ import "./journey-highlights.css";
+ 
+-const READER_AT = 0.965;
+ 
+ const clamp = (value: number, min: number, max: number) =>
+ 	Math.min(max, Math.max(min, value));
+@@ -49,12 +49,9 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 
+ 	const footer = document.getElementById("diary-footer");
+ 	const placeReading = () => {
+-		if (footer) footer.hidden = !book.isAtBackCover();
++		markSection("book");
+ 		const vw = window.innerWidth;
+-		const footerSpace = footer && !footer.hidden
+-			? window.innerHeight - footer.getBoundingClientRect().top + 8
+-			: 0;
+-		const vh = Math.max(1, window.innerHeight - footerSpace);
++		const vh = window.innerHeight;
+ 		const canvasWidth = canvas.offsetWidth || vw;
+ 		const canvasHeight = canvas.offsetHeight || vh;
+ 		const fit = Math.min(1, vh / canvasHeight, vw / canvasWidth);
+@@ -76,7 +73,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		});
+ 	const scrollToDiary = () => scrollToY(docTop(bookSection) + bookTravel());
+ 
+-	const placeReveal = (progress: number) => {
++	const placeReveal = (progress: number, offset: number) => {
+ 		const { width: vw, height: vh } = visibleViewport();
+ 		const canvasWidth = canvas.offsetWidth || vw;
+ 		const canvasHeight = canvas.offsetHeight || vh;
+@@ -84,8 +81,8 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		const rm = reduceMotion.matches;
+ 		const eased = rm ? (progress > 0.01 ? 1 : 0) : easeOut(clamp(progress / 0.94, 0, 1));
+ 		const x = rm ? 0 : (1 - eased) * vw * 0.72;
+-		const y = (vh - canvasHeight) / 2 + (rm ? 0 : (1 - eased) * vh * 0.03);
+-		const scale = (0.82 + 0.18 * eased) * fit;
++		const y = offset + (vh - canvasHeight) / 2 + (rm ? 0 : (1 - eased) * vh * 0.03);
++		const scale = (0.82 + 0.18 * eased) * fit * 0.80;
+ 		const tilt = rm ? 0 : (1 - eased) * 5;
+ 		const yaw = rm ? 0 : (1 - eased) * 1.2;
+ 		canvas.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+@@ -96,26 +93,49 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		);
+ 	};
+ 
++	const projects = document.getElementById("projects");
++	const links = sequence.querySelectorAll<HTMLAnchorElement>(".sb-nav a, .sb-drawer-nav a");
++	let current = "";
++	const markSection = (id: string) => {
++		if (id === "book") topbar.classList.add("is-compact");
++		if (current === id) return;
++		current = id;
++		links.forEach(link => {
++			if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
++			else link.removeAttribute("aria-current");
++		});
++	};
++
++	const openDiary = document.getElementById("open-diary");
++	document.getElementById("return-diary")?.addEventListener("click", scrollToDiary);
++
+ 	const enterReader = () => {
+ 		if (reading) return;
+ 		reading = true;
++		markSection("book");
+ 		document.body.classList.remove("book-pending");
++		if (openDiary) openDiary.hidden = true;
+ 		book.setLandingRotation(0);
+ 		document.body.classList.add("reading");
+ 		placeReading();
+ 	};
+ 
++	openDiary?.addEventListener("click", () => {
++		enterReader();
++		document.getElementById("sb-back")?.focus({ preventScroll: true });
++	});
++
+ 	const leaveReader = () => {
+ 		if (!reading) return;
+ 		reading = false;
+-		if (footer) footer.hidden = true;
++
+ 		document.body.classList.remove("reading");
+ 		if (isReaderPath()) window.history.replaceState(null, "", "/");
+ 		book.setLandingRotation(0);
+ 		scrollToY(0, true);
+ 		schedule();
+ 		window.setTimeout(() => {
+-			sequence.querySelector<HTMLElement>(".sb-brand")?.focus({ preventScroll: true });
++			topbar.querySelector<HTMLElement>('.sb-nav a[href="#socialbook"]')?.focus({ preventScroll: true });
+ 		}, 0);
+ 	};
+ 	const update = () => {
+@@ -135,6 +155,15 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		journey.style.setProperty("--enter", String(smooth(clamp((distance - 0.12) / 0.34, 0, 1))));
+ 
+ 		const bookTop = bookSection.getBoundingClientRect().top;
++		topbar.classList.toggle("is-compact", distance > 0.08 || window.innerWidth <= 720);
++		const projectBox = projects?.getBoundingClientRect();
++		const marker = Math.min(160, vh * 0.34);
++		const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
++		if (footerTop <= vh * 0.55) markSection("diary-footer");
++		else if (bookTop <= vh * 0.42) markSection("book");
++		else if (projectBox && projectBox.top <= marker && projectBox.bottom > marker) markSection("projects");
++		else if (journey.getBoundingClientRect().top <= vh * 0.5) markSection("journey");
++		else markSection("socialbook");
+ 		const lead = vh * 0.6;
+ 		const exit = smooth(clamp((lead - bookTop) / (vh * 0.44), 0, 1));
+ 		journey.style.visibility = !reduceMotion.matches && exit === 1 ? "hidden" : "";
+@@ -142,10 +171,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		const bp = reduceMotion.matches
+ 			? (bookTop <= 1 ? 1 : 0)
+ 			: clamp((lead - bookTop) / (bookTravel() + lead), 0, 1);
+-		if (bp > 0.0005) {
++		if (openDiary) openDiary.hidden = bp < 0.75;
++		if (bp > 0.0005 && footerTop > 0) {
+ 			document.body.classList.remove("book-pending");
+-			placeReveal(bp);
+-			if (bp >= READER_AT) enterReader();
++			placeReveal(bp, Math.min(0, footerTop - vh));
+ 		} else {
+ 			document.body.classList.add("book-pending");
+ 			canvas.style.opacity = "0";
+@@ -159,14 +188,13 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 	sequence.querySelectorAll<HTMLElement>("[data-sb-scroll]").forEach(el => {
+ 		el.addEventListener("click", event => {
+ 			event.preventDefault();
+-			if (el.dataset.sbScroll === "diary") scrollToDiary();
++			if (el.dataset.sbScroll === "diary") {
++				if (!reading) scrollToDiary();
++			} else if (reading) leaveReader();
+ 			else scrollToY(docTop(sequence), true);
+ 		});
+ 	});
+ 
+-	sequence.querySelectorAll<HTMLAnchorElement>("[data-sb-email]").forEach(link => {
+-		link.href = contactHref();
+-	});
+ 	const highlights: Record<string, string[]> = {
+ 		"education-details": ["8.71 CGPA in my first year", "96% in Class XII · 95% in Class X"],
+ 		"projects-details": [
+@@ -214,6 +242,24 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 	const drawerEmail = document.getElementById("sb-drawer-email");
+ 	drawerEmail?.setAttribute("href", contactHref());
+ 
++	// Keep navigation outside the fading hero and the hidden reader intro.
++	sequence.before(topbar);
++	if (drawer) sequence.before(drawer);
++	links.forEach(link => {
++		if (link.dataset.sbScroll === "diary") link.href = "#book";
++		else {
++			link.addEventListener("click", event => {
++				if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
++				if (reading) {
++					event.preventDefault();
++					leaveReader();
++					document.querySelector(link.hash)?.scrollIntoView({ behavior: "instant" });
++					window.history.replaceState(null, "", link.hash);
++				}
++			});
++		}
++	});
++
+ 	const setMenuOpen = (open: boolean, restoreFocus = true) => {
+ 		if (!drawer || !menuBtn) return;
+ 		drawer.classList.toggle("is-open", open);
+@@ -314,9 +360,6 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		{ passive: true },
+ 	);
+ 
+-	book.onProgressChange(() => {
+-		if (reading && footer && footer.hidden === book.isAtBackCover()) schedule();
+-	});
+ 	window.addEventListener("scroll", schedule, { passive: true });
+ 	window.addEventListener("resize", schedule);
+ 	window.addEventListener("orientationchange", schedule);

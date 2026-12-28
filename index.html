@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Vijay</title>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=NTR&amp;family=Libre+Baskerville:wght@700&amp;display=swap" />
 		<meta
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -112,11 +113,11 @@
 							</svg>
 						</button>
 						<nav class="sb-nav" aria-label="Page sections">
-							<a href="#socialbook">About Me</a>
-							<a href="#journey">Portfolio</a>
-							<a href="#contact" data-sb-email>Contact</a>
-							<a href="#projects">Projects</a>
-							<a href="#book" data-sb-scroll="diary">Diary</a>
+							<a data-section="socialbook">About Me</a>
+							<a data-section="journey">Portfolio</a>
+							<a data-section="diary-footer">Contact</a>
+							<a data-section="projects">Projects</a>
+							<a data-section="book">Diary</a>
 
 						</nav>
 					</header>
@@ -132,11 +133,11 @@
 								</button>
 							</div>
 							<nav class="sb-drawer-nav" aria-label="Mobile page sections">
-								<a href="#socialbook">About Me</a>
-								<a href="#journey">Portfolio</a>
-								<a href="#projects">Projects</a>
-								<a href="#contact" data-sb-email="true">Contact</a>
-								<a href="#socialbook" data-sb-scroll="diary">Diary</a>
+								<a data-section="socialbook">About Me</a>
+								<a data-section="journey">Portfolio</a>
+								<a data-section="projects">Projects</a>
+								<a data-section="diary-footer">Contact</a>
+								<a data-section="book">Diary</a>
 							</nav>
 							<div class="sb-drawer-foot">
 								<span class="sb-drawer-foot-title">Contact</span>
@@ -268,6 +269,7 @@
 
 			<section id="book" class="sb-book" aria-label="Hope on Him — The Social Diary of a Young Man">
 				<div class="book-pin">
+					<button type="button" id="open-diary">Open diary</button>
 					<div id="book-stage" class="book-stage" aria-hidden="true"></div>
 					<div class="sb-book-caption" id="sb-book-caption">
 						<span class="sb-book-kicker">Hope on Him — The Social Diary of a Young Man</span>
@@ -276,6 +278,25 @@
 				</div>
 			</section>
 		</main>
+
+		<footer id="diary-footer" aria-labelledby="diary-end">
+			<div class="end-spread">
+				<div>
+					<h2 id="diary-end"><span>Want to</span> <em>start</em> <span><i>a</i> new</span> <span>project?</span></h2>
+					<p>Or just say hello.</p>
+				</div>
+				<div class="end-contact">
+					<a class="end-email" href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a>
+					<nav aria-label="Contact Vijay">
+						<a href="https://github.com/vijaaaayyyy">GitHub</a>
+						<a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn</a>
+					</nav>
+					<strong>Peddenti Vijay Teja</strong>
+					<button type="button" id="return-diary">Back to the diary <span aria-hidden="true">←</span></button>
+				</div>
+			</div>
+			<p>Built and designed by ViJaYYYy.<br>All rights reserved. ©</p>
+		</footer>
 
 		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to introduction">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

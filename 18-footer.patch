@@ -1,0 +1,127 @@
+diff --git a/index.html b/index.html
+index d196e47..b7bb0a1 100644
+--- a/index.html
++++ b/index.html
+@@ -282,6 +282,15 @@
+ 			</section>
+ 		</main>
+ 
++		<footer id="diary-footer" hidden>
++			<strong>Peddenti Vijay Teja</strong>
++			<nav aria-label="Contact Vijay">
++				<a href="https://github.com/vijaaaayyyy">GitHub</a>
++				<a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn</a>
++				<a href="mailto:vijay.peddenti434@gmail.com">Email</a>
++			</nav>
++		</footer>
++
+ 		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to introduction">
+ 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+ 				<path d="M19 12H5M11 6l-6 6 6 6" />
+diff --git a/src/diary-footer.css b/src/diary-footer.css
+new file mode 100644
+index 0000000..030a19e
+--- /dev/null
++++ b/src/diary-footer.css
+@@ -0,0 +1,40 @@
++#diary-footer { display: none; }
++body.reading #diary-footer:not([hidden]) {
++	display: grid;
++	justify-items: center;
++	position: fixed;
++	z-index: 20;
++	bottom: calc(64px + max(14px, env(safe-area-inset-bottom)));
++	left: 50%;
++	transform: translateX(-50%);
++	width: min(360px, calc(100% - 32px));
++	padding: 14px 8px 4px;
++	box-sizing: border-box;
++	text-align: center;
++	background: #0a192f;
++	border-radius: 24px;
++	color: #e6f1ff;
++	font: 700 17px/1.4 "Libre Baskerville", Georgia, serif;
++}
++#diary-footer nav { display: flex; justify-content: center; }
++#diary-footer a {
++	display: grid;
++	place-items: center;
++	min-height: 44px;
++	padding-inline: clamp(8px, 3vw, 17px);
++	color: #64ffda;
++	font: 400 20px/1 "NTR", sans-serif;
++	text-decoration: none;
++}
++#diary-footer a:is(:hover, :focus-visible) { text-decoration: underline; }
++@media (max-height: 480px) {
++	body.reading #diary-footer:not([hidden]) {
++		display: flex;
++		justify-content: center;
++		gap: 12px;
++		width: min(480px, calc(100% - 24px));
++		padding: 0 8px;
++		font-size: 14px;
++	}
++	#diary-footer a { padding-inline: 8px; font-size: 17px; }
++}
+diff --git a/src/flipbook.ts b/src/flipbook.ts
+index 56890a7..719383c 100644
+--- a/src/flipbook.ts
++++ b/src/flipbook.ts
+@@ -1047,6 +1047,10 @@ export default class Flipbook {
+ 		}
+ 	}
+ 
++	public isAtBackCover(): boolean {
++		return this.pages.length > 0 && this.getProgress() >= this.pages.length - 0.001;
++	}
++
+ 	public getProgress(): number {
+ 		return this.progress.getValue();
+ 	}
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index e2b773b..bf6d2a0 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -2,6 +2,7 @@ import type Flipbook from "./flipbook";
+ import { isReaderPath } from "./chapter-routes";
+ import { contactHref } from "./socialbook-story";
+ import "./socialbook.css";
++import "./diary-footer.css";
+ import "./journey.css";
+ import "./journey-highlights.css";
+ 
+@@ -46,9 +47,14 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		height: Math.max(280, pin.clientHeight || window.innerHeight),
+ 	});
+ 
++	const footer = document.getElementById("diary-footer");
+ 	const placeReading = () => {
++		if (footer) footer.hidden = !book.isAtBackCover();
+ 		const vw = window.innerWidth;
+-		const vh = window.innerHeight;
++		const footerSpace = footer && !footer.hidden
++			? window.innerHeight - footer.getBoundingClientRect().top + 8
++			: 0;
++		const vh = Math.max(1, window.innerHeight - footerSpace);
+ 		const canvasWidth = canvas.offsetWidth || vw;
+ 		const canvasHeight = canvas.offsetHeight || vh;
+ 		const fit = Math.min(1, vh / canvasHeight, vw / canvasWidth);
+@@ -102,6 +108,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 	const leaveReader = () => {
+ 		if (!reading) return;
+ 		reading = false;
++		if (footer) footer.hidden = true;
+ 		document.body.classList.remove("reading");
+ 		if (isReaderPath()) window.history.replaceState(null, "", "/");
+ 		book.setLandingRotation(0);
+@@ -307,6 +314,9 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		{ passive: true },
+ 	);
+ 
++	book.onProgressChange(() => {
++		if (reading && footer && footer.hidden === book.isAtBackCover()) schedule();
++	});
+ 	window.addEventListener("scroll", schedule, { passive: true });
+ 	window.addEventListener("resize", schedule);
+ 	window.addEventListener("orientationchange", schedule);
