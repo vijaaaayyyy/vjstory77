@@ -2102,19 +2102,10 @@ body.reading .sb-book-caption {
 	#socialbook .sb-intro { padding: 0 0 2svh; }
 }
 #socialbook .name-wheel > span { justify-content: center; }
-@media (min-width: 721px) {
-	#socialbook .sb-topbar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding-block: 16px;
-	}
-	#socialbook .sb-nav a {
-		flex: none;
-		font-size: 18px;
-		color: var(--sb-muted);
-	}
-	#socialbook .sb-nav a:hover { color: var(--sb-ink); }
+@media (min-width: 721px) and (max-width: 1340px) {
+	/* Keep the left navigation clear of the centered headline. */
+	.story .sb-nav { max-width: 24vw; gap: 4px 12px; }
+	.story .sb-nav a { font-size: clamp(20px, 2.5vw, 34px); }
 }
 
 /* Seat the reader on the last letters, with room for his shoes. */

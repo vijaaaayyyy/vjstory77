@@ -3,6 +3,7 @@ import { isReaderPath } from "./chapter-routes";
 import { contactHref } from "./socialbook-story";
 import "./socialbook.css";
 import "./journey.css";
+import "./journey-highlights.css";
 
 const READER_AT = 0.965;
 
@@ -159,12 +160,40 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	sequence.querySelectorAll<HTMLAnchorElement>("[data-sb-email]").forEach(link => {
 		link.href = contactHref();
 	});
+	const highlights: Record<string, string[]> = {
+		"education-details": ["8.71 CGPA in my first year", "96% in Class XII · 95% in Class X"],
+		"projects-details": [
+			"WalletX · A payment search tool with a Grover’s algorithm demo",
+			"Turf DRS · A way to review close calls in local cricket",
+		],
+		"skills-details": ["C, C++, Python, JavaScript and TypeScript", "HTML, CSS, React, Three.js and PyQt5"],
+		"learning-details": ["120 DSA problems solved in C++", "Quantum circuits with Qiskit"],
+		"clubs-details": ["Science fair prize in Class X", "Public speaking on Maths Day"],
+	};
+
 	journey.querySelectorAll<HTMLButtonElement>(".journey-card").forEach(button => {
 		const panel = document.getElementById(button.getAttribute("aria-controls")!);
 		if (!panel) return;
+		const items = highlights[panel.id];
+		if (items) {
+			const preview = document.createElement("ul");
+			preview.className = "journey-branches journey-highlights";
+			for (const text of items) {
+				const branch = document.createElement("li");
+				branch.textContent = text;
+				preview.append(branch);
+			}
+			button.after(preview);
+			const hint = document.createElement("span");
+			hint.className = "journey-toggle-label";
+			button.querySelector(".journey-copy")?.append(hint);
+			hint.textContent = "Show details";
+		}
 		button.addEventListener("click", () => {
 			panel.hidden = !panel.hidden;
 			button.setAttribute("aria-expanded", String(!panel.hidden));
+			const hint = button.querySelector(".journey-toggle-label");
+			if (hint) hint.textContent = panel.hidden ? "Show details" : "Show highlights";
 			schedule();
 		});
 	});

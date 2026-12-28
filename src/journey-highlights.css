@@ -1,0 +1,28 @@
+.journey-card[aria-expanded="true"] + .journey-highlights {
+	display: none;
+}
+
+#journey .journey-highlights > li {
+	padding-block: 6px 13px;
+	line-height: 1.5;
+	font-weight: 600;
+}
+
+#journey .journey-highlights { padding-bottom: 10px; }
+
+.journey-toggle-label {
+	margin-top: 5px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+#clubs:has(.journey-card[aria-expanded="false"] + .journey-highlights)::before {
+	content: "";
+	position: absolute;
+	left: var(--rail);
+	top: 42px;
+	bottom: 10px;
+	width: 2px;
+	background: var(--thread, #716453);
+}
