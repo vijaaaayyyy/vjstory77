@@ -1,0 +1,516 @@
+diff --git a/README.md b/README.md
+index ae299ef..5a6cb1c 100644
+--- a/README.md
++++ b/README.md
+@@ -1,78 +1,50 @@
+-# Vijay portfolio patches
++# VJ Story
+ 
+-Base commit 1c12aa7 in vijaaaayyyy/vjstory77. Start with a clean checkout. Extract this folder as vj-patches inside the repository. From the repository root run npm ci and npm run dev. Keep the dev server running. In a second terminal apply one step at a time. Each patch contains exact file paths, removed lines (-) and added lines (+). Check the browser before committing each step. If git apply --check fails, stop and compare your checkout to the base and preceding steps.
++[Visit my portfolio](https://vjstory77.vercel.app/) · [Open the diary](https://vjstory77.vercel.app/readmode/) · [Credits & contributions](https://vjstory77.vercel.app/credits/)
+ 
+-## 01-remove-chat
++I’m Peddenti Vijay Teja, a computer science student at Amity University Bengaluru. I built SocialBook as a place to share what I’m learning and the projects I’ve worked on, from a cricket review tool to a mock wallet with a quantum search demo.
+ 
+-Changes index.html, src/socialbook.css, src/socialbook.ts
++## Explore the site
+ 
+-~~~sh
+-git apply --check vj-patches/01-remove-chat.patch
+-git apply --index vj-patches/01-remove-chat.patch
+-~~~
++- **My Journey** shows two highlights per section. Expand an entry to see the projects, education and experiences behind it.
++- **SocialBook** is a 3D diary. Scroll to the book and select **Open diary**, or open a chapter directly at a URL such as [/readmode/portfolio/](https://vjstory77.vercel.app/readmode/portfolio/).
++- **Credits & Contributions** lists the original book, my work, design references and development tools. The credits roll can be paused or read at your own pace.
+ 
+-Check the original headline, illustration and time-based greeting. The green chat box should be gone.
++## Design and attribution
+ 
+-~~~sh
+-git commit -m "01-remove-chat"
+-~~~
++I designed the portfolio layout, selected and arranged the imagery and typefaces, created the personal chapter artwork, and adapted the reader for my story. I also worked on chapter navigation, the expandable timeline and loading performance.
+ 
+-## 02-timeline
++The 3D book, page-turn animation and original navigation come from [The Book of Qbject](https://github.com/Qbject/the-book-of-qbject), © 2025 Qbject. The original [MIT license](LICENSE) is included. Some book textures and media still load from the original external asset host. Third-party artwork, fonts and media retain their respective rights.
+ 
+-Changes index.html, src/journey.css, src/socialbook.ts
++[Gazi Jarin’s portfolio](https://www.gazijarin.com/) inspired the colours and typography of My Journey.
+ 
+-~~~sh
+-git apply --check vj-patches/02-timeline.patch
+-git apply --index vj-patches/02-timeline.patch
+-~~~
++## Run locally
+ 
+-Scroll to My journey. Look for four entries and a continuous thread. Edit placeholder dates and copy in index.html after applying all patches.
++Use Node.js 22 and npm. From the repository root, run
+ 
+ ~~~sh
+-git commit -m "02-timeline"
++npm ci
++npm run dev
+ ~~~
+ 
+-## 03-dissolve
++Open the local URL Vite prints. The reader requires WebGL and an internet connection for external media.
+ 
+-Changes src/journey.css, src/socialbook.ts
++## Test and build
+ 
+ ~~~sh
+-git apply --check vj-patches/03-dissolve.patch
+-git apply --index vj-patches/03-dissolve.patch
++npm test
++npm run build
++npm run preview
+ ~~~
+ 
+-Scroll slowly in both directions. Check that the hero dissolves and the timeline appears. Try reduced motion for an instant transition.
++Vite builds the portfolio and credits page into `dist/`. The build also emits static entry points for direct reader and chapter URLs. Vercel serves the generated assets with the cache settings in `vercel.json`.
+ 
+-~~~sh
+-git commit -m "03-dissolve"
+-~~~
+-
+-## 04-branches
+-
+-Changes index.html, src/journey.css, src/socialbook.ts
+-
+-~~~sh
+-git apply --check vj-patches/04-branches.patch
+-git apply --index vj-patches/04-branches.patch
+-~~~
++## Where things live
+ 
+-Click, tap or press Enter and Space. Check that each card toggles independently, links work and the two club roles share one heading.
+-
+-~~~sh
+-git commit -m "04-branches"
+-~~~
+-
+-## 05-book
+-
+-Changes index.html, src/journey.css, src/socialbook.ts
+-
+-~~~sh
+-git apply --check vj-patches/05-book.patch
+-git apply --index vj-patches/05-book.patch
+-~~~
+-
+-Expand the last card. Scroll past it, open the book, turn a page and return to the cover. Press Escape to go back. Try the Diary shortcut and repeat on mobile.
+-
+-~~~sh
+-git commit -m "05-book"
+-~~~
++| Area | Files |
++| --- | --- |
++| Landing page, timeline and footer | `index.html`, `src/socialbook.ts`, `src/diary-footer.css` |
++| Reader loading and page artwork | `src/boot.ts`, `src/main.ts`, `src/diary-art/` |
++| Three.js book and page rendering | `src/flipbook.ts`, `src/page.ts` |
++| Chapter URLs | `src/chapter-routes.ts` |
++| Credits, styling and playback | `credits/index.html`, `credits/credits.css`, `credits/credits.ts` |
+diff --git a/credits/credits.css b/credits/credits.css
+new file mode 100644
+index 0000000..be78f00
+--- /dev/null
++++ b/credits/credits.css
+@@ -0,0 +1,63 @@
++:root { color-scheme: dark; --paper: #f6eedf; --gold: #f5ba81; --night: #0c0b10; }
++* { box-sizing: border-box; }
++body {
++	margin: 0;
++	background: var(--night) radial-gradient(ellipse at 50% 22%, #302333 0, transparent 68%) fixed;
++	color: var(--paper);
++	text-align: center;
++	font-family: Georgia, "Times New Roman", serif;
++}
++a, button { color: inherit; text-underline-offset: .22em; }
++a { text-decoration-color: #f5ba8170; }
++a:hover, button:hover { color: var(--gold); }
++:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
++header, footer {
++	position: fixed;
++	z-index: 2;
++	display: flex;
++	align-items: center;
++	font: 14px/1.3 system-ui, sans-serif;
++}
++header {
++	inset: 0 0 auto;
++	justify-content: space-between;
++	padding: max(20px, env(safe-area-inset-top)) 5vw 42px;
++	background: linear-gradient(var(--night) 30%, transparent);
++	pointer-events: none;
++}
++header a { pointer-events: auto; text-decoration: none; padding-block: 10px; }
++header span, h2, dt { font: 500 11px/1.6 monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
++main { width: min(92%, 950px); margin: auto; padding: 0 0 24svh; }
++.opening { padding: max(110px, 19svh) 0 8svh; }
++.star { width: 42px; color: var(--gold); }
++h1 { font-size: clamp(66px, 13vw, 162px); font-weight: normal; letter-spacing: -.075em; line-height: .78; margin: 38px 0; }
++h1 em { font-size: .59em; color: #dec9f4; letter-spacing: -.055em; }
++p { font: 400 clamp(16px, 2vw, 19px)/1.6 system-ui, sans-serif; color: #d9d0db; margin: 5px auto; max-width: 42ch; text-wrap: balance; }
++section { padding: clamp(55px, 10svh, 110px) 0; }
++h2 { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 28px; }
++h2::before, h2::after { content: ""; height: 1px; width: min(11vw, 88px); background: #f5ba8166; }
++h3 { font-size: clamp(34px, 6vw, 68px); font-weight: normal; line-height: 1.12; letter-spacing: -.05em; margin: 0 0 22px; text-wrap: balance; }
++h3 a { text-decoration-thickness: 1px; }
++dt { margin-top: 40px; color: #cabed4; }
++dd { margin: 10px 0; font-size: clamp(24px, 4vw, 38px); }
++.ending h3 { font-style: italic; color: #dec9f4; }
++.home { display: inline-block; margin-top: 44px; font: 16px system-ui; }
++footer[hidden] { display: none; }
++footer {
++	bottom: max(22px, env(safe-area-inset-bottom));
++	left: 50%;
++	transform: translateX(-50%);
++	border-radius: 60px;
++	border: 1px solid #ffffff36;
++	padding: 5px;
++	background: #19171ef5;
++	box-shadow: 0 10px 40px #000a;
++}
++button { background: none; border: 0; padding: 0 15px; min-height: 44px; border-radius: 40px; font: inherit; cursor: pointer; white-space: nowrap; }
++#play { background: var(--paper); color: var(--night); min-width: 112px; }
++#play:hover { background: var(--gold); }
++@media (max-width: 600px) {
++	header span { display: none; }
++	h1 { font-size: 19vw; }
++	button { padding-inline: 12px; }
++}
+diff --git a/credits/credits.ts b/credits/credits.ts
+new file mode 100644
+index 0000000..585bf7f
+--- /dev/null
++++ b/credits/credits.ts
+@@ -0,0 +1,67 @@
++const play = document.querySelector<HTMLButtonElement>("#play")!;
++const speed = document.querySelector<HTMLButtonElement>("#speed")!;
++const restart = document.querySelector<HTMLButtonElement>("#restart")!;
++const reduced = matchMedia("(prefers-reduced-motion: reduce)");
++let rate = 1;
++let frame = 0;
++let lastTime = 0;
++let position = 0;
++let timer = 0;
++
++function pause() {
++	clearTimeout(timer);
++	timer = 0;
++	cancelAnimationFrame(frame);
++	frame = 0;
++	play.textContent = "Play credits";
++}
++
++function tick(now: number) {
++	const end = document.documentElement.scrollHeight - innerHeight;
++	position += Math.min(80, now - lastTime) * 0.036 * rate;
++	lastTime = now;
++	window.scrollTo(0, position);
++	if (position >= end) {
++		pause();
++		play.textContent = "Replay";
++	} else {
++		frame = requestAnimationFrame(tick);
++	}
++}
++
++function start(fromTop = false) {
++	pause();
++	if (fromTop || scrollY + innerHeight >= document.documentElement.scrollHeight - 1) scrollTo(0, 0);
++	position = scrollY;
++	lastTime = performance.now();
++	play.textContent = "Pause";
++	frame = requestAnimationFrame(tick);
++}
++
++document.querySelector("footer")!.hidden = false;
++play.onclick = () => (frame || timer) ? pause() : start();
++restart.onclick = () => start(true);
++speed.onclick = () => {
++	rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1;
++	speed.textContent = rate + "×";
++	speed.setAttribute("aria-label", "Playback speed, " + rate + " times");
++};
++window.addEventListener("wheel", pause, { passive: true });
++window.addEventListener("touchmove", pause, { passive: true });
++window.addEventListener("pointerdown", event => {
++	if (!(event.target instanceof Element && event.target.closest("footer"))) pause();
++});
++window.addEventListener("keydown", event => {
++	if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Tab", "Escape"].includes(event.key)) pause();
++	if (event.code === "Space" && event.target === document.body) {
++		event.preventDefault();
++		play.click();
++	}
++});
++reduced.addEventListener("change", pause);
++document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
++if (!reduced.matches && !location.hash && !scrollY && !document.hidden) {
++	play.textContent = "Pause";
++	timer = window.setTimeout(start, 2200);
++}
++export {};
+diff --git a/credits/index.html b/credits/index.html
+new file mode 100644
+index 0000000..781f1f7
+--- /dev/null
++++ b/credits/index.html
+@@ -0,0 +1,67 @@
++<!doctype html>
++<html lang="en">
++<head>
++	<meta charset="utf-8">
++	<meta name="viewport" content="width=device-width, initial-scale=1">
++	<title>Credits &amp; Contributions · VJ Story</title>
++	<meta name="description" content="The people, original book, design references and tools behind Vijay Teja’s SocialBook.">
++	<link rel="icon" href="/favicon.ico">
++	<link rel="stylesheet" href="./credits.css">
++	<script type="module" src="./credits.ts"></script>
++</head>
++<body>
++	<header>
++		<a href="/#diary-footer">← Back to SocialBook</a>
++		<span aria-hidden="true">VJ STORY &nbsp; / &nbsp; END TITLES</span>
++	</header>
++	<main>
++		<div class="opening">
++			<svg class="star" viewBox="0 0 60 60" aria-hidden="true" stroke="currentColor" stroke-width="3">
++				<path d="M30 0v60M0 30h60M9 9l42 42M9 51L51 9"/>
++			</svg>
++			<h1>Credits<br><em>&amp; Contributions</em></h1>
++			<p>For everyone who helped me turn a book into my story.</p>
++		</div>
++		<section>
++			<h2>The portfolio</h2>
++			<h3>Peddenti Vijay Teja</h3>
++			<p>Personal story, chapter artwork and imagery</p>
++			<p>Visual design, typography and layout</p>
++			<p>Portfolio development and reader adaptation</p>
++		</section>
++		<section>
++			<h2>The original 3D book</h2>
++			<h3><a href="https://github.com/Qbject/the-book-of-qbject">Qbject</a></h3>
++			<p><em>The Book of Qbject</em></p>
++			<p>3D book, page turns and original reader navigation</p>
++			<p><a href="https://github.com/vijaaaayyyy/vjstory77/blob/main/LICENSE">MIT license · © 2025 Qbject</a></p>
++		</section>
++		<section>
++			<h2>Design inspiration</h2>
++			<h3><a href="https://www.gazijarin.com/">Gazi Jarin</a></h3>
++			<p>Colour and type inspiration for My Journey</p>
++		</section>
++		<section>
++			<h2>Type &amp; technology</h2>
++			<dl>
++				<dt>Typography</dt><dd>Urbanist, NTR, Libre Baskerville<br>and JetBrains Mono</dd>
++				<dt>3D rendering</dt><dd>Three.js and WebGL</dd>
++				<dt>Development</dt><dd>TypeScript and Vite</dd>
++				<dt>Creative and coding tools</dt><dd>Builder.io, v0, ChatGPT and Codex</dd>
++				<dt>Publishing</dt><dd>GitHub and Vercel</dd>
++			</dl>
++		</section>
++		<section class="ending">
++			<h2>Special thanks</h2>
++			<h3>To everyone who read along.</h3>
++			<p>Thank you for spending a little time in my world.</p>
++			<a class="home" href="/">Return to the beginning ↑</a>
++		</section>
++	</main>
++	<footer hidden>
++		<button type="button" id="play">Play credits</button>
++		<button type="button" id="restart">Restart</button>
++		<button type="button" id="speed" aria-label="Playback speed, 1 times">1×</button>
++	</footer>
++</body>
++</html>
+diff --git a/index.html b/index.html
+index 2e707e4..222b273 100644
+--- a/index.html
++++ b/index.html
+@@ -295,7 +295,16 @@
+ 					<button type="button" id="return-diary">Back to the diary <span aria-hidden="true">←</span></button>
+ 				</div>
+ 			</div>
+-			<p style="margin-top: 380px;margin-left: 650px; font-family: serif;">Built and designed by ViJaYYYy.<br><span style="margin-left: 34px; font-family: cursive;">All rights reserved. ©</span></p>
++			<div class="end-signature">
++				<a href="/credits/" class="credits-link">
++					<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
++						<rect x="2" y="4" width="20" height="16" rx="3"/>
++						<path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5"/>
++					</svg>
++					Credits &amp; Contributions <span aria-hidden="true">↗</span>
++				</a>
++				<small style="font-family: serif">Built and designed by ViJaYYYy.<br><span style="font-family: cursive">All rights reserved. ©</span></small>
++			</div>
+ 		</footer>
+ 
+ 		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to introduction">
+diff --git a/src/diary-footer.css b/src/diary-footer.css
+index 86d4cc8..2fbd43c 100644
+--- a/src/diary-footer.css
++++ b/src/diary-footer.css
+@@ -63,14 +63,6 @@ body.reading #diary-footer { display: none; }
+ 	.end-email { font-size: clamp(18px, 5.8vw, 24px); }
+ }
+ 
+-/* Keep the authored signature and fonts, but position them relative to the footer. */
+-#diary-footer > p {
+-	justify-self: center;
+-	max-width: 100%;
+-	text-align: center;
+-	margin: clamp(32px, 6svh, 80px) 0 calc(24px + env(safe-area-inset-bottom)) !important;
+-}
+-#diary-footer > p > span { margin-left: 0 !important; }
+ .end-email { display: grid; align-items: center; min-height: 44px; max-width: 100%; }
+ 
+ @media (max-width: 1200px) {
+@@ -124,3 +116,27 @@ body.reading #diary-footer { display: none; }
+ }
+ #open-diary:hover { color: #64ffda; }
+ body.reading #open-diary { display: none; }
++
++#diary-footer { grid-template-rows: 1fr auto; }
++.end-signature {
++	display: grid;
++	justify-items: center;
++	gap: 12px;
++	padding: 42px 0 max(28px, env(safe-area-inset-bottom));
++	text-align: center;
++}
++.end-signature small { font: italic 16px Georgia, serif; }
++#diary-footer .credits-link {
++	display: inline-flex;
++	align-items: center;
++	gap: 10px;
++	padding: 13px 20px;
++	border: 1px solid currentColor;
++	border-radius: 99px;
++	font: 600 15px/1.3 var(--sb-sans);
++	text-decoration: none;
++}
++#diary-footer .credits-link:is(:hover, :focus-visible) {
++	color: #fff5df;
++	background: #17151c;
++}
+diff --git a/src/flipbook.ts b/src/flipbook.ts
+index 719383c..5974a01 100644
+--- a/src/flipbook.ts
++++ b/src/flipbook.ts
+@@ -1334,7 +1334,10 @@ export default class Flipbook {
+ 		let rotationMatrix = new THREE.Matrix4().makeRotationX(cameraAngle);
+ 		corners.forEach(point => point.applyMatrix4(rotationMatrix));
+ 
+-		return scaleRectangle(corners, cameraDistance);
++		// Leave room for controls in the landing preview. Preserve reader zoom.
++		const previewScale = reading ? 1 : window.innerHeight <= 500 ? 1.18 :
++			window.innerWidth <= 480 ? 1.05 : 1;
++		return scaleRectangle(corners, cameraDistance * previewScale);
+ 	}
+ 
+ 	private async focusActiveArea(
+diff --git a/src/journey-highlights.css b/src/journey-highlights.css
+index 6dcf32d..9812655 100644
+--- a/src/journey-highlights.css
++++ b/src/journey-highlights.css
+@@ -138,3 +138,16 @@
+ 		color: #716583;
+ 	}
+ }
++
++@media (max-width: 720px) {
++	#journey { --thread: #6a899f; }
++	#journey .journey-copy { min-width: 0; font-size: 16px; }
++	#journey .journey-summary, #journey .journey-branches li {
++		font-size: clamp(16px, 4.6vw, 19px);
++		line-height: 1.45;
++	}
++	#journey .journey-branches strong { font-size: 1.15em; }
++	#journey .journey-branches > li { padding-left: calc(var(--turn) + 7px); }
++	#journey .wallet-thread { margin-left: 0; --turn: 14px; }
++	#journey .journey-list > li { scroll-margin-top: 76px; }
++}
+diff --git a/src/persistent-nav.css b/src/persistent-nav.css
+index 09545da..58deb43 100644
+--- a/src/persistent-nav.css
++++ b/src/persistent-nav.css
+@@ -68,3 +68,16 @@ body.reading #sb-back { left: auto; right: 14px; }
+ 	#diary-footer .end-spread { max-width: 824px; }
+ 	#diary-footer #diary-end { font-size: min(8vw, 100px); }
+ }
++
++@media (max-width: 1200px) {
++	#landing > .sb-topbar {
++		box-sizing: border-box;
++		padding-inline: max(5px, env(safe-area-inset-left)) max(5px, env(safe-area-inset-right));
++	}
++	#landing > .sb-topbar .sb-nav { min-width: 0; }
++	#landing > .sb-topbar .sb-nav a { color: #60594f; }
++	#landing > .sb-topbar .sb-nav a:focus-visible { outline: 2px solid currentColor; }
++}
++@media (max-width: 360px) {
++	#landing > .sb-topbar .sb-nav a { padding-inline: 1px; font-size: 10.5px; }
++}
+diff --git a/src/socialbook.css b/src/socialbook.css
+index d91076f..527dbc5 100644
+--- a/src/socialbook.css
++++ b/src/socialbook.css
+@@ -1973,9 +1973,6 @@ body.reading .sb-book-caption {
+ 		font-size: clamp(28px, 7vh, 40px);
+ 	}
+ 
+-	.story .sb-sub {
+-		display: none;
+-	}
+ 
+ }
+ 
+@@ -2131,3 +2128,22 @@ body.reading .sb-book-caption {
+ @media (max-height: 560px) {
+ 	#socialbook .sb-title-wrap { --reader: min(23vw, 16svh); }
+ }
++
++/* Reserve space for the fixed bar when a phone is turned sideways. */
++@media (max-height: 560px) and (orientation: landscape) {
++	#socialbook .sb-pin {
++		padding-top: calc(64px + env(safe-area-inset-top));
++		display: grid;
++		grid-template-columns: 55% 45%;
++		padding-inline: 3vw;
++	}
++	#socialbook .sb-headline { font-size: min(4.6vw, 8svh); }
++	#socialbook .sb-sub { font-size: clamp(13px, 2.6vw, 18px); }
++	#socialbook .sb-title-wrap { --reader: min(17vw, 27svh); margin: auto; }
++	#socialbook #sb-welcome-title { font-size: min(3.8vw, 6svh); }
++	#socialbook .sb-intro { width: 100%; height: auto; padding: 0; }
++}
++@media (max-width: 480px) and (orientation: portrait) {
++	#socialbook .sb-title-wrap { --reader: min(34vw, 18svh); margin: auto; }
++	#socialbook .sb-sub { padding-inline: 3vw; font-size: clamp(14px, 4.3vw, 19px); }
++}
+diff --git a/vite.config.js b/vite.config.js
+index bdd31a6..9b3a8ce 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -24,7 +24,7 @@ function staticReaderRoutes() {
+ 	};
+ }
+ function customNotFound() {
+-		const known = new Set(["/", "/index.html", "/socialbook", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
++		const known = new Set(["/", "/index.html", "/credits", "/socialbook", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
+ 	const install = (server, directory) => {
+ 		server.middlewares.use((req, res, next) => {
+ 			const path = new URL(req.url ?? "/", "http://localhost").pathname;
+@@ -42,6 +42,11 @@ function customNotFound() {
+ 	};
+ }
+ export default defineConfig({
++	build: {
++		rollupOptions: {
++			input: { home: resolve("index.html"), credits: resolve("credits/index.html") },
++		},
++	},
+ 	plugins: [staticReaderRoutes(), customNotFound()],
+ 	server: { host: "0.0.0.0" },
+ });

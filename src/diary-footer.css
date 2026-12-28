@@ -63,6 +63,53 @@ body.reading #diary-footer { display: none; }
 	.end-email { font-size: clamp(18px, 5.8vw, 24px); }
 }
 
+/* Keep the authored signature and fonts, but position them relative to the footer. */
+#diary-footer > p {
+	justify-self: center;
+	max-width: 100%;
+	text-align: center;
+	margin: clamp(32px, 6svh, 80px) 0 calc(24px + env(safe-area-inset-bottom)) !important;
+}
+#diary-footer > p > span { margin-left: 0 !important; }
+.end-email { display: grid; align-items: center; min-height: 44px; max-width: 100%; }
+
+@media (max-width: 1200px) {
+	#diary-footer {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: 1fr auto;
+		padding-top: calc(84px + env(safe-area-inset-top));
+		padding-left: max(6vw, calc(env(safe-area-inset-left) + 14px));
+		padding-right: max(6vw, calc(env(safe-area-inset-right) + 14px));
+		border-radius: min(10vw, 73px) min(10vw, 73px) 0 0;
+	}
+	.end-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.end-contact { grid-template-columns: minmax(0, 1fr); }
+	.end-contact nav { flex-wrap: wrap; gap: 0 24px; margin: 4px 0 16px; }
+	#diary-footer .credits-link { box-sizing: border-box; max-width: 100%; }
+}
+
+@media (max-width: 720px) {
+	.end-spread { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.end-contact { justify-items: center; text-align: center; }
+	.end-contact nav { justify-content: center; }
+	.end-contact strong { font-size: clamp(22px, 6.4vw, 26px); }
+}
+
+@media (min-width: 560px) and (max-height: 540px) and (orientation: landscape) {
+	#diary-footer { padding-top: calc(70px + env(safe-area-inset-top)); }
+	.end-spread {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 820px;
+		column-gap: 5%;
+	}
+	#diary-end { font-size: min(8vw, 15svh); }
+	.end-spread p { font-size: 18px; margin-top: 14px; }
+	.end-contact { justify-items: start; text-align: left; }
+	.end-contact nav { margin: 0 0 8px; }
+	.end-contact strong { font-size: 22px; }
+	.end-email { font-size: clamp(16px, 2.7vw, 22px); }
+}
+
 #open-diary {
 	position: absolute;
 	z-index: 5;
