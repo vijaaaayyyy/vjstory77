@@ -8,7 +8,7 @@ I’m Peddenti Vijay Teja, a computer science student at Amity University Bengal
 
 - **My Journey** shows two highlights per section. Expand an entry to see the projects, education and experiences behind it.
 - **SocialBook** is a 3D diary. Scroll to the book and select **Open diary**, or open a chapter directly at a URL such as [/readmode/portfolio/](https://vjstory77.vercel.app/readmode/portfolio/).
-- **Credits & Contributions** lists the original book, my work, design references and development tools. The credits roll can be paused or read at your own pace.
+- **Credits & Contributions** lists the people, assistance and inspiration behind the portfolio.
 
 ## Design and attribution
 
@@ -16,7 +16,7 @@ I designed the portfolio layout, selected and arranged the imagery and typefaces
 
 The 3D book, page-turn animation and original navigation come from [The Book of Qbject](https://github.com/Qbject/the-book-of-qbject), © 2025 Qbject. The original [MIT license](LICENSE) is included. Some book textures and media still load from the original external asset host. Third-party artwork, fonts and media retain their respective rights.
 
-[Gazi Jarin’s portfolio](https://www.gazijarin.com/) inspired the colours and typography of My Journey.
+Pinterest provided visual inspiration. I used ChatGPT for coding assistance.
 
 ## Run locally
 
@@ -47,4 +47,4 @@ Vite builds the portfolio and credits page into `dist/`. The build also emits st
 | Reader loading and page artwork | `src/boot.ts`, `src/main.ts`, `src/diary-art/` |
 | Three.js book and page rendering | `src/flipbook.ts`, `src/page.ts` |
 | Chapter URLs | `src/chapter-routes.ts` |
-| Credits, styling and playback | `credits/index.html`, `credits/credits.css`, `credits/credits.ts` |
+| Credits and styling | `credits/index.html`, `credits/credits.css` |

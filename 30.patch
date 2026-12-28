@@ -1,0 +1,156 @@
+diff --git a/README.md b/README.md
+index 7b0a631..f39c5eb 100644
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,7 @@ I’m Peddenti Vijay Teja, a computer science student at Amity University Bengal
+ 
+ - **My Journey** shows two highlights per section. Expand an entry to see the projects, education and experiences behind it.
+ - **SocialBook** is a 3D diary. Scroll to the book and select **Open diary**, or open a chapter directly at a URL such as [/readmode/portfolio/](https://vjstory77.vercel.app/readmode/portfolio/).
+-- **Credits & Contributions** rolls automatically on a cream page. Visitors who prefer reduced motion get a static version.
++- **Credits & Contributions** lists the people, assistance and inspiration behind the portfolio.
+ 
+ ## Design and attribution
+ 
+@@ -47,4 +47,4 @@ Vite builds the portfolio and credits page into `dist/`. The build also emits st
+ | Reader loading and page artwork | `src/boot.ts`, `src/main.ts`, `src/diary-art/` |
+ | Three.js book and page rendering | `src/flipbook.ts`, `src/page.ts` |
+ | Chapter URLs | `src/chapter-routes.ts` |
+-| Credits and automatic roll | `credits/index.html`, `credits/credits.css` |
++| Credits and styling | `credits/index.html`, `credits/credits.css` |
+diff --git a/credits/credits.css b/credits/credits.css
+index 1ab76f0..ba301f0 100644
+--- a/credits/credits.css
++++ b/credits/credits.css
+@@ -2,77 +2,57 @@ body {
+ 	margin: 0;
+ 	background: #f5efe2;
+ 	color: #1c1c22;
+-	text-align: center;
+ 	font-family: Georgia, "Times New Roman", serif;
+ }
+ a {
+-	position: fixed;
+-	z-index: 1;
+-	top: max(12px, env(safe-area-inset-top));
++	position: absolute;
++	top: max(6px, env(safe-area-inset-top));
+ 	left: max(8px, env(safe-area-inset-left));
+-	padding: 13px;
+-	color: inherit;
+-	background: #f5efe2;
++	padding: 14px;
+ 	font: 500 14px system-ui, sans-serif;
++	color: inherit;
+ 	text-decoration: none;
+ }
+ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+ main {
+-	height: 100vh;
+-	height: 100dvh;
+-	overflow: hidden;
+-	mask-image: linear-gradient(transparent 6%, black 20%, black 85%, transparent);
+-}
+-article {
+-	padding-inline: 6vw;
+-	animation: roll 28s linear forwards;
+-}
+-h1, p {
+-	margin: 0;
++	min-height: 100vh;
++	min-height: 100dvh;
++	box-sizing: border-box;
+ 	display: grid;
+-	place-content: center;
+-	grid-auto-flow: column;
+-	height: 24vh;
+-	height: 24dvh;
+-	font-size: clamp(56px, 9vw, 110px);
+-	font-weight: 400;
+-	letter-spacing: -.065em;
++	place-items: center;
++	text-align: center;
++	padding: max(60px, calc(50px + env(safe-area-inset-top))) 16px;
++}
++h1 {
++	margin: 0 0 26px;
++	font: italic 400 clamp(46px, 8vw, 72px)/1 Georgia, serif;
++	letter-spacing: -.055em;
+ }
+ span { color: #e5301f; }
+-dl { margin: 0; padding: 14vh 0 48vh; }
++dl { margin: 0; }
+ dt {
+-	color: #a53020;
+-	font: 600 clamp(11px, 1.1vw, 14px)/1.5 system-ui, sans-serif;
++	color: #993525;
++	font: 600 11px/1.4 system-ui, sans-serif;
+ 	text-transform: uppercase;
+-	letter-spacing: .15em;
++	letter-spacing: .13em;
+ }
+ dd {
+-	margin: 12px 0 0;
+-	font-size: clamp(29px, 5vw, 62px);
+-	letter-spacing: -.045em;
+-}
+-dd + dt { margin-top: clamp(96px, 24vh, 260px); }
+-small {
+-	display: block;
+-	margin-top: 10px;
+-	font-size: .53em;
+-	font-style: italic;
+-	letter-spacing: normal;
+-}
+-p { font-size: clamp(25px, 7.8vw, 76px); font-style: italic; }
+-@keyframes roll {
+-	from { transform: translateY(53vh); }
+-	to { transform: translateY(calc(62vh - 100%)); }
+-}
+-@supports (height: 100dvh) {
+-	@keyframes roll {
+-		from { transform: translateY(53dvh); }
+-		to { transform: translateY(calc(62dvh - 100%)); }
++	margin: 4px 0 0;
++	font-size: clamp(25px, 5vw, 34px);
++	line-height: 1.1;
++	letter-spacing: -.035em;
++}
++dd + dt { margin-top: 18px; }
++@media (max-height: 500px) and (min-width: 520px) {
++	h1 { margin-bottom: 14px; font-size: 38px; }
++	dl {
++		display: grid;
++		grid-template-columns: auto auto;
++		align-items: center;
++		gap: 6px 18px;
++		text-align: left;
+ 	}
+-}
+-@media (prefers-reduced-motion: reduce) {
+-	main { height: auto; overflow: visible; mask-image: none; }
+-	article { animation: none; padding-block: 70px 24px; }
+-	dl { padding: 30px 0; }
+-	dd + dt { margin-top: 56px; }
++	dt { text-align: right; font-size: 10px; }
++	dd { font-size: 22px; }
++	dd, dd + dt { margin: 0; }
+ }
+diff --git a/credits/index.html b/credits/index.html
+index 116c708..dcff026 100644
+--- a/credits/index.html
++++ b/credits/index.html
+@@ -17,13 +17,12 @@
+ 				<dt>Story, design &amp; development</dt>
+ 				<dd>Peddenti Vijay Teja</dd>
+ 				<dt>Original 3D book</dt>
+-				<dd>Qbject<small>The Book of Qbject</small></dd>
++				<dd>Qbject</dd>
+ 				<dt>AI assistance</dt>
+ 				<dd>ChatGPT</dd>
+ 				<dt>Visual inspiration</dt>
+ 				<dd>Pinterest</dd>
+ 			</dl>
+-			<p>Thank you for reading<span>.</span></p>
+ 		</article>
+ 	</main>
+ </body>
