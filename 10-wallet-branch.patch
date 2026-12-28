@@ -1,0 +1,40 @@
+diff --git a/index.html b/index.html
+index 8d082d3..7f85226 100644
+--- a/index.html
++++ b/index.html
+@@ -209,8 +209,11 @@
+ 								</span>
+ 							</button>
+ 							<ul id="projects-details" class="journey-branches" hidden>
+-								<li><strong>WalletX · My first quantum project</strong>Two payments can have the same amount. I built a mock wallet where you can search by date or merchant and compare the matching transactions.</li>
+-								<li><strong>How Grover’s search works</strong>My demo simulates a search for one match among N unsorted records. An oracle marks the match, and interference makes it more likely to appear when measured. Grover’s algorithm takes O(√N) oracle queries. A linear scan can check all N records. The wallet itself uses a classical search. <a href="https://walletx-5cby.vercel.app/">Explore WalletX</a></li>
++								<li><strong>WalletX · My first quantum project</strong>Two payments can have the same amount. I built a mock wallet where you can search by date or merchant and compare the matching transactions.
++									<ul class="wallet-thread">
++										<li><strong>How Grover’s search works</strong>My demo simulates a search for one match among N unsorted records. An oracle marks the match, and interference makes it more likely to appear when measured. Grover’s algorithm takes O(√N) oracle queries. A linear scan can check all N records. The wallet itself uses a classical search. <a href="https://walletx-5cby.vercel.app/">Explore WalletX</a></li>
++									</ul>
++								</li>
+ 								<li><strong>Turf DRS · Decision Review System</strong>Was the batter in before the stumps were broken? A close run-out can stop a box cricket match while everyone argues. I built a live review tool in HTML for local teams to revisit a disputed call and get back to the game.</li>
+ 								<li><strong>Old Times · Digital photo booth</strong>I combined webcam shots and uploaded photos in a browser editor. People have made about 50 photo strips with it. I added 300 DPI metadata so the PNGs keep their intended print size. <a href="https://old-times-pi.vercel.app/">Try the booth</a></li>
+ 								<li><strong>Website load tester</strong>I recorded clicks and replayed them in Chromium with Playwright. In one test I started a virtual user every second for 20 seconds and exported the results as JSON.</li>
+diff --git a/src/journey.css b/src/journey.css
+index d5117ee..89ce09b 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -200,3 +200,17 @@ body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+ }
+ .journey-next span { font-size: 20px; }
+ .journey-next:focus-visible { outline: 2px solid var(--sb-ink); outline-offset: 4px; }
++
++.journey-branches .wallet-thread {
++	list-style: none;
++	margin: 0;
++	padding: 0;
++}
++.wallet-thread > li {
++	padding: 18px 0 0 clamp(20px, 4vw, 36px);
++}
++.wallet-thread > li::before {
++	height: 30px;
++	width: clamp(13px, 2.6vw, 24px);
++}
++.wallet-thread a { display: block; width: fit-content; padding: 8px 0; }

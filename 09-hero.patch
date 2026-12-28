@@ -1,0 +1,123 @@
+diff --git a/src/socialbook.css b/src/socialbook.css
+index 441af2e..840be8c 100644
+--- a/src/socialbook.css
++++ b/src/socialbook.css
+@@ -2040,32 +2040,79 @@ body.reading .sb-book-caption {
+   white-space: nowrap;
+ }
+ 
+-/* Keep the original home coordinates without the chat surface. */
+-.sb-frame.sb-intro {
++/* Give the illustration its own space below the introduction. */
++#socialbook .sb-pin {
++	display: flex;
++	flex-direction: column;
++	align-items: center;
++	padding-top: clamp(72px, 11svh, 124px);
++	box-sizing: border-box;
++}
++#socialbook .sb-hero { position: static; flex: none; }
++#socialbook .sb-intro {
++	position: static;
++	transform: none;
+ 	background: transparent;
+ 	border: 0;
+ 	box-shadow: none;
++	overflow: visible;
+ 	pointer-events: none;
++	flex: 1;
++	min-height: 0;
++	padding: 2svh 0 6svh;
+ }
+-
+ .sb-intro .sb-welcome {
+-	inset: 56px 2px 142px;
++	position: static;
++	width: 100%;
++	padding: 0;
+ }
+-
+ .sb-intro .sb-title-wrap {
+-	translate: 0 -39px;
++	display: flex;
++	flex-direction: row-reverse;
++	align-items: center;
++	justify-content: center;
++	gap: clamp(12px, 3vw, 36px);
++	height: 100%;
++	width: 100%;
+ }
+-
+-@media (max-width: 720px) {
+-	.sb-intro .sb-welcome { inset: 50px 2px 129px; }
+-	.sb-intro .sb-title-wrap { translate: none; }
+-	.sb-intro #sb-welcome-title { translate: 0 -38px; }
++.sb-intro .sb-sitter {
++	position: static;
++	z-index: auto;
++	width: min(24vw, 180px);
++	height: 100%;
++	object-fit: contain;
+ }
+-
+-@media (max-width: 720px) and (max-height: 780px) {
+-	.sb-intro #sb-welcome-title { translate: 0 -32px; }
++.sb-intro #sb-welcome-title {
++	margin: 0;
++	font-size: clamp(20px, 6.4vw, 48px);
++}
++#socialbook .sb-headline .sb-name { display: block; }
++#socialbook .sb-headline { font-size: clamp(20px, min(7vw, 6svh), 60px); }
++#socialbook .sb-sub { max-width: 100%; }
++#socialbook .sb-sub span { font-size: 1.35em !important; }
++@media (max-width: 720px) {
++	#socialbook .sb-sub { font-size: clamp(15px, 4vw, 20px); }
++	.sb-intro .sb-title-wrap { flex-direction: column; }
++	.sb-intro .sb-sitter { width: min(38vw, 160px); height: auto; min-height: 0; }
+ }
+-
+ @media (max-height: 560px) {
+-	.sb-intro #sb-welcome-title { translate: 0 10px; }
++	.sb-intro .sb-title-wrap { flex-direction: row-reverse; }
++	.sb-intro .sb-sitter { width: min(20vw, 105px); }
++	.sb-intro #sb-welcome-title { font-size: min(6vw, 30px); }
++	#socialbook .sb-intro { padding: 0 0 2svh; }
++}
++#socialbook .name-wheel > span { justify-content: center; }
++@media (min-width: 721px) {
++	#socialbook .sb-topbar {
++		display: flex;
++		align-items: center;
++		justify-content: space-between;
++		padding-block: 16px;
++	}
++	#socialbook .sb-nav a {
++		flex: none;
++		font-size: 18px;
++		color: var(--sb-muted);
++	}
++	#socialbook .sb-nav a:hover { color: var(--sb-ink); }
+ }
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index 327bcbc..7e3ec70 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -118,17 +118,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		}
+ 
+ 
+-		// Keep the original greeting and illustration anchored below the headline.
+-		const { width: vw, height: vh } = visibleViewport();
+-		const compact = vh < 640;
+-		const gap = compact ? 18 : 28;
+-		const bottom = clamp(vh * 0.045, compact ? 16 : 22, 48);
+-		const top = hero.offsetTop + hero.offsetHeight + gap;
+-		const height = clamp(vh - top - bottom, 300, 660);
+-		frame.style.width = Math.min(1100, vw - (vw < 480 ? 24 : 32)) + "px";
+-		frame.style.height = height + "px";
+-		frame.style.top = Math.min(vh - bottom - height / 2, top + height / 2) + "px";
+-
++		const { height: vh } = visibleViewport();
+ 		const distance = -sequence.getBoundingClientRect().top / vh;
+ 		const fade = reduceMotion.matches ? 0 : smooth(clamp(distance / 0.42, 0, 1));
+ 		pin.style.opacity = String(1 - fade);

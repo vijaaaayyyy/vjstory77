@@ -1,0 +1,167 @@
+diff --git a/index.html b/index.html
+index f625593..9881931 100644
+--- a/index.html
++++ b/index.html
+@@ -185,7 +185,7 @@
+ 					<h2 id="journey-title">My journey</h2>
+ 					<ol class="journey-list">
+ 						<li id="education">
+-							<div class="journey-card">
++							<button type="button" class="journey-card" aria-expanded="false" aria-controls="education-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Education</strong>
+@@ -194,10 +194,14 @@
+ 									<span>Bengaluru, India</span>
+ 									<span class="journey-summary">I study computer science, from data structures to cryptography.</span>
+ 								</span>
+-							</div>
++							</button>
++							<ul id="education-details" class="journey-branches" hidden>
++								<li>B.Tech in Computer Science and Engineering</li>
++								<li>Coursework · [Add favourite subjects]</li>
++							</ul>
+ 						</li>
+ 						<li id="projects">
+-							<div class="journey-card">
++							<button type="button" class="journey-card" aria-expanded="false" aria-controls="projects-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Projects</strong>
+@@ -206,10 +210,15 @@
+ 									<span>Bengaluru, India</span>
+ 									<span class="journey-summary">BloodLink, Turf DRS and Mock Wallet.</span>
+ 								</span>
+-							</div>
++							</button>
++							<ul id="projects-details" class="journey-branches" hidden>
++								<li>BloodLink · [Add a project detail]</li>
++								<li>Turf DRS · [Add a project detail]</li>
++								<li>Mock Wallet · <a href="https://walletx-5cby.vercel.app/">Try transaction search</a> · <a href="https://github.com/vijaaaayyyy/walletx">Source</a></li>
++							</ul>
+ 						</li>
+ 						<li id="learning">
+-							<div class="journey-card">
++							<button type="button" class="journey-card" aria-expanded="false" aria-controls="learning-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5Q17 2 12 6v13" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Learning</strong>
+@@ -218,10 +227,14 @@
+ 									<span>Online</span>
+ 									<span class="journey-summary">I test quantum circuits and practise search algorithms.</span>
+ 								</span>
+-							</div>
++							</button>
++							<ul id="learning-details" class="journey-branches" hidden>
++								<li>Qiskit · <a href="https://quantum.cloud.ibm.com/learning">IBM Quantum Learning</a></li>
++								<li>DSA · Comparing linear and binary search</li>
++							</ul>
+ 						</li>
+ 						<li id="clubs">
+-							<div class="journey-card">
++							<button type="button" class="journey-card" aria-expanded="false" aria-controls="clubs-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M3 21v-2a8 6 0 0 1 16 0v2 M19 4q5 3 0 6 M20 14q3 1 3 6" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Leadership &amp; Clubs</strong>
+@@ -230,7 +243,11 @@
+ 									<span>Bengaluru, India</span>
+ 									<span class="journey-summary">I explore quantum computing with other students.</span>
+ 								</span>
+-							</div>
++							</button>
++							<ul id="clubs-details" class="journey-branches" hidden>
++								<li>[Role one] · [Dates and contribution]</li>
++								<li>[Role two] · [Dates and contribution]</li>
++							</ul>
+ 						</li>
+ 					</ol>
+ 				</div>
+diff --git a/src/journey.css b/src/journey.css
+index 3c64d61..3e232cd 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -92,3 +92,63 @@
+ 	}
+ 	#journey:focus-within { opacity: 1; }
+ }
++
++.story button.journey-card {
++	border: 0;
++	cursor: pointer;
++	padding-right: 30px;
++}
++
++.journey-card::after {
++	content: "+";
++	position: absolute;
++	top: 18px;
++	right: 4px;
++	font: 500 24px/1 var(--sb-sans);
++}
++.journey-card[aria-expanded="true"]::after { content: "−"; }
++.journey-card:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
++.journey-branches[hidden] { display: none; }
++.journey-branches {
++	list-style: none;
++	margin: 0 0 0 var(--rail);
++	padding: 0;
++	font: 500 15px/1.5 var(--sb-sans);
++	color: var(--sb-ink);
++}
++.journey-branches li {
++	position: relative;
++	padding: 6px 0 12px calc(21px + clamp(12px, 3vw, 24px));
++}
++.journey-branches li::before {
++	content: "";
++	position: absolute;
++	left: 0;
++	top: 0;
++	height: 17px;
++	width: 23px;
++	border: solid var(--sb-line);
++	border-width: 0 0 1px 1px;
++	border-bottom-left-radius: 14px;
++}
++.journey-branches a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
++#clubs:has([aria-expanded="true"])::before {
++	content: "";
++	position: absolute;
++	left: var(--rail);
++	top: 42px;
++	bottom: 0;
++	width: 1px;
++	background: var(--sb-line);
++}
++#clubs .journey-branches li::after {
++	content: "";
++	position: absolute;
++	left: -3px;
++	top: 3px;
++	width: 7px;
++	height: 7px;
++	border-radius: 50%;
++	background: var(--sb-muted);
++}
++#clubs .journey-branches li:last-child { background: var(--sb-paper); }
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index f0c1a56..1c4a0f5 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -162,6 +162,16 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 	sequence.querySelectorAll<HTMLAnchorElement>("[data-sb-email]").forEach(link => {
+ 		link.href = contactHref();
+ 	});
++	journey.querySelectorAll<HTMLButtonElement>(".journey-card").forEach(button => {
++		const panel = document.getElementById(button.getAttribute("aria-controls")!);
++		if (!panel) return;
++		button.addEventListener("click", () => {
++			panel.hidden = !panel.hidden;
++			button.setAttribute("aria-expanded", String(!panel.hidden));
++			schedule();
++		});
++	});
++
+ 	/* Mobile side panel ---------------------------------------------------- */
+ 
+ 	const menuBtn = document.getElementById("sb-menu-btn");

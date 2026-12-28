@@ -1,0 +1,32 @@
+diff --git a/src/socialbook.css b/src/socialbook.css
+index 840be8c..31b77a5 100644
+--- a/src/socialbook.css
++++ b/src/socialbook.css
+@@ -2116,3 +2116,27 @@ body.reading .sb-book-caption {
+ 	}
+ 	#socialbook .sb-nav a:hover { color: var(--sb-ink); }
+ }
++
++/* Seat the reader on the last letters, with room for his shoes. */
++#socialbook .sb-title-wrap {
++	--reader: min(31vw, 19svh, 166px);
++	position: relative;
++	display: block;
++	width: max-content;
++	height: auto;
++	padding: calc(1.25 * var(--reader)) calc(.6 * var(--reader)) 0 0;
++}
++#socialbook .sb-intro .sb-sitter {
++	position: absolute;
++	inset: 0 0 auto auto;
++	width: var(--reader);
++	height: auto;
++}
++#socialbook #sb-welcome-title {
++	font-size: clamp(18px, min(6.4vw, 6svh), 48px);
++	white-space: nowrap;
++	translate: 0 -.33em;
++}
++@media (max-height: 560px) {
++	#socialbook .sb-title-wrap { --reader: min(23vw, 16svh); }
++}

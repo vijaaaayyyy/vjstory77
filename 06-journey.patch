@@ -1,0 +1,203 @@
+diff --git a/index.html b/index.html
+index f4975ae..8d082d3 100644
+--- a/index.html
++++ b/index.html
+@@ -189,15 +189,14 @@
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Education</strong>
+-									<span>Amity University Bengaluru · B.Tech CSE</span>
+-									<span>[Dates]</span>
+-									<span>Bengaluru, India</span>
+-									<span class="journey-summary">I study computer science, from data structures to cryptography.</span>
++									<span>Amity University Bengaluru · 2025–2029</span>
++									<span class="journey-summary">B.Tech in Computer Science and Engineering</span>
+ 								</span>
+ 							</button>
+ 							<ul id="education-details" class="journey-branches" hidden>
+-								<li>B.Tech in Computer Science and Engineering</li>
+-								<li>Coursework · [Add favourite subjects]</li>
++								<li><strong>University</strong>I earned an 8.71 CGPA in my first year. My coursework includes data structures, algorithms and software engineering.</li>
++								<li><strong>Intermediate (+2) · 96%</strong>I completed Class XII at Tirumala Education Institute in 2025.</li>
++								<li><strong>Class X · 95%</strong>I won a prize at my school science fair in Class X.</li>
+ 							</ul>
+ 						</li>
+ 						<li id="projects">
+@@ -205,51 +204,66 @@
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" /></svg>
+ 								<span class="journey-copy">
+ 									<strong>Projects</strong>
+-									<span>Personal portfolio · Software development</span>
+-									<span>[Dates]</span>
+-									<span>Bengaluru, India</span>
+-									<span class="journey-summary">BloodLink, Turf DRS and Mock Wallet.</span>
++									<span>Quantum computing · Web development</span>
++									<span class="journey-summary">From finding a payment to reviewing a close call on the cricket turf.</span>
+ 								</span>
+ 							</button>
+ 							<ul id="projects-details" class="journey-branches" hidden>
+-								<li>BloodLink · [Add a project detail]</li>
+-								<li>Turf DRS · [Add a project detail]</li>
+-								<li>Mock Wallet · <a href="https://walletx-5cby.vercel.app/">Try transaction search</a> · <a href="https://github.com/vijaaaayyyy/walletx">Source</a></li>
++								<li><strong>WalletX · My first quantum project</strong>Two payments can have the same amount. I built a mock wallet where you can search by date or merchant and compare the matching transactions.</li>
++								<li><strong>How Grover’s search works</strong>My demo simulates a search for one match among N unsorted records. An oracle marks the match, and interference makes it more likely to appear when measured. Grover’s algorithm takes O(√N) oracle queries. A linear scan can check all N records. The wallet itself uses a classical search. <a href="https://walletx-5cby.vercel.app/">Explore WalletX</a></li>
++								<li><strong>Turf DRS · Decision Review System</strong>Was the batter in before the stumps were broken? A close run-out can stop a box cricket match while everyone argues. I built a live review tool in HTML for local teams to revisit a disputed call and get back to the game.</li>
++								<li><strong>Old Times · Digital photo booth</strong>I combined webcam shots and uploaded photos in a browser editor. People have made about 50 photo strips with it. I added 300 DPI metadata so the PNGs keep their intended print size. <a href="https://old-times-pi.vercel.app/">Try the booth</a></li>
++								<li><strong>Website load tester</strong>I recorded clicks and replayed them in Chromium with Playwright. In one test I started a virtual user every second for 20 seconds and exported the results as JSON.</li>
++								<li><strong>VJ Story · This portfolio</strong>I adapted an open-source 3D book with Three.js and TypeScript. Capping the pixel ratio at 1.5 instead of 2 means phones render about 44% fewer pixels per frame at the same viewport size.</li>
++							</ul>
++						</li>
++						<li id="skills">
++							<button type="button" class="journey-card" aria-expanded="false" aria-controls="skills-details">
++								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18"/></svg>
++								<span class="journey-copy">
++									<strong>Skills &amp; languages</strong>
++									<span>Programming · Web · Desktop</span>
++									<span class="journey-summary">I use C++ for problem solving and Python with PyQt5 for desktop interfaces.</span>
++								</span>
++							</button>
++							<ul id="skills-details" class="journey-branches" hidden>
++								<li><strong>Programming languages</strong>C, C++, Python, JavaScript and TypeScript</li>
++								<li><strong>Web development</strong>HTML, CSS, React, Next.js, Tailwind CSS and Three.js</li>
++								<li><strong>Python tools</strong>PyQt5 for desktop apps, NumPy for numerical work and FastAPI for APIs.</li>
++								<li><strong>Data, testing and deployment</strong>PostgreSQL, Supabase, Git, GitHub, Playwright, Vercel and Railway</li>
+ 							</ul>
+ 						</li>
+ 						<li id="learning">
+ 							<button type="button" class="journey-card" aria-expanded="false" aria-controls="learning-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5Q17 2 12 6v13" /></svg>
+ 								<span class="journey-copy">
+-									<strong>Learning</strong>
+-									<span>Independent study · Qiskit and DSA</span>
+-									<span>[Dates]</span>
+-									<span>Online</span>
+-									<span class="journey-summary">I test quantum circuits and practise search algorithms.</span>
++									<strong>What I’m learning</strong>
++									<span>Independent study · Quantum Club application</span>
++									<span class="journey-summary">I’m exploring how to teach quantum computing through interactive demos.</span>
+ 								</span>
+ 							</button>
+ 							<ul id="learning-details" class="journey-branches" hidden>
+-								<li>Qiskit · <a href="https://quantum.cloud.ibm.com/learning">IBM Quantum Learning</a></li>
+-								<li>DSA · Comparing linear and binary search</li>
++								<li><strong>BB84 · Workshop idea</strong>In my proposed simulator, two students would play sender and receiver. Each chooses a measurement basis for each qubit. They compare bases and keep the bits where their choices match.</li>
++								<li><strong>Quantum computing and security</strong>I’m studying linear algebra, multi-qubit systems and Qiskit. I’m also learning how ML-KEM establishes shared keys and how ML-DSA handles digital signatures.</li>
++								<li><strong>Data structures and algorithms</strong>I’ve solved 120 problems from Striver’s A2Z sheet in C++ alongside my LeetCode practice.</li>
+ 							</ul>
+ 						</li>
+ 						<li id="clubs">
+ 							<button type="button" class="journey-card" aria-expanded="false" aria-controls="clubs-details">
+ 								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M3 21v-2a8 6 0 0 1 16 0v2 M19 4q5 3 0 6 M20 14q3 1 3 6" /></svg>
+ 								<span class="journey-copy">
+-									<strong>Leadership &amp; Clubs</strong>
+-									<span>Quantum Club · Student community</span>
+-									<span>[Dates]</span>
+-									<span>Bengaluru, India</span>
+-									<span class="journey-summary">I explore quantum computing with other students.</span>
++									<strong>Past experience</strong>
++									<span>School · Public speaking</span>
++									<span class="journey-summary">Before I built interactive demos, I practised explaining ideas on stage.</span>
+ 								</span>
+ 							</button>
+ 							<ul id="clubs-details" class="journey-branches" hidden>
+-								<li>[Role one] · [Dates and contribution]</li>
+-								<li>[Role two] · [Dates and contribution]</li>
++								<li><strong>Maths Day</strong>I gave speeches at school events, including Maths Day.</li>
++								<li><strong>Science fair</strong>I spoke about science at school and won a science fair prize in Class X.</li>
+ 							</ul>
+ 						</li>
+ 					</ol>
++					<a class="journey-next" href="#book" data-sb-scroll="diary">Scroll to see Socialbook <span aria-hidden="true">↓</span></a>
+ 				</div>
+ 			</section>
+ 
+diff --git a/src/journey.css b/src/journey.css
+index 16eea66..d5117ee 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -30,8 +30,8 @@
+ 	left: var(--rail);
+ 	top: 42px;
+ 	bottom: -28px;
+-	width: 1px;
+-	background: var(--sb-line);
++	width: 2px;
++	background: var(--sb-muted);
+ }
+ 
+ .story .journey-card {
+@@ -52,7 +52,7 @@
+ 	height: 42px;
+ 	padding: 10px;
+ 	background: var(--sb-surface);
+-	border: 1px solid var(--sb-line);
++	border: 1px solid var(--sb-muted);
+ 	border-radius: 14px;
+ 	stroke: currentColor;
+ 	stroke-width: 1.6;
+@@ -127,8 +127,8 @@
+ 	top: 0;
+ 	height: 17px;
+ 	width: 23px;
+-	border: solid var(--sb-line);
+-	border-width: 0 0 1px 1px;
++	border: solid var(--sb-muted);
++	border-width: 0 0 2px 2px;
+ 	border-bottom-left-radius: 14px;
+ }
+ .journey-branches a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@@ -138,8 +138,8 @@
+ 	left: var(--rail);
+ 	top: 42px;
+ 	bottom: 0;
+-	width: 1px;
+-	background: var(--sb-line);
++	width: 2px;
++	background: var(--sb-muted);
+ }
+ #clubs .journey-branches li::after {
+ 	content: "";
+@@ -160,3 +160,43 @@ body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+ @media (prefers-reduced-motion: reduce) {
+ 	#landing #book { height: 102dvh; }
+ }
++
++.journey-branches li {
++	line-height: 1.6;
++	padding-bottom: 22px;
++	max-width: 62ch;
++}
++.journey-branches strong {
++	display: block;
++	margin-bottom: 4px;
++	font: 750 18px/1.35 var(--sb-display);
++}
++.journey-card::after {
++	border: 1px solid var(--sb-line);
++	border-radius: 50%;
++	width: 28px;
++	text-align: center;
++	line-height: 28px;
++	right: 0;
++}
++.journey-card:is(:hover, :focus-visible, [aria-expanded="true"])::after {
++	background: var(--sb-ink);
++	color: var(--sb-paper);
++}
++.story .journey-next {
++	display: flex;
++	align-items: center;
++	justify-content: center;
++	gap: 14px;
++	margin: 36px auto 0;
++	padding: 14px 20px;
++	width: fit-content;
++	max-width: 100%;
++	border-radius: 32px;
++	background: var(--sb-ink);
++	color: var(--sb-paper);
++	font: 700 16px/1.4 var(--sb-sans);
++	text-decoration: none;
++}
++.journey-next span { font-size: 20px; }
++.journey-next:focus-visible { outline: 2px solid var(--sb-ink); outline-offset: 4px; }

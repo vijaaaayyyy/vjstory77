@@ -1,75 +1,78 @@
-# VJ Story — Interactive 3D Portfolio
+# Vijay portfolio patches
 
-An interactive portfolio that presents my personal journey through a virtual book, combining creative web development, 3D interactions, and a chat interface.
+Base commit 1c12aa7 in vijaaaayyyy/vjstory77. Start with a clean checkout. Extract this folder as vj-patches inside the repository. From the repository root run npm ci and npm run dev. Keep the dev server running. In a second terminal apply one step at a time. Each patch contains exact file paths, removed lines (-) and added lines (+). Check the browser before committing each step. If git apply --check fails, stop and compare your checkout to the base and preceding steps.
 
-**[Live website](https://vjstory77.vercel.app)**
+## 01-remove-chat
 
-## About the project
+Changes index.html, src/socialbook.css, src/socialbook.ts
 
-Instead of a conventional portfolio, VJ Story lets visitors explore chapters about my background, projects and interests. The experience is a personalized adaptation of Qbject's interactive book project.
+~~~sh
+git apply --check vj-patches/01-remove-chat.patch
+git apply --index vj-patches/01-remove-chat.patch
+~~~
 
-## My contributions
+Check the original headline, illustration and time-based greeting. The green chat box should be gone.
 
-- Personalized portfolio chapters and content
-- Custom layout, styling and interface improvements
-- Portfolio-specific chat experience
-- Navigation and chapter-selection customizations
+~~~sh
+git commit -m "01-remove-chat"
+~~~
 
-## What comes from the original project
+## 02-timeline
 
-The foundation is [The Book of Qbject](https://github.com/Qbject/the-book-of-qbject), including the original interactive 3D book, its page animations and book navigation.
+Changes index.html, src/journey.css, src/socialbook.ts
 
-This repository is an adaptation, not a claim that I created the original 3D book from scratch. Original project assets, where still present, remain credited to their original creator.
+~~~sh
+git apply --check vj-patches/02-timeline.patch
+git apply --index vj-patches/02-timeline.patch
+~~~
 
-## Tech stack
+Scroll to My journey. Look for four entries and a continuous thread. Edit placeholder dates and copy in index.html after applying all patches.
 
-TypeScript · Three.js · JavaScript · HTML/CSS · GSAP · Vite
+~~~sh
+git commit -m "02-timeline"
+~~~
 
-## Features
+## 03-dissolve
 
-- Interactive 3D book and page transitions
-- Personalized chapters and project showcase
-- Chat interface
-- Chapter navigation
+Changes src/journey.css, src/socialbook.ts
 
-## Screenshots
+~~~sh
+git apply --check vj-patches/03-dissolve.patch
+git apply --index vj-patches/03-dissolve.patch
+~~~
 
-### Homepage
+Scroll slowly in both directions. Check that the hero dissolves and the timeline appears. Try reduced motion for an instant transition.
 
-<!-- Add the current homepage screenshot to screenshots/homepage.png and insert a Markdown image here. -->
+~~~sh
+git commit -m "03-dissolve"
+~~~
 
-### 3D book
+## 04-branches
 
-<!-- Add the current interactive book screenshot to screenshots/book.png. -->
+Changes index.html, src/journey.css, src/socialbook.ts
 
-### Chat
+~~~sh
+git apply --check vj-patches/04-branches.patch
+git apply --index vj-patches/04-branches.patch
+~~~
 
-<!-- Add the current chat interface screenshot to screenshots/chat.png. -->
+Click, tap or press Enter and Space. Check that each card toggles independently, links work and the two club roles share one heading.
 
-## Getting started
+~~~sh
+git commit -m "04-branches"
+~~~
 
-```bash
-git clone https://github.com/vijaaaayyyy/vjstory77.git
-cd vjstory77
-npm install
-npm run dev
-```
+## 05-book
 
-```bash
-npm test
-npm run build
-npm run preview
-```
+Changes index.html, src/journey.css, src/socialbook.ts
 
-## Future improvements
+~~~sh
+git apply --check vj-patches/05-book.patch
+git apply --index vj-patches/05-book.patch
+~~~
 
-- Improve mobile usability, accessibility and 3D performance
-- Expand the project showcase and interactive experiences
+Expand the last card. Scroll past it, open the book, turn a page and return to the cover. Press Escape to go back. Try the Diary shortcut and repeat on mobile.
 
-## Credits & license
-
-Based on [The Book of Qbject](https://github.com/Qbject/the-book-of-qbject), © 2025 Qbject, licensed under the [MIT License](LICENSE). The original copyright notice and license terms are retained.
-
-Portfolio adaptation by Vijay Peddinti (VJ).
-
-[GitHub profile](https://github.com/vijaaaayyyy) · [LinkedIn](https://www.linkedin.com/in/vijay-teja-172688381)
+~~~sh
+git commit -m "05-book"
+~~~

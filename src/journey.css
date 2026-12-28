@@ -1,0 +1,276 @@
+/* Mark the point where each branch leaves its parent line. */
+#journey .journey-branches li::after {
+	content: "";
+	position: absolute;
+	left: 1px;
+	top: -2px;
+	transform: translate(-50%, -50%);
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--thread, #716453);
+	pointer-events: none;
+}
+#journey .wallet-thread > li::after,
+#journey #clubs .journey-branches li:last-child::after {
+	top: 0;
+}
+
+#journey {
+	--rail: 21px;
+	position: relative;
+	width: min(680px, calc(100% - 36px));
+	margin: 0 auto;
+	padding: 48px 0 64px;
+	font-family: var(--sb-sans);
+}
+
+.story #journey-title {
+	margin: 0 0 26px;
+	font: 800 clamp(36px, 6vw, 56px)/1.1 var(--sb-display);
+	letter-spacing: -.04em;
+}
+
+.journey-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.journey-list > li {
+	position: relative;
+	scroll-margin-top: 32px;
+}
+
+.journey-list > li:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	left: var(--rail);
+	top: 42px;
+	bottom: -28px;
+	width: 2px;
+	background: var(--sb-muted);
+}
+
+.story .journey-card {
+	position: relative;
+	display: grid;
+	width: 100%;
+	grid-template-columns: 42px 1fr;
+	align-items: start;
+	gap: clamp(12px, 3vw, 24px);
+	background: transparent;
+	padding: 18px 0;
+	text-align: left;
+	color: var(--sb-ink);
+}
+
+.journey-card svg {
+	width: 42px;
+	height: 42px;
+	padding: 10px;
+	background: var(--sb-surface);
+	border: 1px solid var(--sb-muted);
+	border-radius: 14px;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	fill: none;
+}
+
+.journey-copy {
+	display: grid;
+	color: var(--sb-muted);
+	font: 500 14px/1.45 var(--sb-sans);
+	gap: 2px;
+}
+
+.journey-copy strong {
+	font: 800 clamp(19px, 3.4vw, 24px)/1.25 var(--sb-display);
+	letter-spacing: -.02em;
+	color: var(--sb-ink);
+}
+
+.journey-copy .journey-summary {
+	margin-top: 6px;
+	font-size: 16px;
+	color: var(--sb-ink);
+}
+
+#landing .sb-pin { position: relative; }
+
+#landing :is(#socialbook, #book) { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+	#landing .sb-pin { position: sticky; top: 0; }
+	#journey {
+		margin-top: -18dvh;
+		opacity: calc(var(--enter, 1) * var(--exit, 1));
+	}
+	#journey:focus-within { opacity: var(--exit, 1); }
+}
+
+.story button.journey-card {
+	border: 0;
+	cursor: pointer;
+	padding-right: 30px;
+}
+
+.journey-card::after {
+	content: "+";
+	position: absolute;
+	top: 18px;
+	right: 4px;
+	font: 500 24px/1 var(--sb-sans);
+}
+.journey-card[aria-expanded="true"]::after { content: "−"; }
+.journey-card:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.journey-branches[hidden] { display: none; }
+.journey-branches {
+	list-style: none;
+	margin: 0 0 0 var(--rail);
+	padding: 0;
+	font: 500 15px/1.5 var(--sb-sans);
+	color: var(--sb-ink);
+}
+.journey-branches li {
+	position: relative;
+	padding: 6px 0 12px calc(21px + clamp(12px, 3vw, 24px));
+}
+.journey-branches li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 17px;
+	width: 23px;
+	border: solid var(--sb-muted);
+	border-width: 0 0 2px 2px;
+	border-bottom-left-radius: 14px;
+}
+.journey-branches a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#clubs:has([aria-expanded="true"])::before {
+	content: "";
+	position: absolute;
+	left: var(--rail);
+	top: 42px;
+	bottom: 0;
+	width: 2px;
+	background: var(--sb-muted);
+}
+#clubs .journey-branches li::after {
+	content: "";
+	position: absolute;
+	left: -3px;
+	top: 3px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--sb-muted);
+}
+#clubs .journey-branches li:last-child { background: var(--sb-paper); }
+
+body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+	#journey { padding-bottom: 20dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#landing #book { height: 102dvh; }
+}
+
+.journey-branches li {
+	line-height: 1.6;
+	padding-bottom: 22px;
+	max-width: 62ch;
+}
+.journey-branches strong {
+	display: block;
+	margin-bottom: 4px;
+	font: 750 18px/1.35 var(--sb-display);
+}
+.journey-card::after {
+	border: 1px solid var(--sb-line);
+	border-radius: 50%;
+	width: 28px;
+	text-align: center;
+	line-height: 28px;
+	right: 0;
+}
+.journey-card:is(:hover, :focus-visible, [aria-expanded="true"])::after {
+	background: var(--sb-ink);
+	color: var(--sb-paper);
+}
+.story .journey-next {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin: 36px auto 0;
+	padding: 14px 20px;
+	width: fit-content;
+	max-width: 100%;
+	border-radius: 32px;
+	background: var(--sb-ink);
+	color: var(--sb-paper);
+	font: 700 16px/1.4 var(--sb-sans);
+	text-decoration: none;
+}
+.journey-next span { font-size: 20px; }
+.journey-next:focus-visible { outline: 2px solid var(--sb-ink); outline-offset: 4px; }
+
+.journey-branches .wallet-thread {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.wallet-thread > li {
+	padding: 18px 0 0 clamp(20px, 4vw, 36px);
+}
+.wallet-thread > li::before {
+	height: 30px;
+	width: clamp(13px, 2.6vw, 24px);
+}
+.wallet-thread a { display: block; width: fit-content; padding: 8px 0; }
+
+/* Align each curved connector with the first line of its heading. */
+#journey {
+	--thread: #716453;
+	--turn: clamp(22px, 4vw, 32px);
+}
+.journey-list > li:not(:last-child)::before,
+#clubs:has([aria-expanded="true"])::before {
+	background: var(--thread);
+}
+.journey-branches > li {
+	padding-left: calc(var(--turn) + 12px);
+}
+.journey-branches li::before {
+	box-sizing: border-box;
+	left: 0;
+	top: -6px;
+	width: var(--turn);
+	height: 25px;
+	border-color: var(--thread);
+	border-bottom-left-radius: 21px;
+}
+.journey-branches .wallet-thread {
+	margin: 9px 0 0 2px;
+	--turn: clamp(15px, 3vw, 24px);
+}
+.wallet-thread > li {
+	padding: 12px 0 0 calc(var(--turn) + 9px);
+}
+.wallet-thread > li::before {
+	top: 0;
+	height: 25px;
+	border-bottom-left-radius: 17px;
+}
+#clubs .journey-branches li::after {
+	left: -2px;
+	top: -4px;
+	width: 6px;
+	height: 6px;
+	background: var(--thread);
+}
+#clubs .journey-branches li:last-child::before { top: 0; height: 19px; }

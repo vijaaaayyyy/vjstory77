@@ -1,0 +1,50 @@
+diff --git a/src/journey.css b/src/journey.css
+index 89ce09b..7df59e6 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -214,3 +214,45 @@ body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+ 	width: clamp(13px, 2.6vw, 24px);
+ }
+ .wallet-thread a { display: block; width: fit-content; padding: 8px 0; }
++
++/* Align each curved connector with the first line of its heading. */
++#journey {
++	--thread: #716453;
++	--turn: clamp(22px, 4vw, 32px);
++}
++.journey-list > li:not(:last-child)::before,
++#clubs:has([aria-expanded="true"])::before {
++	background: var(--thread);
++}
++.journey-branches > li {
++	padding-left: calc(var(--turn) + 12px);
++}
++.journey-branches li::before {
++	box-sizing: border-box;
++	left: 0;
++	top: -6px;
++	width: var(--turn);
++	height: 25px;
++	border-color: var(--thread);
++	border-bottom-left-radius: 21px;
++}
++.journey-branches .wallet-thread {
++	margin: 9px 0 0 2px;
++	--turn: clamp(15px, 3vw, 24px);
++}
++.wallet-thread > li {
++	padding: 12px 0 0 calc(var(--turn) + 9px);
++}
++.wallet-thread > li::before {
++	top: 0;
++	height: 25px;
++	border-bottom-left-radius: 17px;
++}
++#clubs .journey-branches li::after {
++	left: -2px;
++	top: -4px;
++	width: 6px;
++	height: 6px;
++	background: var(--thread);
++}
++#clubs .journey-branches li:last-child::before { top: 0; height: 19px; }

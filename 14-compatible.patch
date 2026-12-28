@@ -1,0 +1,25 @@
+diff --git a/src/journey.css b/src/journey.css
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -1,3 +1,21 @@
++/* Mark the point where each branch leaves its parent line. */
++#journey .journey-branches li::after {
++	content: "";
++	position: absolute;
++	left: 1px;
++	top: -2px;
++	transform: translate(-50%, -50%);
++	width: 7px;
++	height: 7px;
++	border-radius: 50%;
++	background: var(--thread, #716453);
++	pointer-events: none;
++}
++#journey .wallet-thread > li::after,
++#journey #clubs .journey-branches li:last-child::after {
++	top: 0;
++}
++
+ #journey {
+ 	--rail: 21px;
+ 	position: relative;

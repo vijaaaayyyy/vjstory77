@@ -1,0 +1,188 @@
+diff --git a/index.html b/index.html
+index e8424cd..f625593 100644
+--- a/index.html
++++ b/index.html
+@@ -117,9 +117,9 @@
+ 						</button>
+ 						<nav class="sb-nav" aria-label="Page sections">
+ 							<a href="#socialbook">About Me</a>
+-							<a href="#book">Portfolio</a>
++							<a href="#journey">Portfolio</a>
+ 							<a href="#contact" data-sb-email>Contact</a>
+-							<a href="https://github.com/vijaaaayyyy">Projects</a>
++							<a href="#projects">Projects</a>
+ 							<a href="#book">Diary</a>
+ 
+ 						</nav>
+@@ -137,8 +137,8 @@
+ 							</div>
+ 							<nav class="sb-drawer-nav" aria-label="Mobile page sections">
+ 								<a href="#socialbook">About Me</a>
+-								<a href="#book">Portfolio</a>
+-								<a href="https://github.com/vijaaaayyyy">Projects</a>
++								<a href="#journey">Portfolio</a>
++								<a href="#projects">Projects</a>
+ 								<a href="#contact" data-sb-email="true">Contact</a>
+ 								<a href="#socialbook" data-sb-scroll="diary">Diary</a>
+ 							</nav>
+@@ -181,6 +181,59 @@
+ 						</div>
+ 					</div>
+ 				</div>
++				<div id="journey" role="region" aria-labelledby="journey-title">
++					<h2 id="journey-title">My journey</h2>
++					<ol class="journey-list">
++						<li id="education">
++							<div class="journey-card">
++								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7" /></svg>
++								<span class="journey-copy">
++									<strong>Education</strong>
++									<span>Amity University Bengaluru · B.Tech CSE</span>
++									<span>[Dates]</span>
++									<span>Bengaluru, India</span>
++									<span class="journey-summary">I study computer science, from data structures to cryptography.</span>
++								</span>
++							</div>
++						</li>
++						<li id="projects">
++							<div class="journey-card">
++								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" /></svg>
++								<span class="journey-copy">
++									<strong>Projects</strong>
++									<span>Personal portfolio · Software development</span>
++									<span>[Dates]</span>
++									<span>Bengaluru, India</span>
++									<span class="journey-summary">BloodLink, Turf DRS and Mock Wallet.</span>
++								</span>
++							</div>
++						</li>
++						<li id="learning">
++							<div class="journey-card">
++								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5Q17 2 12 6v13" /></svg>
++								<span class="journey-copy">
++									<strong>Learning</strong>
++									<span>Independent study · Qiskit and DSA</span>
++									<span>[Dates]</span>
++									<span>Online</span>
++									<span class="journey-summary">I test quantum circuits and practise search algorithms.</span>
++								</span>
++							</div>
++						</li>
++						<li id="clubs">
++							<div class="journey-card">
++								<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M3 21v-2a8 6 0 0 1 16 0v2 M19 4q5 3 0 6 M20 14q3 1 3 6" /></svg>
++								<span class="journey-copy">
++									<strong>Leadership &amp; Clubs</strong>
++									<span>Quantum Club · Student community</span>
++									<span>[Dates]</span>
++									<span>Bengaluru, India</span>
++									<span class="journey-summary">I explore quantum computing with other students.</span>
++								</span>
++							</div>
++						</li>
++					</ol>
++				</div>
+ 			</section>
+ 
+ 			<section id="book" class="sb-book" aria-label="Hope on Him — The Social Diary of a Young Man">
+diff --git a/src/journey.css b/src/journey.css
+new file mode 100644
+index 0000000..7d5b2b9
+--- /dev/null
++++ b/src/journey.css
+@@ -0,0 +1,83 @@
++#journey {
++	--rail: 21px;
++	position: relative;
++	width: min(680px, calc(100% - 36px));
++	margin: 0 auto;
++	padding: 48px 0 64px;
++	font-family: var(--sb-sans);
++}
++
++.story #journey-title {
++	margin: 0 0 26px;
++	font: 800 clamp(36px, 6vw, 56px)/1.1 var(--sb-display);
++	letter-spacing: -.04em;
++}
++
++.journey-list {
++	list-style: none;
++	margin: 0;
++	padding: 0;
++}
++
++.journey-list > li {
++	position: relative;
++	scroll-margin-top: 32px;
++}
++
++.journey-list > li:not(:last-child)::before {
++	content: "";
++	position: absolute;
++	left: var(--rail);
++	top: 42px;
++	bottom: -28px;
++	width: 1px;
++	background: var(--sb-line);
++}
++
++.story .journey-card {
++	position: relative;
++	display: grid;
++	width: 100%;
++	grid-template-columns: 42px 1fr;
++	align-items: start;
++	gap: clamp(12px, 3vw, 24px);
++	background: transparent;
++	padding: 18px 0;
++	text-align: left;
++	color: var(--sb-ink);
++}
++
++.journey-card svg {
++	width: 42px;
++	height: 42px;
++	padding: 10px;
++	background: var(--sb-surface);
++	border: 1px solid var(--sb-line);
++	border-radius: 14px;
++	stroke: currentColor;
++	stroke-width: 1.6;
++	stroke-linejoin: round;
++	stroke-linecap: round;
++	fill: none;
++}
++
++.journey-copy {
++	display: grid;
++	color: var(--sb-muted);
++	font: 500 14px/1.45 var(--sb-sans);
++	gap: 2px;
++}
++
++.journey-copy strong {
++	font: 800 clamp(19px, 3.4vw, 24px)/1.25 var(--sb-display);
++	letter-spacing: -.02em;
++	color: var(--sb-ink);
++}
++
++.journey-copy .journey-summary {
++	margin-top: 6px;
++	font-size: 16px;
++	color: var(--sb-ink);
++}
++
++#landing .sb-pin { position: relative; }
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index aa39edb..5f86e80 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -2,6 +2,7 @@ import type Flipbook from "./flipbook";
+ import { isReaderPath } from "./chapter-routes";
+ import { contactHref } from "./socialbook-story";
+ import "./socialbook.css";
++import "./journey.css";
+ 
+ const READER_AT = 0.965;
+ 

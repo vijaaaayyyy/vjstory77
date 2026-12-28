@@ -1,0 +1,23 @@
+diff --git a/src/journey.css b/src/journey.css
+index 343b2b2..1031929 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -241,8 +241,8 @@ body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+ .journey-branches li::after {
+ 	content: "";
+ 	position: absolute;
+-	left: var(--turn);
+-	top: 18px;
++	left: 1px;
++	top: -2px;
+ 	transform: translate(-50%, -50%);
+ 	width: 7px;
+ 	height: 7px;
+@@ -250,5 +250,6 @@ body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
+ 	background: var(--thread);
+ 	pointer-events: none;
+ }
+-.wallet-thread > li::after { top: 24px; }
++.wallet-thread > li::after,
++#clubs .journey-branches li:last-child::after { top: 0; }
+ #clubs .journey-branches li:last-child::before { top: 0; height: 19px; }

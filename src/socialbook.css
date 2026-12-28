@@ -39,12 +39,12 @@ body {
 }
 
 /* ==========================================================================
-   Landing + chat scroll sequence
+   Landing sequence
    ========================================================================== */
 
 #landing #socialbook {
 	position: relative;
-	height: 960svh;
+	height: auto;
 	width: 100%;
 	max-width: none;
 	margin: 0;
@@ -2038,4 +2038,105 @@ body.reading .sb-book-caption {
   display: flex;
   align-items: center;
   white-space: nowrap;
+}
+
+/* Give the illustration its own space below the introduction. */
+#socialbook .sb-pin {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: clamp(72px, 11svh, 124px);
+	box-sizing: border-box;
+}
+#socialbook .sb-hero { position: static; flex: none; }
+#socialbook .sb-intro {
+	position: static;
+	transform: none;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	overflow: visible;
+	pointer-events: none;
+	flex: 1;
+	min-height: 0;
+	padding: 2svh 0 6svh;
+}
+.sb-intro .sb-welcome {
+	position: static;
+	width: 100%;
+	padding: 0;
+}
+.sb-intro .sb-title-wrap {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(12px, 3vw, 36px);
+	height: 100%;
+	width: 100%;
+}
+.sb-intro .sb-sitter {
+	position: static;
+	z-index: auto;
+	width: min(24vw, 180px);
+	height: 100%;
+	object-fit: contain;
+}
+.sb-intro #sb-welcome-title {
+	margin: 0;
+	font-size: clamp(20px, 6.4vw, 48px);
+}
+#socialbook .sb-headline .sb-name { display: block; }
+#socialbook .sb-headline { font-size: clamp(20px, min(7vw, 6svh), 60px); }
+#socialbook .sb-sub { max-width: 100%; }
+#socialbook .sb-sub span { font-size: 1.35em !important; }
+@media (max-width: 720px) {
+	#socialbook .sb-sub { font-size: clamp(15px, 4vw, 20px); }
+	.sb-intro .sb-title-wrap { flex-direction: column; }
+	.sb-intro .sb-sitter { width: min(38vw, 160px); height: auto; min-height: 0; }
+}
+@media (max-height: 560px) {
+	.sb-intro .sb-title-wrap { flex-direction: row-reverse; }
+	.sb-intro .sb-sitter { width: min(20vw, 105px); }
+	.sb-intro #sb-welcome-title { font-size: min(6vw, 30px); }
+	#socialbook .sb-intro { padding: 0 0 2svh; }
+}
+#socialbook .name-wheel > span { justify-content: center; }
+@media (min-width: 721px) {
+	#socialbook .sb-topbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-block: 16px;
+	}
+	#socialbook .sb-nav a {
+		flex: none;
+		font-size: 18px;
+		color: var(--sb-muted);
+	}
+	#socialbook .sb-nav a:hover { color: var(--sb-ink); }
+}
+
+/* Seat the reader on the last letters, with room for his shoes. */
+#socialbook .sb-title-wrap {
+	--reader: min(31vw, 19svh, 166px);
+	position: relative;
+	display: block;
+	width: max-content;
+	height: auto;
+	padding: calc(1.25 * var(--reader)) calc(.6 * var(--reader)) 0 0;
+}
+#socialbook .sb-intro .sb-sitter {
+	position: absolute;
+	inset: 0 0 auto auto;
+	width: var(--reader);
+	height: auto;
+}
+#socialbook #sb-welcome-title {
+	font-size: clamp(18px, min(6.4vw, 6svh), 48px);
+	white-space: nowrap;
+	translate: 0 -.33em;
+}
+@media (max-height: 560px) {
+	#socialbook .sb-title-wrap { --reader: min(23vw, 16svh); }
 }

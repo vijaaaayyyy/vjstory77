@@ -1,0 +1,79 @@
+diff --git a/index.html b/index.html
+index 9881931..f4975ae 100644
+--- a/index.html
++++ b/index.html
+@@ -120,7 +120,7 @@
+ 							<a href="#journey">Portfolio</a>
+ 							<a href="#contact" data-sb-email>Contact</a>
+ 							<a href="#projects">Projects</a>
+-							<a href="#book">Diary</a>
++							<a href="#book" data-sb-scroll="diary">Diary</a>
+ 
+ 						</nav>
+ 					</header>
+diff --git a/src/journey.css b/src/journey.css
+index 3e232cd..16eea66 100644
+--- a/src/journey.css
++++ b/src/journey.css
+@@ -88,9 +88,9 @@
+ 	#landing .sb-pin { position: sticky; top: 0; }
+ 	#journey {
+ 		margin-top: -18dvh;
+-		opacity: var(--enter, 1);
++		opacity: calc(var(--enter, 1) * var(--exit, 1));
+ 	}
+-	#journey:focus-within { opacity: 1; }
++	#journey:focus-within { opacity: var(--exit, 1); }
+ }
+ 
+ .story button.journey-card {
+@@ -152,3 +152,11 @@
+ 	background: var(--sb-muted);
+ }
+ #clubs .journey-branches li:last-child { background: var(--sb-paper); }
++
++body:not(.reading) :is(.flipbook-canvas, .sb-book-caption) { opacity: 0; }
++@media (prefers-reduced-motion: no-preference) {
++	#journey { padding-bottom: 20dvh; }
++}
++@media (prefers-reduced-motion: reduce) {
++	#landing #book { height: 102dvh; }
++}
+diff --git a/src/socialbook.ts b/src/socialbook.ts
+index 1c4a0f5..327bcbc 100644
+--- a/src/socialbook.ts
++++ b/src/socialbook.ts
+@@ -67,7 +67,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 			top,
+ 			behavior: immediate || reduceMotion.matches ? "auto" : "smooth",
+ 		});
+-	const scrollToDiary = () => scrollToY(docTop(bookSection));
++	const scrollToDiary = () => scrollToY(docTop(bookSection) + bookTravel());
+ 
+ 	const placeReveal = (progress: number) => {
+ 		const { width: vw, height: vh } = visibleViewport();
+@@ -82,7 +82,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		const tilt = rm ? 0 : (1 - eased) * 5;
+ 		const yaw = rm ? 0 : (1 - eased) * 1.2;
+ 		canvas.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+-		canvas.style.opacity = String(clamp(progress / 0.05, 0, 1));
++		canvas.style.opacity = String(clamp(progress / 0.16, 0, 1));
+ 		book.setLandingRotation(yaw);
+ 		caption.style.opacity = String(
+ 			clamp(progress / 0.08, 0, 1) * (1 - smooth(clamp((progress - 0.78) / 0.16, 0, 1))),
+@@ -136,7 +136,14 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+ 		pin.style.visibility = fade === 1 ? "hidden" : "";
+ 		journey.style.setProperty("--enter", String(smooth(clamp((distance - 0.12) / 0.34, 0, 1))));
+ 
+-		const bp = clamp(-bookSection.getBoundingClientRect().top / bookTravel(), 0, 1);
++		const bookTop = bookSection.getBoundingClientRect().top;
++		const lead = vh * 0.6;
++		const exit = smooth(clamp((lead - bookTop) / (vh * 0.44), 0, 1));
++		journey.style.visibility = !reduceMotion.matches && exit === 1 ? "hidden" : "";
++		journey.style.setProperty("--exit", String(1 - exit));
++		const bp = reduceMotion.matches
++			? (bookTop <= 1 ? 1 : 0)
++			: clamp((lead - bookTop) / (bookTravel() + lead), 0, 1);
+ 		if (bp > 0.0005) {
+ 			document.body.classList.remove("book-pending");
+ 			placeReveal(bp);
