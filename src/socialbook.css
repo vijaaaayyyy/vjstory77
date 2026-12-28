@@ -1973,9 +1973,6 @@ body.reading .sb-book-caption {
 		font-size: clamp(28px, 7vh, 40px);
 	}
 
-	.story .sb-sub {
-		display: none;
-	}
 
 }
 
@@ -2130,4 +2127,23 @@ body.reading .sb-book-caption {
 }
 @media (max-height: 560px) {
 	#socialbook .sb-title-wrap { --reader: min(23vw, 16svh); }
+}
+
+/* Reserve space for the fixed bar when a phone is turned sideways. */
+@media (max-height: 560px) and (orientation: landscape) {
+	#socialbook .sb-pin {
+		padding-top: calc(64px + env(safe-area-inset-top));
+		display: grid;
+		grid-template-columns: 55% 45%;
+		padding-inline: 3vw;
+	}
+	#socialbook .sb-headline { font-size: min(4.6vw, 8svh); }
+	#socialbook .sb-sub { font-size: clamp(13px, 2.6vw, 18px); }
+	#socialbook .sb-title-wrap { --reader: min(17vw, 27svh); margin: auto; }
+	#socialbook #sb-welcome-title { font-size: min(3.8vw, 6svh); }
+	#socialbook .sb-intro { width: 100%; height: auto; padding: 0; }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+	#socialbook .sb-title-wrap { --reader: min(34vw, 18svh); margin: auto; }
+	#socialbook .sb-sub { padding-inline: 3vw; font-size: clamp(14px, 4.3vw, 19px); }
 }

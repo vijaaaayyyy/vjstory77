@@ -1334,7 +1334,10 @@ export default class Flipbook {
 		let rotationMatrix = new THREE.Matrix4().makeRotationX(cameraAngle);
 		corners.forEach(point => point.applyMatrix4(rotationMatrix));
 
-		return scaleRectangle(corners, cameraDistance);
+		// Leave room for controls in the landing preview. Preserve reader zoom.
+		const previewScale = reading ? 1 : window.innerHeight <= 500 ? 1.18 :
+			window.innerWidth <= 480 ? 1.05 : 1;
+		return scaleRectangle(corners, cameraDistance * previewScale);
 	}
 
 	private async focusActiveArea(

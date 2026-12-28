@@ -138,3 +138,16 @@
 		color: #716583;
 	}
 }
+
+@media (max-width: 720px) {
+	#journey { --thread: #6a899f; }
+	#journey .journey-copy { min-width: 0; font-size: 16px; }
+	#journey .journey-summary, #journey .journey-branches li {
+		font-size: clamp(16px, 4.6vw, 19px);
+		line-height: 1.45;
+	}
+	#journey .journey-branches strong { font-size: 1.15em; }
+	#journey .journey-branches > li { padding-left: calc(var(--turn) + 7px); }
+	#journey .wallet-thread { margin-left: 0; --turn: 14px; }
+	#journey .journey-list > li { scroll-margin-top: 76px; }
+}

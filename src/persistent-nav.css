@@ -68,3 +68,16 @@ body.reading #sb-back { left: auto; right: 14px; }
 	#diary-footer .end-spread { max-width: 824px; }
 	#diary-footer #diary-end { font-size: min(8vw, 100px); }
 }
+
+@media (max-width: 1200px) {
+	#landing > .sb-topbar {
+		box-sizing: border-box;
+		padding-inline: max(5px, env(safe-area-inset-left)) max(5px, env(safe-area-inset-right));
+	}
+	#landing > .sb-topbar .sb-nav { min-width: 0; }
+	#landing > .sb-topbar .sb-nav a { color: #60594f; }
+	#landing > .sb-topbar .sb-nav a:focus-visible { outline: 2px solid currentColor; }
+}
+@media (max-width: 360px) {
+	#landing > .sb-topbar .sb-nav a { padding-inline: 1px; font-size: 10.5px; }
+}

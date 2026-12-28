@@ -1,78 +1,50 @@
-# Vijay portfolio patches
+# VJ Story
 
-Base commit 1c12aa7 in vijaaaayyyy/vjstory77. Start with a clean checkout. Extract this folder as vj-patches inside the repository. From the repository root run npm ci and npm run dev. Keep the dev server running. In a second terminal apply one step at a time. Each patch contains exact file paths, removed lines (-) and added lines (+). Check the browser before committing each step. If git apply --check fails, stop and compare your checkout to the base and preceding steps.
+[Visit my portfolio](https://vjstory77.vercel.app/) · [Open the diary](https://vjstory77.vercel.app/readmode/) · [Credits & contributions](https://vjstory77.vercel.app/credits/)
 
-## 01-remove-chat
+I’m Peddenti Vijay Teja, a computer science student at Amity University Bengaluru. I built SocialBook as a place to share what I’m learning and the projects I’ve worked on, from a cricket review tool to a mock wallet with a quantum search demo.
 
-Changes index.html, src/socialbook.css, src/socialbook.ts
+## Explore the site
 
-~~~sh
-git apply --check vj-patches/01-remove-chat.patch
-git apply --index vj-patches/01-remove-chat.patch
-~~~
+- **My Journey** shows two highlights per section. Expand an entry to see the projects, education and experiences behind it.
+- **SocialBook** is a 3D diary. Scroll to the book and select **Open diary**, or open a chapter directly at a URL such as [/readmode/portfolio/](https://vjstory77.vercel.app/readmode/portfolio/).
+- **Credits & Contributions** lists the original book, my work, design references and development tools. The credits roll can be paused or read at your own pace.
 
-Check the original headline, illustration and time-based greeting. The green chat box should be gone.
+## Design and attribution
 
-~~~sh
-git commit -m "01-remove-chat"
-~~~
+I designed the portfolio layout, selected and arranged the imagery and typefaces, created the personal chapter artwork, and adapted the reader for my story. I also worked on chapter navigation, the expandable timeline and loading performance.
 
-## 02-timeline
+The 3D book, page-turn animation and original navigation come from [The Book of Qbject](https://github.com/Qbject/the-book-of-qbject), © 2025 Qbject. The original [MIT license](LICENSE) is included. Some book textures and media still load from the original external asset host. Third-party artwork, fonts and media retain their respective rights.
 
-Changes index.html, src/journey.css, src/socialbook.ts
+[Gazi Jarin’s portfolio](https://www.gazijarin.com/) inspired the colours and typography of My Journey.
 
-~~~sh
-git apply --check vj-patches/02-timeline.patch
-git apply --index vj-patches/02-timeline.patch
-~~~
+## Run locally
 
-Scroll to My journey. Look for four entries and a continuous thread. Edit placeholder dates and copy in index.html after applying all patches.
+Use Node.js 22 and npm. From the repository root, run
 
 ~~~sh
-git commit -m "02-timeline"
+npm ci
+npm run dev
 ~~~
 
-## 03-dissolve
+Open the local URL Vite prints. The reader requires WebGL and an internet connection for external media.
 
-Changes src/journey.css, src/socialbook.ts
+## Test and build
 
 ~~~sh
-git apply --check vj-patches/03-dissolve.patch
-git apply --index vj-patches/03-dissolve.patch
+npm test
+npm run build
+npm run preview
 ~~~
 
-Scroll slowly in both directions. Check that the hero dissolves and the timeline appears. Try reduced motion for an instant transition.
+Vite builds the portfolio and credits page into `dist/`. The build also emits static entry points for direct reader and chapter URLs. Vercel serves the generated assets with the cache settings in `vercel.json`.
 
-~~~sh
-git commit -m "03-dissolve"
-~~~
+## Where things live
 
-## 04-branches
-
-Changes index.html, src/journey.css, src/socialbook.ts
-
-~~~sh
-git apply --check vj-patches/04-branches.patch
-git apply --index vj-patches/04-branches.patch
-~~~
-
-Click, tap or press Enter and Space. Check that each card toggles independently, links work and the two club roles share one heading.
-
-~~~sh
-git commit -m "04-branches"
-~~~
-
-## 05-book
-
-Changes index.html, src/journey.css, src/socialbook.ts
-
-~~~sh
-git apply --check vj-patches/05-book.patch
-git apply --index vj-patches/05-book.patch
-~~~
-
-Expand the last card. Scroll past it, open the book, turn a page and return to the cover. Press Escape to go back. Try the Diary shortcut and repeat on mobile.
-
-~~~sh
-git commit -m "05-book"
-~~~
+| Area | Files |
+| --- | --- |
+| Landing page, timeline and footer | `index.html`, `src/socialbook.ts`, `src/diary-footer.css` |
+| Reader loading and page artwork | `src/boot.ts`, `src/main.ts`, `src/diary-art/` |
+| Three.js book and page rendering | `src/flipbook.ts`, `src/page.ts` |
+| Chapter URLs | `src/chapter-routes.ts` |
+| Credits, styling and playback | `credits/index.html`, `credits/credits.css`, `credits/credits.ts` |
