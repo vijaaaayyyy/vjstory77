@@ -143,3 +143,18 @@ body.book-loading { overflow: hidden !important; }
 	cursor: pointer;
 }
 .loader-actions button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+#intro[hidden] { display: none; }
+.book-pin #intro {
+	position: absolute;
+	z-index: 6;
+	touch-action: pan-y;
+	background: var(--sb-paper);
+	color: var(--sb-ink);
+	gap: 16px;
+}
+.book-pin #intro :is(.logo-mark, .loader-wip) { display: none; }
+.book-pin #intro .loader-readout { color: inherit; }
+.book-pin #intro .progress { background: var(--sb-line); }
+.book-pin #intro .progress-inner { background: var(--sb-ink); }
+.book-pin #intro button { color: white; background: var(--sb-ink); }

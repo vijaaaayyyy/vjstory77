@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Vijay</title>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=NTR&amp;family=Libre+Baskerville:wght@700&amp;display=swap" />
+		<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=NTR&amp;family=Libre+Baskerville:wght@700&amp;display=swap" />
 		<meta
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -36,7 +36,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
-			rel="stylesheet"
+			rel="stylesheet" media="print" onload="this.media='all'"
 		/>
 		<meta name="author" content="Vijay" />
 		<meta name="theme-color" content="#f5efe2" />
@@ -76,15 +76,15 @@
 				]
 			}
 		</script>
-  		<link rel="stylesheet" href="https://typekit.net">
+		<link rel="preload" as="image" href="/img/landing/reader.webp">
 
 	</head>
 	<body>
 
-		<div id="intro" class="intro" role="status" aria-label="Loading">
+		<div id="intro" hidden class="intro" role="status" aria-label="Loading">
 			<div class="logo-mark">
-				<img class="logo" src="/img/logo.svg" alt="" />
-				<img class="logo-shine" src="/img/logo-shine.png" alt="" />
+				<img class="logo" loading="lazy" src="/img/logo.svg" alt="" />
+				<img class="logo-shine" loading="lazy" src="/img/logo-shine.png" alt="" />
 			</div>
 			<div class="loader-wip" role="status">Work in Progress</div>
 			<div class="progress">
@@ -172,7 +172,7 @@
 					<div class="sb-frame sb-intro" id="sb-frame" data-state="card">
 						<div class="sb-welcome">
 							<div class="sb-title-wrap">
-								<img class="sb-sitter" src="/img/landing/reader.webp" alt="" />
+								<img class="sb-sitter" fetchpriority="high" src="/img/landing/reader.webp" alt="" />
 								<h2 id="sb-welcome-title">Good evening.</h2>
 							</div>
 						</div>
@@ -269,7 +269,7 @@
 
 			<section id="book" class="sb-book" aria-label="Hope on Him — The Social Diary of a Young Man">
 				<div class="book-pin">
-					<button type="button" id="open-diary">Open diary</button>
+					<button type="button" id="open-diary" hidden>Open diary</button>
 					<div id="book-stage" class="book-stage" aria-hidden="true"></div>
 					<div class="sb-book-caption" id="sb-book-caption">
 						<span class="sb-book-kicker">Hope on Him — The Social Diary of a Young Man</span>
@@ -279,7 +279,7 @@
 			</section>
 		</main>
 
-		<footer id="diary-footer" aria-labelledby="diary-end">
+		<footer style="padding-bottom: 0px;" id="diary-footer" aria-labelledby="diary-end">
 			<div class="end-spread">
 				<div>
 					<h2 id="diary-end"><span>Want to</span> <em>start</em> <span><i>a</i> new</span> <span>project?</span></h2>
@@ -295,7 +295,7 @@
 					<button type="button" id="return-diary">Back to the diary <span aria-hidden="true">←</span></button>
 				</div>
 			</div>
-			<p>Built and designed by ViJaYYYy.<br>All rights reserved. ©</p>
+			<p style="margin-top: 380px;margin-left: 650px; font-family: serif;">Built and designed by ViJaYYYy.<br><span style="margin-left: 34px; font-family: cursive;">All rights reserved. ©</span></p>
 		</footer>
 
 		<button type="button" class="sb-back" id="sb-back" data-sb-exit aria-label="Back to introduction">
@@ -402,7 +402,7 @@
 					</button>
 				</div>
 			</div>
-		<script type="module" src="/src/main.ts"></script>
+		<script type="module" src="/src/boot.ts"></script>
 		<script>
 			const wheel = document.getElementById('nameWheel');
 			const total = wheel.children.length - 1;

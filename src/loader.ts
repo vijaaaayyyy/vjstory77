@@ -2,11 +2,10 @@ import * as THREE from "three";
 import IntroOverlay from "./intro-overlay";
 import "./loader.css";
 
-const MIN_DISPLAY_MS = 900;
 const SLOW_LOAD_MS = 25000;
 const STARTUP_ITEM = "book-initialization";
 
-export function startLoader(container: HTMLDivElement) {
+export function startLoader(container: HTMLDivElement, blocking: boolean, ready: () => void) {
 	const overlay = new IntroOverlay(container);
 	const manager = new THREE.LoadingManager();
 	const startedAt = performance.now();
@@ -15,7 +14,6 @@ export function startLoader(container: HTMLDivElement) {
 	let total = 0;
 	let assetsLoaded = false;
 	let sceneReady = false;
-	let fontsReady = false;
 	let fatal = false;
 	let approvedFallback = false;
 	let done = false;
@@ -30,15 +28,17 @@ export function startLoader(container: HTMLDivElement) {
 	const background = Array.from(document.body.children).filter(
 		(el): el is HTMLElement => el instanceof HTMLElement && el !== container && el.tagName !== "SCRIPT" && !el.inert,
 	);
-	background.forEach(el => { el.inert = true; });
-	document.body.classList.add("book-loading");
 
 	const blockScroll = (event: Event) => {
 		event.preventDefault();
 		event.stopImmediatePropagation();
 	};
-	window.addEventListener("wheel", blockScroll, { passive: false, capture: true });
-	window.addEventListener("touchmove", blockScroll, { passive: false, capture: true });
+	if (blocking) {
+		background.forEach(el => { el.inert = true; });
+		document.body.classList.add("book-loading");
+		window.addEventListener("wheel", blockScroll, { passive: false, capture: true });
+		window.addEventListener("touchmove", blockScroll, { passive: false, capture: true });
+	}
 
 	manager.itemStart(STARTUP_ITEM);
 	manager.onProgress = (_url, completed, items) => {
@@ -50,10 +50,6 @@ export function startLoader(container: HTMLDivElement) {
 		console.warn("Book asset unavailable:", url);
 	};
 	manager.onLoad = () => { assetsLoaded = true; };
-	document.fonts.ready.then(() => { fontsReady = true; }, () => {
-		errors.add("fonts");
-		fontsReady = true;
-	});
 	retry.addEventListener("click", () => location.reload());
 	continueButton.addEventListener("click", () => { approvedFallback = true; });
 
@@ -66,35 +62,36 @@ export function startLoader(container: HTMLDivElement) {
 		done = true;
 		overlay.onProgress(1);
 		count.textContent = "100%";
-		background.forEach(el => { el.inert = false; });
+		if (blocking) background.forEach(el => { el.inert = false; });
 		document.body.classList.remove("book-loading");
 		window.removeEventListener("wheel", blockScroll, { capture: true });
 		window.removeEventListener("touchmove", blockScroll, { capture: true });
 		container.classList.add("is-done");
 		container.setAttribute("aria-hidden", "true");
 		container.inert = true;
+		container.hidden = true;
+		ready();
 	};
 	const tick = () => {
 		if (done) return;
 		const elapsed = performance.now() - startedAt;
-		const allReady = assetsLoaded && sceneReady && fontsReady && !fatal;
+		const allReady = assetsLoaded && sceneReady && !fatal;
 		const canFinish = allReady && (!errors.size || approvedFallback);
 		const progress = total ? loaded / total : 0;
 		const target = canFinish ? 1 : Math.min(0.95, progress * 0.95);
 		shown += (target - shown) * 0.15;
 		overlay.onProgress(shown);
 		count.textContent = `${Math.min(99, Math.round(shown * 100))}%`;
-		let message = "Loading SocialBook";
+		let message = "Loading diary";
 		if (fatal) message = "The 3D book could not start. Please retry.";
 		else if (allReady && errors.size && !approvedFallback) message = `${errors.size} asset${errors.size === 1 ? "" : "s"} could not load.`;
 		else if (assetsLoaded && !sceneReady) message = "Preparing the diary";
-		else if (assetsLoaded && !fontsReady) message = "Loading fonts";
 		else if (canFinish) message = "Ready";
 		else if (elapsed >= SLOW_LOAD_MS) message = "Still loading — some assets are taking longer.";
 		if (status.textContent !== message) status.textContent = message;
 		actions.hidden = !(fatal || elapsed >= SLOW_LOAD_MS || (allReady && errors.size));
 		continueButton.hidden = !allReady || !errors.size || approvedFallback;
-		if (canFinish && shown >= 0.99 && elapsed >= MIN_DISPLAY_MS) {
+		if (canFinish) {
 			finish();
 			return;
 		}

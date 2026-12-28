@@ -9,7 +9,7 @@ body.reading #diary-footer { display: none; }
 	color: #191714;
 	width: 100%;
 	background: #e4daf6;
-	border-radius: clamp(32px, 5vw, 80px) clamp(32px, 5vw, 80px) 0 0;
+	border-radius: 73px 73px 0 0;
 	font: 18px/1.35 var(--sb-sans);
 }
 .end-spread {

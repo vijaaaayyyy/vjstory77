@@ -1,12 +1,8 @@
-import "./style.css";
-import "./sections.css";
 import Flipbook from "./flipbook";
 import { initChapterConsole } from "./chapter-console";
 import { initDynamicIsland } from "./dynamic-island";
 import { startLoader } from "./loader";
-import { initSocialbook } from "./socialbook";
 import { contactHref } from "./socialbook-story";
-import { isReaderPath } from "./chapter-routes";
 
 declare global {
 	interface Window {
@@ -14,7 +10,7 @@ declare global {
 	}
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+export function startBook(startInReader: boolean, connect?: (book: Flipbook, canvas: HTMLCanvasElement) => void) {
 	const containerEl = document.getElementById("flipbook-container");
 
 	const pageWidth = 764;
@@ -31,13 +27,22 @@ document.addEventListener("DOMContentLoaded", () => {
 	const _url = (path: string) => baseUrl + path;
 
 	const intro = document.getElementById("intro") as HTMLDivElement;
-	const loader = startLoader(intro);
-	const startInReader = isReaderPath();
-	if (startInReader) document.body.classList.add("reading");
+	const loader = startLoader(intro, startInReader, () => {
+		const canvas = containerEl.querySelector<HTMLCanvasElement>("canvas.flipbook-canvas");
+		if (canvas) connect?.(window.flipbook, canvas);
+	});
+	// Vite fingerprints the optimized copies on every artwork change.
+	const artwork = import.meta.glob<string>("./diary-art/*.webp", {
+		eager: true, import: "default", query: "?url",
+	});
+	loader.manager.setURLModifier(url => {
+		const match = /^\/img\/pages\/([\w-]+)\.png(?:\?.*)?$/.exec(url);
+		return match ? artwork[`./diary-art/${match[1]}.webp`] ?? url : url;
+	});
 	try {
 		window.flipbook = new Flipbook({
 			loadingManager: loader.manager,
-			// Pause the 3D scene once its first frame exists; the chat landing
+			// Pause the 3D scene once its first frame exists; the landing page
 			// resumes it when the diary starts to swing into view.
 			onSceneReady: () => {
 				loader.markSceneReady();
@@ -379,7 +384,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 		initChapterConsole(window.flipbook);
-		initSocialbook(window.flipbook, containerEl);
 
 	/* View controls --------------------------------------------------------- */
 	const viewPanel = document.getElementById(
@@ -534,4 +538,4 @@ document.addEventListener("DOMContentLoaded", () => {
 	} catch (error) {
 		loader.markFatal(error);
 	}
-});
+}

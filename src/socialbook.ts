@@ -13,7 +13,7 @@ const clamp = (value: number, min: number, max: number) =>
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
+export function initSocialbook() {
 	const sequence = document.getElementById("socialbook");
 	const bookSection = document.getElementById("book");
 	const frame = document.getElementById("sb-frame");
@@ -23,8 +23,9 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const pin = sequence?.querySelector<HTMLElement>(".sb-pin");
 	let welcomeTitle = document.getElementById("sb-welcome-title");
 	const caption = document.getElementById("sb-book-caption");
-	const canvas = containerEl.querySelector<HTMLCanvasElement>("canvas.flipbook-canvas");
-	if (!journey || !sequence || !bookSection || !frame || !hero || !topbar || !pin || !caption || !canvas) return;
+	let canvas: HTMLCanvasElement | undefined;
+	let book: Flipbook | undefined;
+	if (!journey || !sequence || !bookSection || !frame || !hero || !topbar || !pin || !caption) return;
 
 	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 	let reading = document.body.classList.contains("reading");
@@ -51,6 +52,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 
 	const footer = document.getElementById("diary-footer");
 	const placeReading = () => {
+		if (!canvas) return;
 		markSection("book");
 		const vw = window.innerWidth;
 		const vh = window.innerHeight;
@@ -76,6 +78,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	const scrollToDiary = () => scrollToY(docTop(bookSection) + bookTravel());
 
 	const placeReveal = (progress: number, offset: number) => {
+		if (!canvas || !book) return;
 		const { width: vw, height: vh } = visibleViewport();
 		const canvasWidth = canvas.offsetWidth || vw;
 		const canvasHeight = canvas.offsetHeight || vh;
@@ -111,7 +114,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	document.getElementById("return-diary")?.addEventListener("click", scrollToDiary);
 
 	const enterReader = () => {
-		if (reading) return;
+		if (reading || !book) return;
 		reading = true;
 		markSection("book");
 		document.body.classList.remove("book-pending");
@@ -127,7 +130,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	});
 
 	const leaveReader = () => {
-		if (!reading) return;
+		if (!reading || !book) return;
 		reading = false;
 
 		document.body.classList.remove("reading");
@@ -172,6 +175,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 		const bp = reduceMotion.matches
 			? (bookTop <= 1 ? 1 : 0)
 			: clamp((lead - bookTop) / (bookTravel() + lead), 0, 1);
+		if (!book || !canvas) return;
 		if (openDiary) openDiary.hidden = bp < 0.75;
 		if (bp > 0.0005 && footerTop > 0) {
 			document.body.classList.remove("book-pending");
@@ -314,7 +318,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 					return;
 				}
 				// Scrolling up on the book's first page returns to the introduction.
-				if (event.deltaY < -8 && book.getProgress() <= 0.02) {
+				if (event.deltaY < -8 && book && book.getProgress() <= 0.02) {
 					event.preventDefault();
 					event.stopImmediatePropagation();
 					leaveReader();
@@ -361,7 +365,7 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 			const dx = touch.clientX - touchOrigin.x;
 			const dy = touch.clientY - touchOrigin.y;
 			touchOrigin = null;
-			if (book.getProgress() <= 0.02 && (dy > 70 || dx > 100)) {
+			if (book && book.getProgress() <= 0.02 && (dy > 70 || dx > 100)) {
 				leaveReader();
 			}
 		},
@@ -379,9 +383,10 @@ export function initSocialbook(book: Flipbook, containerEl: HTMLElement) {
 	}
 	reduceMotion.addEventListener("change", schedule);
 
-	if (reading) {
-		book.setLandingRotation(0);
-		placeReading();
-	}
-	schedule();
+	update();
+	return (reader: Flipbook, surface: HTMLCanvasElement) => {
+		book = reader;
+		canvas = surface;
+		schedule();
+	};
 }
