@@ -335,7 +335,7 @@ export function initSocialbook() {
 		"wheel",
 		event => {
 			if (reading) {
-				if (event.target instanceof Element && event.target.closest(".dock")) {
+				if (event.target instanceof Element && event.target.closest(".dock, .sb-drawer")) {
 					event.stopImmediatePropagation();
 					return;
 				}
@@ -374,7 +374,7 @@ export function initSocialbook() {
 			touchOrigin = {
 				x: touch.clientX,
 				y: touch.clientY,
-				inDock: event.target instanceof Element && !!event.target.closest(".dock, .chapter-code"),
+				inDock: event.target instanceof Element && !!event.target.closest(".dock, .chapter-code, .sb-drawer"),
 			};
 		},
 		{ passive: true },
