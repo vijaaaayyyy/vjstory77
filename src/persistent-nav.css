@@ -13,7 +13,7 @@
 #landing :is(#journey, #projects) { scroll-margin-top: 76px; }
 
 /* The same section labels stay in place throughout the page. */
-#landing [data-section] { cursor: default; }
+#landing [data-section]:not([href]) { cursor: default; }
 #landing > .sb-topbar .sb-nav { max-width: max(190px, calc(50vw - 480px)); }
 body.reading #sb-back { left: auto; right: 14px; }
 @media (max-width: 1200px) {

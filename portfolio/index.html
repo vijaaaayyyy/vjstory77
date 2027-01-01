@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe2">
+  <title>Portfolio · Peddenti Vijay Teja</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="./portfolio.css">
+</head>
+<body>
+  <header>
+    <a href="/">← Back to VJ Story</a>
+    <a href="mailto:vijay.peddenti434@gmail.com">Email me</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Portfolio &nbsp; / &nbsp; Bengaluru, India</small>
+        <h1>Peddenti Vijay <em>Teja.</em></h1>
+        <p>I build web apps and browser automation tools. I’m studying quantum software and post-quantum cryptography, and I want to make both easier to explore in workshops.</p>
+        <div class="social"><a href="https://github.com/vijaaaayyyy">GitHub</a><a href="https://linkedin.com/in/vijay-teja-172688381">LinkedIn</a></div>
+      </div>
+      <img src="/img/landing/reader.webp" alt="">
+    </div>
+    <nav aria-label="Portfolio sections">
+      <a href="#work">Projects</a><a href="#quantum">Quantum</a><a href="#education">Education</a><a href="#skills">Skills</a>
+    </nav>
+    <section id="work">
+      <h2>Selected projects<em>.</em></h2>
+      <article>
+        <small>01 &nbsp; / &nbsp; Browser automation</small>
+        <h3>Website Load Tester</h3>
+        <p>I built a tool that records clicks, replays them in Chromium with Playwright and exports the results as JSON.</p>
+        <details><summary>How I tested it</summary>
+          <p>I launched one virtual user per second for 20 seconds to check clicks, rendering and server responses. I can adjust the user count, test duration and launch rate to fit the device’s CPU and GPU capacity.</p>
+          <p>Next, I’d like to simulate a class choosing measurement bases at the same time in my proposed BB84 workshop.</p>
+        </details>
+      </article>
+      <article>
+        <small>02 &nbsp; / &nbsp; TypeScript · Three.js · WebGL · Vite</small>
+        <h3>VJ Story</h3>
+        <p>I adapted <a href="https://github.com/Qbject/the-book-of-qbject">Qbject’s 3D book</a> into this portfolio. An early version opened with a chat interface. Today, a timeline leads into the interactive diary.</p>
+        <details><summary>Making page turns smoother</summary>
+          <p>On phones, I disabled anti-aliasing and capped the WebGL pixel ratio at 1.5. At the same viewport size, that renders about 44% fewer pixels per frame than a ratio of 2.</p>
+        </details>
+        <div class="social"><a href="/readmode/">Open diary</a><a href="https://github.com/vijaaaayyyy/vjstory77">Source</a></div>
+      </article>
+      <article>
+        <small>03 &nbsp; / &nbsp; React · TypeScript · HTML Canvas · Vercel</small>
+        <h3>Old Times</h3>
+        <p>I designed and built a photo booth that combines webcam shots and uploaded images in one editor. People have made around 50 photo strips with it.</p>
+        <details><summary>Preparing strips for print</summary>
+          <p>I embedded 300 DPI metadata in exported PNGs to preserve print dimensions. My tests check the image layout, navigation and export metadata.</p>
+        </details>
+        <div class="social"><a href="https://old-times-pi.vercel.app/">Try the photo booth</a></div>
+      </article>
+    </section>
+    <section id="quantum">
+      <small>Quantum Club &nbsp; / &nbsp; Workshop proposal</small>
+      <h2>BB84 key distribution simulator</h2>
+      <p>Two students would play sender and receiver. Each would choose a basis for each qubit, then compare their choices to see which bits they keep.</p>
+      <p><strong>Independent study</strong> · Linear algebra, multi-qubit systems, Qiskit, Shor’s algorithm, ML-KEM for key establishment and ML-DSA for digital signatures.</p>
+    </section>
+    <section id="education">
+      <h2>Education<em>.</em></h2>
+      <h3>Amity University Bengaluru</h3>
+      <p>B.Tech in Computer Science and Engineering · 2025–2029</p>
+      <div class="grades"><div>First-year CGPA<b>8.71</b></div><div>Class XII<b>96%</b></div><div>Class X<b>95%</b></div></div>
+      <p>Class XII · Tirumala Education Institute, 2025</p>
+    </section>
+    <section id="skills">
+      <h2>Technical skills<em>.</em></h2>
+      <p>I’ve solved 120 problems from Striver’s A2Z sheet in C++ alongside my LeetCode practice.</p>
+      <dl>
+        <dt>Languages</dt><dd>C, C++, Python, JavaScript, TypeScript</dd>
+        <dt>Libraries &amp; frameworks</dt><dd>NumPy, PyQt5, React, Next.js, FastAPI, Tailwind CSS</dd>
+        <dt>Web &amp; databases</dt><dd>HTML, CSS, Supabase, PostgreSQL</dd>
+        <dt>Security fundamentals</dt><dd>HTTPS, TLS, RSA</dd>
+        <dt>Testing &amp; development</dt><dd>Playwright, Chromium, Git, GitHub, VS Code, Vercel, Railway</dd>
+      </dl>
+    </section>
+  </main>
+  <footer><a href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>
