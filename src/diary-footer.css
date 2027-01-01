@@ -3,7 +3,7 @@ body.reading #diary-footer { display: none; }
 	display: grid;
 	position: relative;
 	z-index: 4;
-	min-height: 100svh;
+	align-content: center;
 	box-sizing: border-box;
 	padding: max(85px, calc(env(safe-area-inset-top) + 64px)) 6vw 48px;
 	color: #191714;
@@ -16,9 +16,9 @@ body.reading #diary-footer { display: none; }
 	width: min(100%, 980px);
 	margin: auto;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: center;
-	gap: 9%;
+	column-gap: 9%;
 }
 #diary-end {
 	font: 400 clamp(62px, 8.6vw, 120px)/.84 "Times New Roman", serif;
@@ -34,10 +34,10 @@ body.reading #diary-footer { display: none; }
 	margin: 32px 8% 0 0;
 	font: italic 24px Georgia, serif;
 }
-.end-contact { display: grid; justify-items: start; min-width: 0; }
+.end-contact { container-type: inline-size; display: grid; justify-items: start; min-width: 0; }
 #diary-footer a { color: inherit; text-underline-offset: 5px; }
-.end-email { font: 400 clamp(19px, 2.2vw, 31px) "Times New Roman", serif; overflow-wrap: anywhere; }
-.end-contact nav { display: flex; gap: 24px; margin: 18px 0 clamp(35px, 9vh, 88px); }
+.end-email { font: 400 clamp(16px, 7.5cqi, 31px) "Times New Roman", serif; white-space: nowrap; text-decoration-thickness: 1px; }
+.end-contact nav { display: flex; gap: 24px; margin: 18px 0 clamp(32px, 5vw, 64px); }
 .end-contact nav a { padding: 12px 0; font-size: 16px; text-decoration: none; }
 .end-contact strong { font: 400 26px "Times New Roman", serif; }
 #return-diary {
@@ -60,7 +60,7 @@ body.reading #diary-footer { display: none; }
 	#diary-end { font-size: clamp(57px, 17vw, 84px); }
 	.end-spread p { margin-top: 20px; font-size: 20px; }
 	.end-contact nav { margin: 8px 0 22px; }
-	.end-email { font-size: clamp(18px, 5.8vw, 24px); }
+	.end-email { font-size: min(7.5cqi, 24px); }
 }
 
 .end-email { display: grid; align-items: center; min-height: 44px; max-width: 100%; }
@@ -99,7 +99,7 @@ body.reading #diary-footer { display: none; }
 	.end-contact { justify-items: start; text-align: left; }
 	.end-contact nav { margin: 0 0 8px; }
 	.end-contact strong { font-size: 22px; }
-	.end-email { font-size: clamp(16px, 2.7vw, 22px); }
+	.end-email { font-size: min(7.5cqi, 22px); }
 }
 
 #open-diary {
@@ -122,7 +122,7 @@ body.reading #open-diary { display: none; }
 	display: grid;
 	justify-items: center;
 	gap: 12px;
-	padding: 42px 0 max(28px, env(safe-area-inset-bottom));
+	padding: clamp(36px, 5vw, 64px) 0 max(28px, env(safe-area-inset-bottom));
 	text-align: center;
 }
 .end-signature small { font: italic 16px Georgia, serif; }
