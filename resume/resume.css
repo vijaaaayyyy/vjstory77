@@ -1,15 +1,34 @@
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/resume/bodonimoda.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Anton;
+  src: url('/fonts/resume/anton.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/resume/plusjakartasans.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 body {
-  --paper: #f5efe2;
-  --ink: #101c32;
-  --accent: #be3a23;
+  --paper: #fffaf1;
+  --ink: #19162a;
+  --accent: #5027af;
   --line: #17223b30;
   margin: auto;
   max-width: 980px;
   padding: 0 clamp(16px, 5vw, 60px);
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 system-ui, sans-serif;
+  font: 16px/1.6 "Plus Jakarta Sans",system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 a { color: inherit; text-underline-offset: 4px; }
@@ -30,8 +49,8 @@ header .pdf { background: var(--ink); color: white; border-radius: 40px; padding
   padding: clamp(32px,5vw,58px) 0 22px;
 }
 .intro img { grid-area: 1/2/4; width: 100%; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
-small { color: var(--accent); font: 700 12px/1.5 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
-h1,h2,b { font: normal clamp(34px,4.5vw,48px)/1.05 Georgia,serif; letter-spacing: -.05em; margin: 0 0 20px; }
+small { color: var(--accent); font: 700 12px/1.5 "Plus Jakarta Sans",system-ui,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+h1,h2,b { font: 400 clamp(34px,4.5vw,48px)/1.05 Anton,Georgia,serif; letter-spacing: -.05em; margin: 0 0 20px; }
 h1 { margin: 14px 0 0; font-size: clamp(54px,9vw,96px); line-height: .92; }
 em { color: var(--accent); }
 p { max-width: 62ch; margin: 12px 0; }
@@ -49,21 +68,21 @@ nav {
 nav a:hover { color: var(--accent); }
 section { padding: clamp(28px,4vw,44px) 0; scroll-margin-top: 56px; }
 #work { background: var(--ink); color: white; border-radius: 28px; margin: 22px 0; padding-inline: clamp(17px,4vw,42px); }
-#work em, #work a, summary::after { color: #64ffda; }
+#work em, #work a, summary::after { color: #ffbd64; }
 .project { border-top: 1px solid #ffffff35; }
 summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 20px 0; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: '+'; font-size: 23px; font-weight: 300; }
 details[open] summary::after { content: '−'; }
-summary svg { width: 44px; padding: 10px; border-radius: 14px; background: #20354d; color: #64ffda; }
+summary svg { width: 44px; padding: 10px; border-radius: 14px; background: #423678; color: #ffbd64; }
 details:nth-of-type(2) svg { color: #e3c9ff; }
 details:nth-of-type(3) svg { color: #ffce8f; }
 summary strong { display: block; font-size: clamp(17px,2vw,21px); line-height: 1.25; }
-summary span span { display: block; margin-top: 4px; font-size: 14px; color: #bccde0; }
-summary:hover strong { color: #64ffda; }
-.notes { position: relative; margin: 0 0 26px 21px; padding-left: 36px; color: #d8e4f3; }
+summary span span { display: block; margin-top: 4px; font-size: 14px; color: #c9e5dc; }
+summary:hover strong { color: #ffbd64; }
+.notes { position: relative; margin: 0 0 26px 21px; padding-left: 36px; color: #eff6ed; }
 .notes::before { content: ""; position: absolute; left: 0; top: -23px; width: 24px; height: 35px; border: solid #7fa5b4; border-width: 0 0 1px 1px; border-radius: 0 0 0 18px; }
-.notes::after { content: ""; position: absolute; left: -3px; top: -21px; width: 7px; height: 7px; background: #64ffda; border-radius: 50%; }
+.notes::after { content: ""; position: absolute; left: -3px; top: -21px; width: 7px; height: 7px; background: #ffbd64; border-radius: 50%; }
 .notes p:first-child { margin-top: 0; }
 h3 { margin: 18px 0 0; font-size: 18px; }
 #quantum { padding-inline: clamp(20px,4vw,42px); background: #e4daf6; border-radius: 28px; }
@@ -89,4 +108,39 @@ dd { margin: 0; }
   .notes::before { width: 15px; }
   dl { display: block; }
   dt { margin-top: 14px; }
+}
+
+
+.intro {
+  background: #ebe5ff;
+  padding: clamp(24px,4vw,48px) clamp(16px,3vw,36px) 24px;
+  margin: 20px 0;
+  border-radius: 26px;
+}
+.intro img {
+  background: radial-gradient(circle closest-side, #ffa53e 99%, transparent);
+  mix-blend-mode: normal;
+  align-self: center;
+}
+h1,h2 { text-transform: uppercase; letter-spacing: -.018em; }
+h1 { line-height: 1.04; font-size: clamp(62px,8vw,98px); }
+h1 em {
+  font: italic 600 .97em/1.14 'Bodoni Moda', Georgia, serif;
+  text-transform: none;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+}
+h2 em { font-style: normal; color: #f77b30; }
+.intro p { font-size: clamp(15px,1.5vw,18px); font-weight: 550; }
+.social a { text-decoration-color: #633cc9; text-decoration-thickness: 2px; }
+#quantum { background: #ffddd0; }
+#quantum h2 em { color: #5027af; }
+#education h2 em { color: #158367; }
+#skills h2 em { color: #cc3464; }
+dt { color: #5027af; }
+b { letter-spacing: 0; }
+@media(max-width:640px) {
+  h1 { font-size: min(13vw,74px); }
+  .intro small { letter-spacing: .04em; font-size: 10px; }
+  nav a { font-size: clamp(11px,3.4vw,14px); }
 }
