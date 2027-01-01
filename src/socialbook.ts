@@ -111,7 +111,6 @@ export function initSocialbook() {
 	};
 
 	const openDiary = document.getElementById("open-diary");
-	document.getElementById("return-diary")?.addEventListener("click", scrollToDiary);
 
 	const enterReader = () => {
 		if (reading || !book) return;
