@@ -90,3 +90,21 @@ body.reading #sb-back { left: auto; right: 14px; }
   body.reading #landing > .sb-topbar .sb-nav a[data-section="book"] { display: grid; }
   body.reading #landing > .sb-topbar .sb-nav { overflow-x: auto; justify-content: flex-start; }
 }
+
+/* Reader lighting follows the spotlight, including in fullscreen. */
+body.reading #landing {
+	--sb-paper: color-mix(in srgb, #f5efe2, white calc(100% * var(--reader-glow, 0)));
+	--reader-surface: color-mix(in srgb, var(--sb-paper), #121322 calc(94% * var(--reader-shade, 0)));
+}
+body.reading #landing #book,
+body.reading #landing .sb-book .book-pin,
+body.reading #landing #book-stage,
+body.reading #landing > .sb-topbar .sb-nav {
+	background-color: var(--reader-surface);
+}
+body.reading #landing > .sb-topbar :is(.sb-nav a, .sb-brand) { color: #000; }
+body.reading.reader-dim #landing > .sb-topbar :is(.sb-nav a, .sb-brand) { color: #fff; }
+body.reading #landing > .sb-topbar .sb-nav a:is([aria-current], :hover, :focus-visible) {
+	text-decoration: underline;
+	text-underline-offset: .18em;
+}

@@ -427,6 +427,17 @@ export function startBook(startInReader: boolean, connect?: (book: Flipbook, can
 			: input.value + (input.id === "camera-angle" ? "°" : "%");
 	};
 
+	const syncLighting = (input: HTMLInputElement) => {
+		setRangeFill(input);
+		// The original 60% setting keeps the landing page's paper colour.
+		const value = Number(input.value);
+		const shade = clamp((60 - value) / 60, 0, 1);
+		const glow = clamp((value - 60) / 40, 0, 1);
+		document.body.style.setProperty("--reader-shade", String(shade));
+		document.body.style.setProperty("--reader-glow", String(glow));
+		document.body.classList.toggle("reader-dim", value < 25);
+	};
+
 	const syncControls = () => {
 		angle.value = String(Math.round(window.flipbook.settings.cameraAngle * 180 / Math.PI));
 		setRangeFill(angle);
@@ -442,7 +453,7 @@ export function startBook(startInReader: boolean, connect?: (book: Flipbook, can
 			lightInput.value = String(
 				Math.round(window.flipbook.settings.spotLightIntensity),
 			);
-			setRangeFill(lightInput);
+			syncLighting(lightInput);
 		}
 	};
 
@@ -491,7 +502,7 @@ export function startBook(startInReader: boolean, connect?: (book: Flipbook, can
 	lightInput?.addEventListener("input", () => {
 		const spotLightIntensity = Number(lightInput.value);
 		window.flipbook.applySettings({ spotLightIntensity });
-		setRangeFill(lightInput);
+		syncLighting(lightInput);
 	});
 
 	freeOrbitButton?.addEventListener("click", event => {
