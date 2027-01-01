@@ -285,6 +285,12 @@ export function initSocialbook() {
 		else if (restoreFocus) menuBtn.focus();
 	};
 
+	document.querySelectorAll<HTMLAnchorElement>('a[data-section="book"]').forEach(link => {
+		link.addEventListener("click", event => {
+			if (reading && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) event.preventDefault();
+		});
+	});
+
 	// A reader opened from the landing page hides the footer until it exits.
 	document.querySelectorAll<HTMLAnchorElement>('a[data-section="diary-footer"]').forEach(link => {
 		link.addEventListener("click", event => {
