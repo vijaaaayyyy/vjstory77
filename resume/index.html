@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe2">
+  <title>Résumé · Peddenti Vijay Teja</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+  <header>
+    <a href="/">← VJ Story</a>
+    <a class="pdf" href="/vijay-teja-resume.pdf" target="_blank" rel="noopener" aria-label="View PDF résumé in a new tab">
+      <svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 1h9l5 5v15H3zM12 1v6h5M6 11h8m-8 4h6"/></svg>View PDF
+    </a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Résumé · Bengaluru, India</small>
+        <h1>Peddenti<br>Vijay <em>Teja.</em></h1>
+      </div>
+      <img src="/img/landing/greeter.webp" alt="">
+      <p>I study computer science at Amity Bengaluru. I build web apps, automate browser tests and explore quantum computing.</p>
+      <div class="social"><a href="mailto:vijay.peddenti434@gmail.com">Email</a><a href="https://github.com/vijaaaayyyy">GitHub</a><a href="https://linkedin.com/in/vijay-teja-172688381">LinkedIn</a></div>
+    </div>
+    <nav aria-label="Résumé sections">
+      <a href="#work">Projects</a><a href="#quantum">Quantum</a><a href="#education">Education</a><a href="#skills">Skills</a>
+    </nav>
+    <section id="work">
+      <h2>Selected projects<em>.</em></h2>
+      <details class="project">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1M7 13l2 2-2 2m5 0h4"/></svg>
+          <span><strong>Website Load Tester</strong><span>Playwright · Chromium · JSON</span></span>
+        </summary>
+        <div class="notes">
+        <p>I built a tool that records clicks, replays them in Chromium with Playwright and exports the results as JSON.</p>
+        <h3>How I tested it</h3>
+          <p>I launched one virtual user per second for 20 seconds to check clicks, rendering and server responses. I can adjust the user count, test duration and launch rate to fit the device’s CPU and GPU capacity.</p>
+          <p>Next, I’d like to simulate a class choosing measurement bases at the same time in my proposed BB84 workshop.</p>
+        </div>
+      </details>
+      <details class="project">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          <span><strong>VJ Story</strong><span>TypeScript · Three.js · WebGL · Vite</span></span>
+        </summary>
+        <div class="notes">
+        <p>I adapted <a href="https://github.com/Qbject/the-book-of-qbject">Qbject’s 3D book</a> into this portfolio. An early version opened with a chat interface. Today, a timeline leads into the interactive diary.</p>
+        <h3>Making page turns smoother</h3>
+          <p>On phones, I disabled anti-aliasing and capped the WebGL pixel ratio at 1.5. At the same viewport size, that renders about 44% fewer pixels per frame than a ratio of 2.</p>
+        <div class="social"><a href="/readmode/">Open diary</a><a href="https://github.com/vijaaaayyyy/vjstory77">Source</a></div>
+        </div>
+      </details>
+      <details class="project">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>
+          <span><strong>Old Times</strong><span>React · TypeScript · HTML Canvas · Vercel</span></span>
+        </summary>
+        <div class="notes">
+        <p>I designed and built a photo booth that combines webcam shots and uploaded images in one editor. People have made around 50 photo strips with it.</p>
+        <h3>Preparing strips for print</h3>
+          <p>I embedded 300 DPI metadata in exported PNGs to preserve print dimensions. My tests check the image layout, navigation and export metadata.</p>
+        <div class="social"><a href="https://old-times-pi.vercel.app/">Try the photo booth</a></div>
+        </div>
+      </details>
+    </section>
+    <section id="quantum">
+      <small>Quantum Club &nbsp; / &nbsp; Workshop proposal</small>
+      <h2>BB84 simulator</h2>
+      <p>I’m proposing a quantum key distribution demo for club workshops. Two students would play sender and receiver. Each would choose a basis for each qubit, then compare their choices to see which bits they keep.</p>
+      <p><strong>Independent study</strong> · Linear algebra, multi-qubit systems, Qiskit, Shor’s algorithm, ML-KEM for key establishment and ML-DSA for digital signatures.</p>
+    </section>
+    <section id="education">
+      <h2>Education<em>.</em></h2>
+      <h3>Amity University Bengaluru</h3>
+      <p>B.Tech in Computer Science and Engineering · 2025–2029</p>
+      <div class="grades"><div>First-year CGPA<b>8.71</b></div><div>Class XII<b>96%</b></div><div>Class X<b>95%</b></div></div>
+      <p>Class XII · Tirumala Education Institute, 2025<br>Class X · Sri Chaitanya, Rajahmundry</p>
+    </section>
+    <section id="skills">
+      <h2>Technical skills<em>.</em></h2>
+      <p>I’ve solved 120 problems from Striver’s A2Z sheet in C++ alongside my LeetCode practice.</p>
+      <dl>
+        <dt>Languages</dt><dd>C, C++, Python, JavaScript, TypeScript</dd>
+        <dt>Libraries &amp; frameworks</dt><dd>NumPy, PyQt5, React, Next.js, FastAPI, Tailwind CSS</dd>
+        <dt>Web &amp; databases</dt><dd>HTML, CSS, Supabase, PostgreSQL</dd>
+        <dt>Security fundamentals</dt><dd>HTTPS, TLS, RSA</dd>
+        <dt>Testing &amp; development</dt><dd>Playwright, Chromium, Git, GitHub, VS Code, Vercel, Railway</dd>
+      </dl>
+    </section>
+  </main>
+  <footer><a href="/vijay-teja-resume.pdf" download>Download résumé (PDF)</a><a href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>
