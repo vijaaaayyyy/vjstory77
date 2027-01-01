@@ -105,22 +105,6 @@
 .deck-row a.is-front { z-index: 7; }
 .deck-row a:is(:hover,:focus-visible,:active) { z-index: 8; }
 
-.deck-links {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: clamp(15px, 3svh, 32px);
-}
-.deck-links a {
-  padding: 12px 21px;
-  border: 1px solid #19171445;
-  border-radius: 40px;
-  font: 600 14px/1.35 var(--sb-sans);
-}
-.deck-links a:first-child { color: white; background: #191714; }
-.deck-links a:is(:hover,:focus-visible) { border-color: currentColor; text-decoration: underline; }
-@media(max-height:650px) { .deck-links { display: none; } }
-
 body:has(.deck-panel[open]) { overflow: hidden; }
 .deck-panel {
   --pad: clamp(18px, 5vw, 30px);
