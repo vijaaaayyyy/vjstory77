@@ -24,7 +24,7 @@ function staticReaderRoutes() {
 	};
 }
 function customNotFound() {
-		const known = new Set(["/", "/index.html", "/credits", "/portfolio", "/socialbook", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
+		const known = new Set(["/", "/index.html", "/credits", "/portfolio", "/resume", "/socialbook", "/readmode", ...CHAPTERS.map(chapter => "/readmode/" + chapter.slug)]);
 	const install = (server, directory) => {
 		server.middlewares.use((req, res, next) => {
 			const path = new URL(req.url ?? "/", "http://localhost").pathname;
@@ -44,7 +44,7 @@ function customNotFound() {
 export default defineConfig({
 	build: {
 		rollupOptions: {
-			input: { home: resolve("index.html"), credits: resolve("credits/index.html"), portfolio: resolve("portfolio/index.html") },
+			input: { home: resolve("index.html"), credits: resolve("credits/index.html"), portfolio: resolve("portfolio/index.html"), resume: resolve("resume/index.html") },
 		},
 	},
 	plugins: [staticReaderRoutes(), customNotFound()],

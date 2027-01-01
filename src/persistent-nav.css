@@ -81,3 +81,12 @@ body.reading #sb-back { left: auto; right: 14px; }
 @media (max-width: 360px) {
 	#landing > .sb-topbar .sb-nav a { padding-inline: 1px; font-size: 10.5px; }
 }
+
+/* Keep all six destinations in the drawer on narrow screens. */
+@media (max-width: 480px) {
+  #landing > .sb-topbar .sb-nav a[data-section="projects"],
+  #landing > .sb-topbar .sb-nav a[data-section="book"] { display: none; }
+  body.reading #landing > .sb-topbar .sb-nav a[data-section="projects"],
+  body.reading #landing > .sb-topbar .sb-nav a[data-section="book"] { display: grid; }
+  body.reading #landing > .sb-topbar .sb-nav { overflow-x: auto; justify-content: flex-start; }
+}
