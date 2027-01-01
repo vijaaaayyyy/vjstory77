@@ -55,7 +55,7 @@ body.reading #sb-back { left: auto; right: 14px; }
 	}
 }
 @media (max-width: 720px) {
-	body.reading #sb-menu-btn, body.reading #sb-back span { display: none; }
+	body.reading #sb-back span { display: none; }
 	body.reading #landing > .sb-topbar { padding-right: 49px; }
 	body.reading #sb-back {
 		top: max(9px, env(safe-area-inset-top));
@@ -78,17 +78,18 @@ body.reading #sb-back { left: auto; right: 14px; }
 	#landing > .sb-topbar .sb-nav a { color: #60594f; }
 	#landing > .sb-topbar .sb-nav a:focus-visible { outline: 2px solid currentColor; }
 }
-@media (max-width: 360px) {
-	#landing > .sb-topbar .sb-nav a { padding-inline: 1px; font-size: 10.5px; }
-}
-
-/* Keep all six destinations in the drawer on narrow screens. */
-@media (max-width: 480px) {
-  #landing > .sb-topbar .sb-nav a[data-section="projects"],
-  #landing > .sb-topbar .sb-nav a[data-section="book"] { display: none; }
-  body.reading #landing > .sb-topbar .sb-nav a[data-section="projects"],
-  body.reading #landing > .sb-topbar .sb-nav a[data-section="book"] { display: grid; }
-  body.reading #landing > .sb-topbar .sb-nav { overflow-x: auto; justify-content: flex-start; }
+/* Phones use the drawer as the only list of page links. */
+@media (max-width: 720px) {
+	#landing > .sb-topbar .sb-nav { display: none; }
+	#landing > .sb-topbar { justify-content: space-between; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+	body:not(.reading) #landing > .sb-topbar .sb-brand {
+		display: inline-flex;
+		background: var(--sb-paper);
+		padding: 7px 12px;
+		border-radius: 24px;
+	}
+	#landing #sb-menu-btn { width: 44px; height: 44px; }
+	#landing .sb-drawer-panel { overflow-y: auto; overscroll-behavior: contain; }
 }
 
 /* Reader lighting follows the spotlight, including in fullscreen. */
