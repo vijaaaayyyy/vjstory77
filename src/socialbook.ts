@@ -138,7 +138,7 @@ export function initSocialbook() {
 		scrollToY(destination ? docTop(destination) : 0, true);
 		schedule();
 		if (destination) {
-			destination.querySelector<HTMLElement>(".end-email")?.focus({ preventScroll: true });
+			destination.querySelector<HTMLElement>(".end-email, button, a[href]")?.focus({ preventScroll: true });
 			return;
 		}
 		window.setTimeout(() => {
@@ -291,12 +291,15 @@ export function initSocialbook() {
 		});
 	});
 
-	// A reader opened from the landing page hides the footer until it exits.
-	document.querySelectorAll<HTMLAnchorElement>('a[data-section="diary-footer"]').forEach(link => {
+	// The inline reader hides landing sections until reading mode ends.
+	links.forEach(link => {
+		if (!link.hash) return;
 		link.addEventListener("click", event => {
-			if (!reading || !book || !footer || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			if (!reading || !book || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			const target = document.getElementById(link.hash.slice(1));
+			if (!target) return;
 			event.preventDefault();
-			leaveReader(footer);
+			leaveReader(target === sequence ? undefined : target);
 			window.history.replaceState(null, "", link.href);
 		});
 	});
