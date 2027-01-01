@@ -128,15 +128,19 @@ export function initSocialbook() {
 		document.getElementById("sb-back")?.focus({ preventScroll: true });
 	});
 
-	const leaveReader = () => {
+	const leaveReader = (destination?: HTMLElement) => {
 		if (!reading || !book) return;
 		reading = false;
 
 		document.body.classList.remove("reading");
 		if (isReaderPath()) window.history.replaceState(null, "", "/");
 		book.setLandingRotation(0);
-		scrollToY(0, true);
+		scrollToY(destination ? docTop(destination) : 0, true);
 		schedule();
+		if (destination) {
+			destination.querySelector<HTMLElement>(".end-email")?.focus({ preventScroll: true });
+			return;
+		}
 		window.setTimeout(() => {
 			const home = topbar.querySelector<HTMLElement>(".sb-brand");
 			(home?.offsetWidth ? home : menuBtn ?? home)?.focus({ preventScroll: true });
@@ -281,6 +285,16 @@ export function initSocialbook() {
 		else if (restoreFocus) menuBtn.focus();
 	};
 
+	// A reader opened from the landing page hides the footer until it exits.
+	document.querySelectorAll<HTMLAnchorElement>('a[data-section="diary-footer"]').forEach(link => {
+		link.addEventListener("click", event => {
+			if (!reading || !book || !footer || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			leaveReader(footer);
+			window.history.replaceState(null, "", link.href);
+		});
+	});
+
 	menuBtn?.addEventListener("click", () => setMenuOpen(!drawer?.classList.contains("is-open")));
 	drawerClose?.addEventListener("click", () => setMenuOpen(false));
 	drawerBackdrop?.addEventListener("click", () => setMenuOpen(false));
@@ -295,7 +309,7 @@ export function initSocialbook() {
 		leaveReader();
 	});
 
-	window.addEventListener("socialbook:leave", leaveReader);
+	window.addEventListener("socialbook:leave", () => leaveReader());
 
 	document.addEventListener("keydown", event => {
 		if (event.key === "Escape" && drawer?.classList.contains("is-open")) {
