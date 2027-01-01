@@ -177,33 +177,33 @@
 					</div>
 					<nav class="hero-deck" id="sb-frame" aria-label="Explore my work">
 						<div class="deck-row">
-							<a href="https://github.com/vijaaaayyyy" style="--paper: #ffe561; --step: 3">
-								<img src="/deck/code.webp" alt="" width="480" height="480" draggable="false">
-								<span>GitHub <b aria-hidden="true">↗</b></span>
+							<a href="#clubs" aria-haspopup="dialog" aria-controls="panel-headphones" style="--paper: #ffe561; --step: 3">
+								<img src="/deck/headphones.webp" alt="" width="480" height="480" draggable="false">
+								<span>Beyond Code <b aria-hidden="true">+</b></span>
 							</a>
-							<a href="https://walletx-5cby.vercel.app/" style="--paper: #fa6648; --step: 2">
-								<img src="/deck/wallet.webp" alt="" width="480" height="480" draggable="false">
-								<span>WalletX <b aria-hidden="true">↗</b></span>
+							<a href="/resume/#work" aria-haspopup="dialog" aria-controls="panel-tools" style="--paper: #fa6648; --step: 2">
+								<img src="/deck/tools.webp" alt="" width="480" height="480" draggable="false">
+								<span>My Builds <b aria-hidden="true">+</b></span>
 							</a>
-							<a href="/resume/" style="--paper: #b0dfaa; --step: 1">
-								<img src="/deck/resume.webp" alt="" width="480" height="480" draggable="false">
-								<span>Résumé <b aria-hidden="true">↗</b></span>
+							<a href="/resume/#education" aria-haspopup="dialog" aria-controls="panel-cap" style="--paper: #b0dfaa; --step: 1">
+								<img src="/deck/cap.webp" alt="" width="480" height="480" draggable="false">
+								<span>My Journey <b aria-hidden="true">+</b></span>
 							</a>
-							<a class="is-front" href="/resume/#quantum" style="--paper: #f8aacf; --step: 0">
+							<a href="/resume/#quantum" aria-haspopup="dialog" aria-controls="panel-quantum" class="is-front" style="--paper: #f8aacf; --step: 0">
 								<img src="/deck/quantum.webp" alt="" width="480" height="480" draggable="false">
-								<span>Quantum Learning <b aria-hidden="true">↗</b></span>
+								<span>Quantum World <b aria-hidden="true">+</b></span>
 							</a>
 							<a href="/readmode/" style="--paper: #8eb3fa; --step: 1">
 								<img src="/deck/diary.webp" alt="" width="480" height="480" draggable="false">
-								<span>Diary <b aria-hidden="true">↗</b></span>
+								<span>My Diary <b aria-hidden="true">↗</b></span>
 							</a>
-							<a href="https://old-times-pi.vercel.app/" style="--paper: #b593e7; --step: 2">
-								<img src="/deck/photos.webp" alt="" width="480" height="480" draggable="false">
-								<span>Old Times <b aria-hidden="true">↗</b></span>
+							<a href="/resume/#skills" aria-haspopup="dialog" aria-controls="panel-scope" style="--paper: #b593e7; --step: 2">
+								<img src="/deck/scope.webp" alt="" width="480" height="480" draggable="false">
+								<span>Currently Exploring <b aria-hidden="true">+</b></span>
 							</a>
-							<a href="#diary-footer" style="--paper: #ff984d; --step: 3">
+							<a href="#diary-footer" aria-haspopup="dialog" aria-controls="panel-contact" style="--paper: #ff984d; --step: 3">
 								<img src="/deck/contact.webp" alt="" width="480" height="480" draggable="false">
-								<span>Contact <b aria-hidden="true">↗</b></span>
+								<span>Let’s Connect <b aria-hidden="true">+</b></span>
 							</a>
 						</div>
 					</nav>
@@ -450,5 +450,89 @@
 				wheel.style.transform = `translateY(-${index * 1.2}em)`;
 			}, 2500);
 		</script>
+
+		<dialog class="deck-panel" id="panel-headphones" aria-labelledby="title-headphones" style="--paper: #ffe561">
+			<header>
+				<img src="/deck/headphones.webp" alt="" width="104" height="104">
+				<h2 id="title-headphones">Beyond Code</h2>
+				<button type="button" aria-label="Close Beyond Code" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>I used to take toys apart to see how they worked. These days I love building things, especially hardware projects with a Raspberry Pi.</p>
+				<p>At school, I enjoyed public speaking. I gave speeches on Maths Day and at the science fair.</p>
+				<p>My faith is a big part of my life. I love praising God, playing video games and hanging out with friends and family.</p>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-tools" aria-labelledby="title-tools" style="--paper: #fa6648">
+			<header>
+				<img src="/deck/tools.webp" alt="" width="104" height="104">
+				<h2 id="title-tools">My Builds</h2>
+				<button type="button" aria-label="Close My Builds" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl>
+				<dt><a href="https://walletx-5cby.vercel.app/">WalletX ↗</a></dt><dd>Find a payment by date, merchant or amount, then try a simulation of Grover’s search.</dd>
+				<dt><a href="https://github.com/vijaaaayyyy/QWebTest">QWebTest ↗</a></dt><dd>I use Playwright and Artillery to see how a site behaves when several people use it at once.</dd>
+				<dt>Turf DRS</dt><dd>A replay tool for close calls in box cricket. Was the batter in before the stumps came off?</dd>
+				<dt><a href="https://old-times-pi.vercel.app/">Old Times ↗</a></dt><dd>Make a photo strip from webcam shots or photos on your device.</dd>
+				</dl>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-cap" aria-labelledby="title-cap" style="--paper: #b0dfaa">
+			<header>
+				<img src="/deck/cap.webp" alt="" width="104" height="104">
+				<h2 id="title-cap">My Journey</h2>
+				<button type="button" aria-label="Close My Journey" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl>
+				<dt>Amity University Bengaluru</dt><dd>B.Tech in Computer Science and Engineering, 2025–2029. First-year CGPA of 8.71.</dd>
+				<dt>Tirumala Education Institute</dt><dd>Class XII · 96% · 2025</dd>
+				<dt>Sri Chaitanya, Rajahmundry</dt><dd>Class X · 95% · Science fair prize</dd>
+				</dl><a href="/resume/">View résumé →</a>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-quantum" aria-labelledby="title-quantum" style="--paper: #f8aacf">
+			<header>
+				<img src="/deck/quantum.webp" alt="" width="104" height="104">
+				<h2 id="title-quantum">Quantum World</h2>
+				<button type="button" aria-label="Close Quantum World" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>How can three qubits give the same answer when each result is random?</p>
+				<p>I started with a single Hadamard gate in Qiskit, then added two CNOT gates to entangle three qubits. I used the Aer simulator to explore how their measurements line up.</p>
+				<p>My next idea is a BB84 workshop where two students compare their measurement choices to decide which bits to keep.</p>
+				<a href="https://github.com/vijaaaayyyy/quantum-learning/blob/main/learning-log.md">Read my learning log ↗</a> · <a href="https://github.com/vijaaaayyyy/quantum-learning">See the code ↗</a>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-scope" aria-labelledby="title-scope" style="--paper: #b593e7">
+			<header>
+				<img src="/deck/scope.webp" alt="" width="104" height="104">
+				<h2 id="title-scope">Currently Exploring</h2>
+				<button type="button" aria-label="Close Currently Exploring" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl><dt>Quantum circuits</dt><dd>I’m learning to connect the maths behind multi-qubit systems with what I see in Qiskit.</dd>
+				<dt>Classical computing</dt><dd>I practice algorithms in C++ and compare how classical and quantum approaches solve the same problem, starting with search.</dd>
+				<dt>Web security</dt><dd>I’m learning how web apps protect user data and what makes a sign-in flow secure.</dd></dl>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-contact" aria-labelledby="title-contact" style="--paper: #ff984d">
+			<header>
+				<img src="/deck/contact.webp" alt="" width="104" height="104">
+				<h2 id="title-contact">Let’s Connect</h2>
+				<button type="button" aria-label="Close Let’s Connect" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>Want to build something together or talk about quantum computing?</p>
+				<p><a href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a></p>
+				<a href="https://github.com/vijaaaayyyy">GitHub ↗</a> · <a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn ↗</a>
+			</div>
+		</dialog>
 	</body>
 </html>

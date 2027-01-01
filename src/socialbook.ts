@@ -1,3 +1,4 @@
+import { initCardPanels } from "./card-panels";
 import type Flipbook from "./flipbook";
 import { isReaderPath } from "./chapter-routes";
 import { contactHref } from "./socialbook-story";
@@ -61,6 +62,7 @@ export function initSocialbook() {
 			behavior: reduceMotion.matches ? "instant" : "smooth",
 		});
 	}));
+	initCardPanels(cards, reduceMotion);
 	frame.addEventListener("keydown", event => {
 		if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
 		const i = cards.indexOf(document.activeElement as HTMLAnchorElement);
