@@ -1,15 +1,27 @@
+@font-face {
+  font-family: Fraunces;
+  src: url('/fonts/resume/fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/resume/dm-sans.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 body {
-  --paper: #f5efe2;
-  --ink: #101c32;
-  --accent: #be3a23;
+  --paper: #fffdf6;
+  --ink: #073e32;
+  --accent: #943122;
   --line: #17223b30;
   margin: auto;
   max-width: 980px;
   padding: 0 clamp(16px, 5vw, 60px);
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 system-ui, sans-serif;
+  font: 16px/1.6 "DM Sans",system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 a { color: inherit; text-underline-offset: 4px; }
@@ -30,8 +42,8 @@ header .pdf { background: var(--ink); color: white; border-radius: 40px; padding
   padding: clamp(32px,5vw,58px) 0 22px;
 }
 .intro img { grid-area: 1/2/4; width: 100%; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
-small { color: var(--accent); font: 700 12px/1.5 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
-h1,h2,b { font: normal clamp(34px,4.5vw,48px)/1.05 Georgia,serif; letter-spacing: -.05em; margin: 0 0 20px; }
+small { color: var(--accent); font: 700 12px/1.5 "DM Sans",system-ui,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+h1,h2,b { font: 580 clamp(34px,4.5vw,48px)/1.05 Fraunces,Georgia,serif; letter-spacing: -.05em; margin: 0 0 20px; }
 h1 { margin: 14px 0 0; font-size: clamp(54px,9vw,96px); line-height: .92; }
 em { color: var(--accent); }
 p { max-width: 62ch; margin: 12px 0; }
@@ -49,21 +61,21 @@ nav {
 nav a:hover { color: var(--accent); }
 section { padding: clamp(28px,4vw,44px) 0; scroll-margin-top: 56px; }
 #work { background: var(--ink); color: white; border-radius: 28px; margin: 22px 0; padding-inline: clamp(17px,4vw,42px); }
-#work em, #work a, summary::after { color: #64ffda; }
+#work em, #work a, summary::after { color: #e1f59a; }
 .project { border-top: 1px solid #ffffff35; }
 summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 20px 0; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: '+'; font-size: 23px; font-weight: 300; }
 details[open] summary::after { content: '−'; }
-summary svg { width: 44px; padding: 10px; border-radius: 14px; background: #20354d; color: #64ffda; }
+summary svg { width: 44px; padding: 10px; border-radius: 14px; background: #205648; color: #e1f59a; }
 details:nth-of-type(2) svg { color: #e3c9ff; }
 details:nth-of-type(3) svg { color: #ffce8f; }
 summary strong { display: block; font-size: clamp(17px,2vw,21px); line-height: 1.25; }
-summary span span { display: block; margin-top: 4px; font-size: 14px; color: #bccde0; }
-summary:hover strong { color: #64ffda; }
-.notes { position: relative; margin: 0 0 26px 21px; padding-left: 36px; color: #d8e4f3; }
+summary span span { display: block; margin-top: 4px; font-size: 14px; color: #c9e5dc; }
+summary:hover strong { color: #e1f59a; }
+.notes { position: relative; margin: 0 0 26px 21px; padding-left: 36px; color: #eff6ed; }
 .notes::before { content: ""; position: absolute; left: 0; top: -23px; width: 24px; height: 35px; border: solid #7fa5b4; border-width: 0 0 1px 1px; border-radius: 0 0 0 18px; }
-.notes::after { content: ""; position: absolute; left: -3px; top: -21px; width: 7px; height: 7px; background: #64ffda; border-radius: 50%; }
+.notes::after { content: ""; position: absolute; left: -3px; top: -21px; width: 7px; height: 7px; background: #e1f59a; border-radius: 50%; }
 .notes p:first-child { margin-top: 0; }
 h3 { margin: 18px 0 0; font-size: 18px; }
 #quantum { padding-inline: clamp(20px,4vw,42px); background: #e4daf6; border-radius: 28px; }
@@ -89,4 +101,29 @@ dd { margin: 0; }
   .notes::before { width: 15px; }
   dl { display: block; }
   dt { margin-top: 14px; }
+}
+
+.intro {
+  background-image: linear-gradient(#073e3210 1px, transparent 1px),
+    linear-gradient(90deg, #073e3210 1px, transparent 1px);
+  background-size: 22px 22px;
+  padding-inline: clamp(8px, 3vw, 32px);
+}
+.intro img { background: #ddec90; border-radius: 50% 50% 4% 4%; }
+h1 { font-variation-settings: 'opsz' 90; letter-spacing: -.065em; }
+h1 em { color: inherit; background: linear-gradient(transparent 40%, #ffc7d7 40% 91%, transparent 91%); }
+.intro p { color: #21231e; font-weight: 500; line-height: 1.55; }
+.social a { text-decoration-color: #ca4c29; text-decoration-thickness: 2px; }
+#quantum { color: #252039; }
+#quantum small { color: #58348e; }
+#education h2, #skills h2 {
+  width: fit-content;
+  background: linear-gradient(transparent 55%, var(--marker, #ddec90) 55%);
+}
+#skills h2 { --marker: #ffce99; }
+dt { color: #853717; }
+@media (max-width: 640px) {
+  h1 { font-size: 12vw; }
+  .intro small { letter-spacing: .06em; }
+  nav a { font-size: clamp(11px, 3.4vw, 14px); }
 }
