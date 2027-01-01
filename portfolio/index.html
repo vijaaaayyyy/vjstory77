@@ -2,38 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Portfolio · Coming soon</title>
-  <link rel="icon" href="/favicon.ico">
-  <style>
-    body { margin: 0; background: #f5efe2; color: #101c32; font: 16px/1.5 system-ui,sans-serif; }
-    main { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 24px; box-sizing: border-box; }
-    img { height: min(24vh, 175px); }
-    p { color: #ac341d; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin: 24px 0 6px; }
-    h1 { font: 400 clamp(36px,9vw,86px)/1 Georgia,serif; letter-spacing: -.055em; margin: 0 0 28px; }
-    em { color: #be3a23; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: center; }
-    a { color: inherit; padding: 12px 4px; font-weight: 600; text-underline-offset: 4px; }
-    a:first-child { background: #101c32; color: white; padding-inline: 22px; border-radius: 36px; text-decoration: none; }
-    a:hover { color: #be3a23; }
-    a:first-child:hover { color: #64ffda; }
-  </style>
-</head>
-<body>
-  <main>
-    <img src="/img/landing/magnifier.webp" alt="">
-    <p id="page">Portfolio</p>
-    <h1>Coming <em>soon.</em></h1>
-    <nav><a href="/resume/">View résumé</a><a href="/">Back to VJ Story</a></nav>
-  </main>
+  <title>Portfolio · Vijay Teja</title>
   <script>
-    const labels = new Map([["socialbook","About Me"],["projects","Projects"],["diary-footer","Contact"],["book","Diary"]]);
-    const page = labels.get(new URLSearchParams(location.search).get("page"));
-    if (page) {
-      document.getElementById("page").textContent = page;
-      document.title = page + " · Coming soon";
-    }
+    const destinations = new Map([
+      ["socialbook", "/#socialbook"],
+      ["projects", "/#projects"],
+      ["diary-footer", "/#diary-footer"],
+      ["book", "/readmode/"],
+      ["resume", "/resume/"]
+    ]);
+    location.replace(destinations.get(new URLSearchParams(location.search).get("page")) ?? "/#journey");
   </script>
-</body>
+</head>
+<body><a href="/#journey">Go to My Journey</a></body>
 </html>
