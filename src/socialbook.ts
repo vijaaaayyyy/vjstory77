@@ -6,6 +6,7 @@ import "./persistent-nav.css";
 import "./diary-footer.css";
 import "./journey.css";
 import "./journey-highlights.css";
+import "./hero-deck.css";
 
 
 const clamp = (value: number, min: number, max: number) =>
@@ -21,7 +22,7 @@ export function initSocialbook() {
 	const hero = document.getElementById("sb-hero");
 	const topbar = sequence?.querySelector<HTMLElement>(".sb-topbar");
 	const pin = sequence?.querySelector<HTMLElement>(".sb-pin");
-	let welcomeTitle = document.getElementById("sb-welcome-title");
+
 	const caption = document.getElementById("sb-book-caption");
 	let canvas: HTMLCanvasElement | undefined;
 	let book: Flipbook | undefined;
@@ -31,19 +32,42 @@ export function initSocialbook() {
 	let reading = document.body.classList.contains("reading");
 	let raf = 0;
 
-	if (welcomeTitle) {
-		const hour = new Date().getHours();
-		welcomeTitle.textContent =
-			hour < 5
-				? "Still up?"
-				: hour < 12
-					? "Good morning."
-					: hour < 17
-						? "Good afternoon."
-						: hour < 21
-							? "Good evening."
-							: "Good night.";
-	}
+	const cards = Array.from(frame.querySelectorAll("a"));
+	const middle = Math.floor(cards.length / 2);
+	const selectCard = (index: number) => {
+		cards.forEach((card, i) => {
+			card.classList.toggle("is-front", i === index);
+			card.style.setProperty("--step", String(Math.abs(i - index)));
+		});
+	};
+	const centerDeck = () => {
+		selectCard(middle);
+		frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+	};
+	centerDeck();
+	window.addEventListener("resize", centerDeck);
+	frame.addEventListener("scroll", () => {
+		if (frame.scrollWidth <= frame.clientWidth) return;
+		const center = frame.scrollLeft + frame.clientWidth / 2;
+		const distance = (a: HTMLAnchorElement) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - center);
+		const closest = cards.reduce((a, b) => distance(a) < distance(b) ? a : b);
+		if (!closest.classList.contains("is-front")) selectCard(cards.indexOf(closest));
+	});
+	cards.forEach(card => card.addEventListener("click", event => {
+		if (frame.scrollWidth <= frame.clientWidth || card.classList.contains("is-front") || !event.detail) return;
+		event.preventDefault();
+		frame.scrollTo({
+			left: card.offsetLeft + (card.offsetWidth - frame.clientWidth) / 2,
+			behavior: reduceMotion.matches ? "instant" : "smooth",
+		});
+	}));
+	frame.addEventListener("keydown", event => {
+		if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+		const i = cards.indexOf(document.activeElement as HTMLAnchorElement);
+		if (i < 0) return;
+		event.preventDefault();
+		cards[(i + (event.key === "ArrowRight" ? 1 : -1) + cards.length) % cards.length].focus();
+	});
 
 	const visibleViewport = () => ({
 		width: Math.max(280, pin.clientWidth || window.innerWidth),
