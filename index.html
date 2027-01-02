@@ -76,7 +76,7 @@
 				]
 			}
 		</script>
-		<link rel="preload" as="image" href="/img/landing/reader.webp">
+		<link rel="preload" as="image" href="/deck/posters.webp">
 
 	</head>
 	<body>
@@ -175,14 +175,31 @@
 							<a href="/resume/">Résumé</a>
 						</div>
 					</div>
-					<div class="sb-frame sb-intro" id="sb-frame" data-state="card">
-						<div class="sb-welcome">
-							<div class="sb-title-wrap">
-								<img class="sb-sitter" fetchpriority="high" src="/img/landing/reader.webp" alt="" />
-								<h2 id="sb-welcome-title" style="font-size: 64px;">Good evening.</h2>
-							</div>
+					<nav class="hero-deck" id="sb-frame" aria-label="Explore my work">
+						<div class="deck-row">
+							<a href="#clubs" aria-haspopup="dialog" aria-controls="panel-headphones" style="--paper: #ffe561; --step: 3">
+								<span>Beyond Code <b aria-hidden="true">+</b></span><small>Raspberry Pi, games and life outside class.</small>
+							</a>
+							<a href="/resume/#work" aria-haspopup="dialog" aria-controls="panel-tools" style="--paper: #fa6648; --step: 2">
+								<span>My Builds <b aria-hidden="true">+</b></span><small>Four projects, from WalletX to Turf DRS.</small>
+							</a>
+							<a href="/resume/#education" aria-haspopup="dialog" aria-controls="panel-cap" style="--paper: #b0dfaa; --step: 1">
+								<span>My Journey <b aria-hidden="true">+</b></span><small>From my school science fair to Amity.</small>
+							</a>
+							<a href="/resume/#quantum" aria-haspopup="dialog" aria-controls="panel-quantum" class="is-front" style="--paper: #f8aacf; --step: 0">
+								<span>Quantum World <b aria-hidden="true">+</b></span><small>My experiments with qubits in Qiskit.</small>
+							</a>
+							<a href="/readmode/" style="--paper: #8eb3fa; --step: 1">
+								<span>My Diary <b aria-hidden="true">↗</b></span><small>Flip through my illustrated 3D book.</small>
+							</a>
+							<a href="/resume/#skills" aria-haspopup="dialog" aria-controls="panel-scope" style="--paper: #b593e7; --step: 2">
+								<span>Currently Exploring <b aria-hidden="true">+</b></span><small>Quantum algorithms and web security.</small>
+							</a>
+							<a href="#diary-footer" aria-haspopup="dialog" aria-controls="panel-contact" style="--paper: #ff984d; --step: 3">
+								<span>Let’s Connect <b aria-hidden="true">+</b></span><small>Send me a note or find me online.</small>
+							</a>
 						</div>
-					</div>
+					</nav>
 				</div>
 				<div id="journey" role="region" aria-labelledby="journey-title">
 					<h2 id="journey-title">My journey</h2>
@@ -426,5 +443,89 @@
 				wheel.style.transform = `translateY(-${index * 1.2}em)`;
 			}, 2500);
 		</script>
+
+		<dialog class="deck-panel" id="panel-headphones" aria-labelledby="title-headphones" style="--paper: #ffe561">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-headphones">Beyond Code</h2>
+				<button type="button" aria-label="Close Beyond Code" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>I used to take toys apart to see how they worked. These days I love building things, especially hardware projects with a Raspberry Pi.</p>
+				<p>At school, I enjoyed public speaking. I gave speeches on Maths Day and at the science fair.</p>
+				<p>My faith is a big part of my life. I love praising God, playing video games and hanging out with friends and family.</p>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-tools" aria-labelledby="title-tools" style="--paper: #fa6648">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-tools">My Builds</h2>
+				<button type="button" aria-label="Close My Builds" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl>
+				<dt><a href="https://walletx-5cby.vercel.app/">WalletX ↗</a></dt><dd>Find a payment by date, merchant or amount, then try a simulation of Grover’s search.</dd>
+				<dt><a href="https://github.com/vijaaaayyyy/QWebTest">QWebTest ↗</a></dt><dd>I use Playwright and Artillery to see how a site behaves when several people use it at once.</dd>
+				<dt>Turf DRS</dt><dd>A replay tool for close calls in box cricket. Was the batter in before the stumps came off?</dd>
+				<dt><a href="https://old-times-pi.vercel.app/">Old Times ↗</a></dt><dd>Make a photo strip from webcam shots or photos on your device.</dd>
+				</dl>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-cap" aria-labelledby="title-cap" style="--paper: #b0dfaa">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-cap">My Journey</h2>
+				<button type="button" aria-label="Close My Journey" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl>
+				<dt>Amity University Bengaluru</dt><dd>B.Tech in Computer Science and Engineering, 2025–2029. First-year CGPA of 8.71.</dd>
+				<dt>Tirumala Education Institute</dt><dd>Class XII · 96% · 2025</dd>
+				<dt>Sri Chaitanya, Rajahmundry</dt><dd>Class X · 95% · Science fair prize</dd>
+				</dl><a href="/resume/">View résumé →</a>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-quantum" aria-labelledby="title-quantum" style="--paper: #f8aacf">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-quantum">Quantum World</h2>
+				<button type="button" aria-label="Close Quantum World" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>How can three qubits give the same answer when each result is random?</p>
+				<p>I started with a single Hadamard gate in Qiskit, then added two CNOT gates to entangle three qubits. I used the Aer simulator to explore how their measurements line up.</p>
+				<p>My next idea is a BB84 workshop where two students compare their measurement choices to decide which bits to keep.</p>
+				<a href="https://github.com/vijaaaayyyy/quantum-learning/blob/main/learning-log.md">Read my learning log ↗</a> · <a href="https://github.com/vijaaaayyyy/quantum-learning">See the code ↗</a>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-scope" aria-labelledby="title-scope" style="--paper: #b593e7">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-scope">Currently Exploring</h2>
+				<button type="button" aria-label="Close Currently Exploring" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<dl><dt>Quantum circuits</dt><dd>I’m learning to connect the maths behind multi-qubit systems with what I see in Qiskit.</dd>
+				<dt>Classical computing</dt><dd>I practice algorithms in C++ and compare how classical and quantum approaches solve the same problem, starting with search.</dd>
+				<dt>Web security</dt><dd>I’m learning how web apps protect user data and what makes a sign-in flow secure.</dd></dl>
+			</div>
+		</dialog>
+
+		<dialog class="deck-panel" id="panel-contact" aria-labelledby="title-contact" style="--paper: #ff984d">
+			<header>
+				<div class="album-art" aria-hidden="true"></div>
+				<h2 id="title-contact">Let’s Connect</h2>
+				<button type="button" aria-label="Close Let’s Connect" autofocus>×</button>
+			</header>
+			<div class="deck-content">
+				<p>Want to build something together or talk about quantum computing?</p>
+				<p><a href="mailto:vijay.peddenti434@gmail.com">vijay.peddenti434@gmail.com</a></p>
+				<a href="https://github.com/vijaaaayyyy">GitHub ↗</a> · <a href="https://www.linkedin.com/in/vijay-teja-172688381/">LinkedIn ↗</a>
+			</div>
+		</dialog>
 	</body>
 </html>
