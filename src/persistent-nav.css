@@ -125,3 +125,30 @@ body.reading #landing > .sb-topbar .sb-nav a:is([aria-current], :hover, :focus-v
 .hero-links a:first-child { color: white; background: #191714; }
 .hero-links a:is(:hover,:focus-visible) { border-color: currentColor; text-decoration: underline; }
 @media(max-height:650px) { .hero-links { display: none; } }
+
+/* Keep the page spread clear while reading, including on wide screens. */
+body.reading #landing > .sb-topbar {
+	display: flex;
+	justify-content: flex-start;
+	padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-left));
+}
+body.reading #landing > .sb-topbar :is(.sb-brand, .sb-nav) { display: none; }
+body.reading #landing #sb-menu-btn {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #24262a;
+	color: white;
+}
+body.reading #sb-back {
+	top: max(10px, env(safe-area-inset-top));
+	right: max(14px, env(safe-area-inset-right));
+}
+body.reading #landing > .sb-drawer { display: block; }
+body.reading #landing .sb-drawer-panel {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-right: max(22px, env(safe-area-inset-right));
+}
+body.reading #landing .sb-drawer-panel > * { flex-shrink: 0; }
